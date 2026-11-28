@@ -42,9 +42,10 @@ with sync_playwright() as pw:
         go(page,"P10")
         assert page.locator("#email").get_attribute("readonly") is not None
         assert page.locator("#submit").is_disabled()
+        page.locator("#attempt").select_option("success")
         page.locator("#consent").check()
         page.locator("#submit").click()
-        page.get_by_text("시연 완료 — 실제 신청·저장·메일 발송 없음").wait_for()
+        page.get_by_text("시연이 완료됐어요. 실제 신청은 접수되지 않았습니다.").wait_for()
         page.locator("#attempt").select_option("error")
         page.locator("#submit").click()
         page.get_by_text("신청이 완료되지 않았어요.",exact=False).wait_for()

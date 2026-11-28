@@ -14,3 +14,6 @@
 실제 양 폭 QA 완료 후 기능 승인, 디자인·카피 보조 키, 데이터 권리/공급처·갱신/휴일 정책, 개인정보/중복/철회/메일 정책, 최종 release manifest 및 Grok 이관. MASTER_PROGRESS는 직접 수정하지 않음.
 ## 진도
 v4.2 기획 64% (MASTER 기준), 본개발 0%, 20개/99개 원본 대조 대기. WP-1 ROUND02: 제출 후보(브라우저 QA 미완), 신규 Phase 2 기능 0, 운영 파일 변경 0. HEAD는 실제 PR 메타데이터를 정본으로 삼는다.
+
+## 제출 직후 동기화 — CONTRACT v0.3 / #9
+초기 기준 9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820 유지 기록, 최신 통합 2e579a970d0eabab8fac61bab4ff9b8c2e289af2의 CONTRACT/MASTER_PROGRESS/PR #9 COPY 135개·LINK_MAP 확인. 전용 브랜치에 #9 카피, 출처 변수, P10 기본 비활성 및 demo_success, 링크맵 적용; 기존 #8 원본은 통합 이력 보존. 모의 DOM 24/24 PASS. 실제 브라우저 390/1440은 여전히 BLOCKED. 공통 문서 직접 수정 없음; PR base는 최신 통합 브랜치.

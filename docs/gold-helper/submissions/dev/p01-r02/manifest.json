@@ -2,7 +2,7 @@
   "role": "DEV",
   "task_id": "p01-r02",
   "base_commit": "9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820",
-  "version": "v4.2-p01-r02",
+  "version": "v4.2-p01-r02-contract-v0.3",
   "status": "SUBMITTED",
   "files": [
     {
@@ -22,7 +22,7 @@
         "SYS"
       ],
       "source_or_rights": "GDS and COPY from approved integration candidates; synthetic fixture only",
-      "validation_status": "mock DOM and calculation PASS; 390/1440 browser BLOCKED"
+      "validation_status": "135/135 copy; 11 pages; 24/24 mock DOM checks PASS; 390/1440 browser BLOCKED"
     },
     {
       "path": "inventory.md",
@@ -140,5 +140,12 @@
       "source_or_rights": "submission metadata",
       "validation_status": "prepared"
     }
-  ]
+  ],
+  "integration_dependency_commit": "2e579a970d0eabab8fac61bab4ff9b8c2e289af2",
+  "dependencies": {
+    "contract": "v0.3",
+    "copy_blob": "ba93a88b9dd6fb5d184195d7bd827b82a1052c26",
+    "link_map_blob": "22d183b82338d7047534383d126cacf5c912fc6c",
+    "tokens_blob": "386c39e963bc3e1ef574b2a74b011460aeda8ca8"
+  }
 }
