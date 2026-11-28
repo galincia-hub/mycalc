@@ -1,4 +1,4 @@
-# Phase 1 공통 계약 v0.1 (MASTER 검수 기준, 세부 정책 초안)
+# Phase 1 공통 계약 v0.2 (MASTER 검수 기준, 세부 정책 초안)
 기준: v4.2 상위 기획. 경로 및 실제 스키마는 기존 운영 URL 중복·데이터 권한 확인 후 확정. 현재 계약은 산출물 연결용이며 운영 DB 생성 지시가 아니다.
 
 | page_id | route 후보 | 메뉴 | 역할 |
@@ -31,3 +31,9 @@ page_view, result_view, related_click, portfolio_cta_view, portfolio_cta_click, 
 
 ## 파일 제출 계약
 manifest.json 필수 필드: role, task_id, base_commit, version, status, files 배열. 각 파일: path(제출 폴더 상대), type, page_ids, source_or_rights, validation_status. REPORT.md와 PR의 실제 HEAD SHA는 일치하도록 관리. MASTER가 승인본의 SHA를 release manifest에 고정한다. 계약 변경은 PR에서 제안, 승인 후 CONTRACT.md 버전 갱신.
+
+## MASTER 2026-11-28 — 통합 시연 보완 (v0.2)
+- PR #7 디자인 9개 및 PR #8 마케팅 6개 파일은 인수 후보로 통합 승인, 제품 출시 및 디자인/카피 최종 승인 아님. P01~P10/SYS와 기존 route 후보 유지. GDS 토큰 및 COPY.json은 통합 시연 기준 후보.
+- 추가 카피 키 data.demo, result.theoretical, result.input_error, waitlist.email_label, waitlist.demo, waitlist.disabled를 시연용으로 승인. cta.related 내 Pxx는 고객 화면에 그대로 표시하지 말고 해당 링크에 연결한다. 실제 신청/저장/이메일 확인/시연 성공 상태를 구분한다. 개인정보 정책 및 실제 저장/발송 미승인.
+- P02 공개 시세 차트는 필수 출시 범위에 새로 추가하지 않는다. 기존 개인 자산 차트 개선은 Phase 2 backlog에만 보존. P10은 준비 중 안내와 알림 신청, 개인 자산 등록·계산/차트/회원 기능 없음. 가상 평가액을 실제 자산 수익률처럼 표시하지 않는다.
+- 제출 manifest status는 SUBMITTED로 정규화 권고(기존 후보 기록 보존); REPORT는 base SHA, PR 메타데이터는 실제 HEAD SHA 정본으로 사용(자기 커밋 SHA의 순환 참조 방지). 다음 제출부터 적용.
