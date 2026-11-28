@@ -1,0 +1,123 @@
+{
+  "role": "marketing",
+  "task_id": "p01-r01",
+  "base_commit": "ec9d84fbf3fe813cdf062633181a45c252a5f5ab",
+  "version": "1.1",
+  "status": "SUBMITTED",
+  "files": [
+    {
+      "path": "COPY.json",
+      "type": "json",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "자체 작성; 공통 계약 및 CONTENT_SOURCES.md 참조; 실제 시세/개인정보 없음",
+      "validation_status": "schema keys and unique page_id/content_key checked; runtime pending"
+    },
+    {
+      "path": "SEO_SPEC.md",
+      "type": "markdown",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "자체 작성; 공통 계약 및 CONTENT_SOURCES.md 참조; 실제 시세/개인정보 없음",
+      "validation_status": "draft review pending"
+    },
+    {
+      "path": "CONTENT_SOURCES.md",
+      "type": "markdown",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "자체 작성; 공통 계약 및 CONTENT_SOURCES.md 참조; 실제 시세/개인정보 없음",
+      "validation_status": "draft review pending"
+    },
+    {
+      "path": "ANALYTICS_SPEC.md",
+      "type": "markdown",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "자체 작성; 공통 계약 및 CONTENT_SOURCES.md 참조; 실제 시세/개인정보 없음",
+      "validation_status": "draft review pending"
+    },
+    {
+      "path": "REPORT.md",
+      "type": "markdown",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "자체 작성; 공통 계약 및 CONTENT_SOURCES.md 참조; 실제 시세/개인정보 없음",
+      "validation_status": "draft review pending"
+    },
+    {
+      "path": "manifest.json",
+      "type": "json",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "자체 작성; 공통 계약 및 CONTENT_SOURCES.md 참조; 실제 시세/개인정보 없음",
+      "validation_status": "draft review pending"
+    }
+  ]
+}
