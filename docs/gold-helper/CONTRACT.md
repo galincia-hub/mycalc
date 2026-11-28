@@ -1,4 +1,4 @@
-# Phase 1 공통 계약 v0.2 (MASTER 검수 기준, 세부 정책 초안)
+# Phase 1 공통 계약 v0.3 (MASTER 검수 기준, 세부 정책 초안)
 기준: v4.2 상위 기획. 경로 및 실제 스키마는 기존 운영 URL 중복·데이터 권한 확인 후 확정. 현재 계약은 산출물 연결용이며 운영 DB 생성 지시가 아니다.
 
 | page_id | route 후보 | 메뉴 | 역할 |
@@ -37,3 +37,10 @@ manifest.json 필수 필드: role, task_id, base_commit, version, status, files 
 - 추가 카피 키 data.demo, result.theoretical, result.input_error, waitlist.email_label, waitlist.demo, waitlist.disabled를 시연용으로 승인. cta.related 내 Pxx는 고객 화면에 그대로 표시하지 말고 해당 링크에 연결한다. 실제 신청/저장/이메일 확인/시연 성공 상태를 구분한다. 개인정보 정책 및 실제 저장/발송 미승인.
 - P02 공개 시세 차트는 필수 출시 범위에 새로 추가하지 않는다. 기존 개인 자산 차트 개선은 Phase 2 backlog에만 보존. P10은 준비 중 안내와 알림 신청, 개인 자산 등록·계산/차트/회원 기능 없음. 가상 평가액을 실제 자산 수익률처럼 표시하지 않는다.
 - 제출 manifest status는 SUBMITTED로 정규화 권고(기존 후보 기록 보존); REPORT는 base SHA, PR 메타데이터는 실제 HEAD SHA 정본으로 사용(자기 커밋 SHA의 순환 참조 방지). 다음 제출부터 적용.
+
+## MASTER 2026-11-28 — ROUND 02 통합 시연 카피 (v0.3)
+- PR #9 (HEAD 417683792f0465b553d86f571e51aedbe7d07147, merge 41cd7cea9944b59ea0dd39b02fe5a30765bcde7b)의 p01-r02/COPY.json 135개 및 LINK_MAP.json을 통합 시연 기준 후보로 승인. p01-r01은 역사 원본 보존, SEO_SPEC/CONTENT_SOURCES/ANALYTICS_SPEC은 p01-r01 유지. page_id/route 및 8개 이벤트 변경 없음.
+- data.source: 기존 provider 필드를 표시 변수 {provider}로 연결하고 승인된 실제 source_url과 고시 기준시각/단위/순도/방향 표시. 권리/출처/시각 미확인 실제 가격 숨김. demo 출처는 가상으로 명시. stale/unavailable 기존 계약 유지. 이론값은 실제 매입가가 아님을 결과 영역에서 명시.
+- LINK_MAP의 label만 고객에게 노출, page_id는 내부 링크 대상으로만 사용. note/식별자 미노출. 기존 라우트 후보 유지.
+- waitlist.demo_success는 시연에만, waitlist.success는 실제 서버 저장 성공에만, waitlist.verified는 실제 이메일 확인 성공에만 사용. 시연에서 실제 성공/확인 이벤트 발행 금지. 실제 정책 승인 전 실제 신청/확인 상태 비활성. 실제 수집/발송/운영 연결/배포 승인 아님.
+- DEV와 DESIGN은 이 기준으로 Phase 1 390/1440 및 상태별 QA를 제출. 기존 인수본 덮어쓰기 금지. 출시 문구/시각 최종 승인 및 운영 데이터·권리 정책은 별도 게이트.
