@@ -1,0 +1,144 @@
+{
+  "role": "DEV",
+  "task_id": "p01-r02",
+  "base_commit": "9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820",
+  "version": "v4.2-p01-r02",
+  "status": "SUBMITTED",
+  "files": [
+    {
+      "path": "prototype.html",
+      "type": "interactive prototype",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "GDS and COPY from approved integration candidates; synthetic fixture only",
+      "validation_status": "mock DOM and calculation PASS; 390/1440 browser BLOCKED"
+    },
+    {
+      "path": "inventory.md",
+      "type": "spec/report",
+      "page_ids": [],
+      "source_or_rights": "project records; public-safe summary, no actual quotes/PII",
+      "validation_status": "prepared for MASTER review"
+    },
+    {
+      "path": "phase2-backlog.md",
+      "type": "spec/report",
+      "page_ids": [],
+      "source_or_rights": "project records; public-safe summary, no actual quotes/PII",
+      "validation_status": "prepared for MASTER review"
+    },
+    {
+      "path": "PAGE_SPEC.md",
+      "type": "spec/report",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "project records; public-safe summary, no actual quotes/PII",
+      "validation_status": "prepared for MASTER review"
+    },
+    {
+      "path": "DATA_SPEC.md",
+      "type": "spec/report",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "project records; public-safe summary, no actual quotes/PII",
+      "validation_status": "prepared for MASTER review"
+    },
+    {
+      "path": "QA.md",
+      "type": "spec/report",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "project records; public-safe summary, no actual quotes/PII",
+      "validation_status": "partial; browser BLOCKED"
+    },
+    {
+      "path": "qa-browser.py",
+      "type": "local QA script",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "project records; public-safe summary, no actual quotes/PII",
+      "validation_status": "NOT RUN"
+    },
+    {
+      "path": "REPORT.md",
+      "type": "spec/report",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "project records; public-safe summary, no actual quotes/PII",
+      "validation_status": "prepared for MASTER review"
+    },
+    {
+      "path": "manifest.json",
+      "type": "manifest",
+      "page_ids": [],
+      "source_or_rights": "submission metadata",
+      "validation_status": "prepared"
+    }
+  ]
+}
