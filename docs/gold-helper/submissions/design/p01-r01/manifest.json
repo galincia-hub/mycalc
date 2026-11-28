@@ -1,0 +1,156 @@
+{
+  "role": "design",
+  "task_id": "p01-r01",
+  "base_commit": "ec9d84fbf3fe813cdf062633181a45c252a5f5ab",
+  "version": "v4.2-phase1-design-intake",
+  "status": "submitted_pending_review",
+  "files": [
+    {
+      "path": "DESIGN_SYSTEM.md",
+      "type": "document",
+      "version": "p01-r01",
+      "status": "draft",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own documentation; CONTRACT v0.1 and existing design references",
+      "validation_status": "reviewed, Phase 1 visual QA pending"
+    },
+    {
+      "path": "tokens.json",
+      "type": "tokens",
+      "version": "p01-r01",
+      "status": "draft",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own documentation; CONTRACT v0.1 and existing design references",
+      "validation_status": "JSON parsed, candidate values only"
+    },
+    {
+      "path": "page-map.md",
+      "type": "document",
+      "version": "p01-r01",
+      "status": "draft",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own documentation; CONTRACT v0.1 and existing design references",
+      "validation_status": "reviewed, Phase 1 visual QA pending"
+    },
+    {
+      "path": "asset-rights.md",
+      "type": "document",
+      "version": "p01-r01",
+      "status": "draft",
+      "page_ids": [],
+      "source_or_rights": "own documentation; CONTRACT v0.1 and existing design references",
+      "validation_status": "reviewed, Phase 1 visual QA pending"
+    },
+    {
+      "path": "inventory.md",
+      "type": "document",
+      "version": "p01-r01",
+      "status": "draft",
+      "page_ids": [],
+      "source_or_rights": "own documentation; CONTRACT v0.1 and existing design references",
+      "validation_status": "reviewed, Phase 1 visual QA pending"
+    },
+    {
+      "path": "REPORT.md",
+      "type": "document",
+      "version": "p01-r01",
+      "status": "draft",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own documentation; CONTRACT v0.1 and existing design references",
+      "validation_status": "reviewed, Phase 1 visual QA pending"
+    },
+    {
+      "path": "archive/gold_design_system_v1.md",
+      "type": "document",
+      "version": "v4.1 GDS v1.0",
+      "status": "legacy_unapproved",
+      "page_ids": [],
+      "source_or_rights": "own prior technical text; extracted from original, no external asset binary",
+      "validation_status": "source read; byte equivalence not asserted"
+    },
+    {
+      "path": "archive/gold_design_tokens_v1.css",
+      "type": "legacy_style_reference",
+      "version": "v4.1 GDS v1.0",
+      "status": "legacy_unapproved",
+      "page_ids": [],
+      "source_or_rights": "own prior technical text; extracted from original, no external asset binary",
+      "validation_status": "source read; byte equivalence not asserted"
+    },
+    {
+      "path": "manifest.json",
+      "type": "manifest",
+      "version": "p01-r01",
+      "status": "draft",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own submission inventory",
+      "validation_status": "JSON serialized"
+    }
+  ],
+  "withheld_originals": {
+    "count": 14,
+    "location": "conversation originals and nonpublic downloadable ZIP; see inventory.md",
+    "reason": "public rights/scope not confirmed; no external public preview authorized"
+  },
+  "approval": "MASTER only"
+}

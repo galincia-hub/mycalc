@@ -1,0 +1,13 @@
+# WP-2 DESIGN — 인수 및 기존 산출물 제출
+- 담당: DESIGN / p01-r01 / v4.2 Phase 1
+- 기준: gold-helper-integration @ ec9d84fbf3fe813cdf062633181a45c252a5f5ab
+- 상태: SUBMITTED 예정(Draft PR 제출 확인 시), 승인 아님. 기획 64% / 본개발 0% 기존 MASTER 수치 유지. MASTER_PROGRESS 직접 수정 금지.
+- 이번 범위: 공통 문서 3개 정독, 기존 PR/담당 경로 확인(작업 시작 시 해당 base PR 없음), 디자인 파일 및 참고자료 인벤토리, 원본 보존, GDS 후보 토큰과 Phase 1 페이지/컴포넌트/상태 매핑.
+- 파일: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [tokens.json](tokens.json), [page-map.md](page-map.md), [inventory.md](inventory.md), [asset-rights.md](asset-rights.md), [manifest.json](manifest.json), archive/gold_design_system_v1.md, archive/gold_design_tokens_v1.css.
+- 이전 자료: 16개 원본 ZIP 무결성 통과. 공개 미확인 이미지, HTML 및 이전 작업기록은 대화/다운로드용 ZIP 보존(공개 GitHub 미등록). 영구 비공개 저장 경로 승인 및 실물 전달 검증 미완. Canva 프로젝트명 검색 0건, 외부 원본/링크 미확보.
+- 변경 이유: v4.1 전체 설계는 역사 자료로 보존하고, MASTER v4.2 Phase 1의 P01~P10/SYS 및 출시 알림 수요 검증으로 제출 범위를 한정. 기존 기획 삭제 없음, 신규 화면/기능/카피/DB/운영 URL 변경 없음.
+- 디자인 결정: 토스/뱅크샐러드 혼합 A/B/C 후보만 제작된 상태. 최종 선택 없음. 기존 GDS v1.0 값은 후보. A/B/C 숫자·실시간 오인 등 결함을 기록. 계약에 없는 chart ID는 제안만.
+- 의존성: DEV 데이터 권리/지연 및 시연 상태, MKT content key/CTA/동의 문구, MASTER 범위·토큰 승인. 원본 5개/99개/20개 미확보 상태 유지. 실제 회원·포트폴리오·투자분석은 2차 보존만.
+- 검수: 3개 기준 문서/파일 존재/이미지 크기/ZIP 검사/기존 기록 대조. 실제 390/1440 캡처는 v4.1, Phase 1 화면·상태 실기기/접근성/브라우저 테스트 미실시. Canva 검색 결과 없음. JSON 직렬화 및 page_id 대조. 저장소 내 배포 설정·workflow 파일 확인 결과 미발견, 외부 Netlify 브랜치 프리뷰 설정 확인 불가; 공개 실행형 HTML 및 배포 작업 없음. 제출은 문서/토큰만, PR 병합하지 않음.
+- 다음: MASTER 검수 및 기존 시안 선택/공개 권리 판단 → Phase 1 홈/금값 확인/알림 화면과 상태 규격 구체화 → 390/1440 검수 → 승인 후 이관.
+- MASTER 결정 필요: 디자인 방향 및 토큰 승인; 비공개 원본 영구 저장 위치/공개 가능 에셋 확정; DEV/MKT 계약 연결. 이 PR의 HEAD SHA는 GitHub PR 메타데이터를 정본으로 사용(자기 커밋 안에 자기 SHA 기입 불가능).
