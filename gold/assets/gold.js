@@ -59,3 +59,29 @@ document.addEventListener('DOMContentLoaded', () => {
     cta.addEventListener('click', () => { Gold.once('portfolio_cta_click', 'interest'); cta.textContent = '관심을 표시했어요'; });
   }
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  const weightForm = document.querySelector('[data-weight]');
+  if (weightForm) {
+    const result = document.querySelector('[data-weight-result]');
+    weightForm.addEventListener('input', () => { result.textContent = ''; });
+    weightForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const value = Number(weightForm.elements.weight.value), unit = weightForm.elements.unit.value;
+      const grams = Gold.toGrams(value, unit);
+      if (!Number.isFinite(grams) || grams < .001 || grams > 37500) { result.className = 'error'; result.textContent = '무게는 0.001~37,500g 범위로 입력해 주세요.'; return; }
+      result.className = 'result'; result.textContent = '환산 결과: ' + Number((unit === 'don' ? grams : grams / 3.75).toPrecision(12)).toLocaleString('ko-KR', {maximumFractionDigits: 12}) + (unit === 'don' ? 'g' : '돈'); Gold.emit('result_view', 'weight');
+    });
+  }
+  const comparison = document.querySelector('[data-comparison]');
+  if (comparison) {
+    const result = document.querySelector('[data-comparison-result]');
+    comparison.addEventListener('input', () => { result.textContent = ''; });
+    comparison.addEventListener('submit', event => {
+      event.preventDefault();
+      const buy = Number(comparison.elements.buy.value), sell = Number(comparison.elements.sell.value), difference = Math.round(buy - sell);
+      if (!comparison.elements.conditions.value || !Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell <= 0 || !Number.isSafeInteger(difference) || !Number.isSafeInteger(Math.round(buy)) || !Number.isSafeInteger(Math.round(sell))) { result.className = 'error'; result.textContent = '같은 조건을 확인하고 유효한 기준가를 입력해 주세요.'; return; }
+      result.className = 'result'; result.textContent = '살 때 − 팔 때 차액: ' + difference.toLocaleString('ko-KR') + '원/' + comparison.elements.unit.value; Gold.emit('result_view', 'buy-sell');
+    });
+  }
+});
