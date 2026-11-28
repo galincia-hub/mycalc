@@ -1,0 +1,150 @@
+/* 금값 도우미 공통 스타일 (.gold-app 아래에 스코프) */
+.gold-app {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --ink: #191c1e;
+  --secondary: #606467;
+  --muted: #808385;
+  --line: #ece9e4;
+  --neutral: #f5f4f2;
+  --gold: #987437;
+  --gold-dark: #806022;
+  --gold-mid: #d8b875;
+  --gold-light: #e8dbc6;
+  --gold-wash: #faf3e4;
+  --positive: #c53b32;
+  --positive-wash: #fff0ec;
+  --negative: #396ba9;
+  --negative-wash: #edf4ff;
+  --status-green: #34794b;
+  --status-wash: #eef7ee;
+  --radius-card: 17px;
+  --radius-button: 11px;
+  --radius-chip: 9px;
+  --pad: 16px;
+  --card-pad: 17px;
+  --gap: 10px;
+  --font: Pretendard, 'Noto Sans CJK KR', 'Apple SD Gothic Neo', system-ui, sans-serif;
+  box-sizing: border-box;
+  width: 100%; max-width: 390px; margin: 0 auto;
+  background: var(--canvas); color: var(--ink);
+  font: 14px/1.48 var(--font); letter-spacing: -.35px;
+  -webkit-font-smoothing: antialiased;
+}
+.gold-app *, .gold-app *::before, .gold-app *::after {box-sizing: border-box;}
+.gold-app button {font: inherit; color: inherit; cursor: pointer;}
+.gold-app button:focus-visible, .gold-app a:focus-visible {outline: 2px solid var(--gold-dark); outline-offset: 3px;}
+.gold-app p,.gold-app h1,.gold-app h2,.gold-app h3 {margin:0;}
+.gold-app h1 {font-size:22px;font-weight:800;line-height:1.32;letter-spacing:-.65px;}
+.gold-app h2 {font-size:17px;font-weight:750;line-height:1.38;letter-spacing:-.45px;}
+.gold-app .muted {color:var(--secondary);font-size:13px;line-height:1.5;}
+.gold-app .micro {font-size:11px;color:var(--secondary);line-height:1.4;}
+.gold-app .numeric {font-variant-numeric:tabular-nums;white-space:nowrap;}
+.gold-app .app-header {height:65px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;}
+.gold-app .brand {display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.7px;}
+.gold-app .brand-mark {width:25px;height:24px;color:var(--gold);}
+.gold-app .icon-button {position:relative;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0;}
+.gold-app .icon-button svg {width:23px;height:23px;}
+.gold-app .dot {position:absolute;top:9px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--positive);border:1px solid white;}
+.gold-app .app-main {padding:0 var(--pad) 17px;display:flex;flex-direction:column;gap:var(--gap);}
+.gold-app .page-intro {margin:0 2px 3px;display:grid;gap:4px;}
+.gold-app .card {border:1px solid var(--line);border-radius:var(--radius-card);background:var(--surface);padding:var(--card-pad);min-width:0;box-shadow:0 2px 8px rgba(35,28,16,.025);}
+.gold-app .card-heading {display:flex;align-items:center;gap:5px;color:var(--gold-dark);font-weight:750;font-size:15px;}
+.gold-app .info {display:inline-grid;place-items:center;width:15px;height:15px;border:1px solid #8a8c8e;border-radius:50%;font:600 10px/1 Arial;color:#777b7f;letter-spacing:0;}
+.gold-app .total-row {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 0;}
+.gold-app .hero-amount {font-size:32px;line-height:1.18;font-weight:850;letter-spacing:-1.45px;}
+.gold-app .hero-amount .unit {font-size:29px;letter-spacing:-1.4px;}
+.gold-app .return-badge {flex:none;text-align:center;background:var(--gold-wash);color:var(--gold-dark);border-radius:13px;padding:8px 12px;font-size:11px;font-weight:650;line-height:1.4;}
+.gold-app .return-badge b {display:block;color:var(--positive);font-size:19px;letter-spacing:-.6px;}
+.gold-app .allocation {display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:15px;margin-top:14px;}
+.gold-app .donut {position:relative;width:110px;height:110px;display:grid;place-items:center;}
+.gold-app .donut svg {position:absolute;inset:0;width:100%;height:100%;}
+.gold-app .donut-label {text-align:center;font-size:13px;color:var(--secondary);line-height:1.3;font-weight:600;}
+.gold-app .legend {display:grid;gap:8px;}
+.gold-app .legend-row {display:grid;grid-template-columns:11px minmax(0,1fr) auto;align-items:center;gap:6px;font-size:12px;line-height:1.35;letter-spacing:-.4px;}
+.gold-app .legend-row strong {font-size:13px;font-weight:700;}
+.gold-app .legend-dot {width:11px;height:11px;border-radius:50%;}
+.gold-app .trend-card {padding-top:13px;padding-bottom:13px;}
+.gold-app .periods {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 10px;}
+.gold-app .period {border:1px solid transparent;border-radius:var(--radius-chip);background:var(--neutral);font-size:12px;font-weight:650;height:33px;padding:0 2px;}
+.gold-app .period[aria-pressed=true] {background:white;border-color:var(--gold);color:var(--ink);}
+.gold-app .trend-gain {color:var(--positive);font-size:16px;font-weight:800;display:flex;gap:12px;align-items:center;margin:0 0 4px;}
+.gold-app .line-chart {width:100%;height:57px;display:block;overflow:visible;}
+.gold-app .chart-labels {display:flex;justify-content:space-between;gap:4px;font-size:11px;color:var(--secondary);margin-top:4px;}
+.gold-app .section-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;margin:1px 3px 7px;}
+.gold-app .section-heading small {font-size:12px;color:var(--secondary);font-weight:400;}
+.gold-app .section-heading .count {font-weight:500;font-size:13px;}
+.gold-app .asset-list {padding:0 13px;border-radius:15px;}
+.gold-app .asset-row {display:grid;grid-template-columns:34px minmax(0,1fr) auto 65px 10px;gap:7px;align-items:center;min-height:54px;padding:8px 0;border-bottom:1px solid var(--line);}
+.gold-app .asset-row:last-child {border:0;}
+.gold-app .asset-icon {width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--gold-wash);color:var(--gold-dark);flex:none;}
+.gold-app .asset-icon svg {width:24px;height:24px;stroke-width:1.65;}
+.gold-app .asset-name {font-size:13px;font-weight:750;line-height:1.35;}
+.gold-app .asset-detail {font-size:11px;line-height:1.35;color:var(--secondary);}
+.gold-app .asset-value {font-size:13px;font-weight:750;letter-spacing:-.5px;white-space:nowrap;}
+.gold-app .gain-badge {border-radius:8px;background:var(--positive-wash);color:var(--positive);text-align:center;padding:4px 2px;font-size:10px;line-height:1.25;font-weight:700;letter-spacing:-.35px;white-space:nowrap;}
+.gold-app .gain-badge span {display:block;}
+.gold-app .chevron {width:13px;height:13px;color:var(--ink);}
+.gold-app .primary-button {width:100%;min-height:45px;border:1px solid transparent;border-radius:var(--radius-button);background:var(--gold-dark);color:#fff;font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;}
+.gold-app .primary-button:disabled {background:#efeeeb;color:#78746d;cursor:not-allowed;}
+.gold-app .outline-button {width:100%;min-height:43px;border:1px solid var(--gold);border-radius:var(--radius-button);background:white;color:var(--gold-dark);font-weight:750;}
+.gold-app .bottom-nav {display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:8px 5px 10px;background:white;}
+.gold-app .nav-item {min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--secondary);}
+.gold-app .nav-item svg {width:22px;height:22px;}
+.gold-app .nav-item.is-active {color:var(--gold-dark);font-weight:800;}
+.gold-app .market-head {display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.gold-app .market-head .card-heading {font-size:14px;}
+.gold-app .status-tag {display:inline-flex;align-items:center;gap:4px;background:var(--status-wash);color:var(--status-green);border-radius:10px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap;}
+.gold-app .status-tag::before {content:'';width:5px;height:5px;border-radius:50%;background:currentColor;}
+.gold-app .market-change {color:var(--positive);text-align:right;font-size:12px;font-weight:750;line-height:1.45;}
+.gold-app .market-spark {height:31px;width:100%;display:block;margin:0 0 8px;}
+.gold-app .switch {display:grid;grid-template-columns:1fr 1fr;background:var(--neutral);padding:3px;border:1px solid var(--line);border-radius:18px;gap:3px;}
+.gold-app .switch button {height:34px;border:1px solid transparent;border-radius:15px;background:transparent;font-size:14px;font-weight:700;}
+.gold-app .switch button[aria-pressed=true] {background:white;border-color:var(--gold);color:var(--gold-dark);}
+.gold-app .market-label {margin:12px 0 6px;font-size:12px;font-weight:750;}
+.gold-app .market-label span {font-weight:400;color:var(--secondary);font-size:11px;}
+.gold-app .market-quotes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 10px;}
+.gold-app .quote {border-radius:9px;background:var(--neutral);padding:7px 6px;font-size:11px;line-height:1.45;min-width:0;}
+.gold-app .quote.selected {background:var(--gold-wash);border:1px solid #d6b36d;padding:6px 5px;}
+.gold-app .quote b {font-size:12px;font-weight:750;display:block;white-space:nowrap;letter-spacing:-.55px;}
+.gold-app .quote .delta {color:var(--positive);font-size:10px;font-weight:700;}
+.gold-app .teaser {display:grid;grid-template-columns:34px 1fr 16px;gap:10px;align-items:center;padding:13px 15px;}
+.gold-app .teaser h2 {font-size:15px;}
+.gold-app .tiles {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+.gold-app .tile {display:grid;grid-template-columns:33px minmax(0,1fr) 10px;align-items:center;gap:7px;border:1px solid var(--line);border-radius:13px;padding:9px 8px;background:white;min-height:58px;}
+.gold-app .tile .asset-icon {width:33px;height:33px;}
+.gold-app .tile .asset-name {font-size:12px;}
+.gold-app .tile .asset-detail {font-size:10px;}
+.gold-app .guide {display:flex;align-items:flex-start;gap:10px;padding:13px 15px;}
+.gold-app .guide h2 {font-size:15px;margin-bottom:2px;}
+.gold-app .guide .asset-icon {background:#edf4f8;color:#42738a;}
+/* PC adaptation, not a separate visual identity. Actual DEV grid may place content in two columns. */
+@media (min-width:761px) {.gold-app.gold-desktop {max-width:1120px;--pad:24px;--card-pad:22px;}.gold-desktop .app-main {display:grid;grid-template-columns: minmax(0, 1.2fr) minmax(0,1fr);gap:16px;}.gold-desktop .page-intro {grid-column:1/-1;}.gold-desktop .bottom-nav {max-width:600px;margin:0 auto;}}
+@media (prefers-reduced-motion:reduce) {.gold-app *{scroll-behavior:auto!important;transition:none!important;animation:none!important;}}
+/* Align the final chevron within its grid track. */
+.gold-app .asset-row {grid-template-columns:34px minmax(0,1fr) auto 65px 13px;}
+.gold-app .tile {grid-template-columns:33px minmax(0,1fr) 13px;}
+/* 실제 조작 영역과 페이지 공통 배치 */
+.gold-app .period,.gold-app .switch button,.gold-app .outline-button {min-height:44px;height:auto;}
+body {margin:0;background:#fff;}
+.gold-app a {color:inherit;text-decoration:none;}
+.gold-app a:focus-visible,.gold-app input:focus-visible,.gold-app select:focus-visible {outline:2px solid #806022;outline-offset:3px;}
+.gold-app .brand {min-height:44px;color:#191c1e;}
+.gold-app .app-main {padding-bottom:30px;}
+.gold-app .card {display:grid;align-content:start;gap:12px;}
+.gold-app .card a:not(.primary-button) {color:#806022;min-height:44px;display:flex;align-items:center;}
+.gold-app .card p {line-height:1.6;}
+.gold-app label {display:grid;gap:5px;font-weight:700;}
+.gold-app input,.gold-app select {width:100%;min-height:44px;padding:9px;border:1px solid #a8a5a0;border-radius:9px;background:white;color:#191c1e;font:inherit;}
+.gold-app .field-row {display:grid;grid-template-columns:2fr 1fr;gap:10px;}
+.gold-app .error {color:#a32020;}
+.gold-app .result {overflow-wrap:anywhere;font-size:24px;font-weight:800;color:#806022;}
+.gold-app .footer {padding:20px 18px 95px;color:#606467;}
+.gold-app .footer a {display:inline-flex;min-height:44px;align-items:center;}
+.gold-app .footer a + a {margin-left:16px;}
+.gold-app .bottom-nav {position:fixed;bottom:0;left:0;right:0;z-index:5;padding-bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px #0000000a;}
+.gold-app .nav-item {text-align:center;}
+@media (min-width:761px) {.gold-app.gold-desktop .bottom-nav {position:static;max-width:none;} .gold-app .footer {padding-bottom:20px;} }
+
+/* 하단 고정 내비가 키보드 포커스 대상을 가리지 않도록 */
+html {scroll-padding-bottom:90px;}
