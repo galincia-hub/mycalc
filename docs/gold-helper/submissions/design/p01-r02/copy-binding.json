@@ -1,0 +1,270 @@
+{
+  "source": "../../marketing/p01-r02/COPY.json",
+  "copy_blob_sha": "ba93a88b9dd6fb5d184195d7bd827b82a1052c26",
+  "link_source": "../../marketing/p01-r02/LINK_MAP.json",
+  "link_blob_sha": "22d183b82338d7047534383d126cacf5c912fc6c",
+  "original_pr": 8,
+  "latest_approved_candidate_pr": 9,
+  "available_records": 135,
+  "rendered_key_count": 93,
+  "rendered_keys": [
+    "P01.cta.portfolio",
+    "P01.cta.related",
+    "P01.data.as_of",
+    "P01.data.demo",
+    "P01.data.source",
+    "P01.hero.answer",
+    "P01.hero.h1",
+    "P01.result.disclaimer",
+    "P01.result.label",
+    "P02.cta.portfolio",
+    "P02.cta.related",
+    "P02.data.as_of",
+    "P02.data.demo",
+    "P02.data.source",
+    "P02.data.stale",
+    "P02.data.unavailable",
+    "P02.hero.answer",
+    "P02.hero.h1",
+    "P02.result.disclaimer",
+    "P02.result.label",
+    "P03.cta.portfolio",
+    "P03.cta.related",
+    "P03.hero.answer",
+    "P03.hero.h1",
+    "P03.result.disclaimer",
+    "P03.result.label",
+    "P04.cta.portfolio",
+    "P04.cta.related",
+    "P04.data.as_of",
+    "P04.data.demo",
+    "P04.data.source",
+    "P04.hero.answer",
+    "P04.hero.h1",
+    "P04.result.disclaimer",
+    "P04.result.input_error",
+    "P04.result.label",
+    "P04.result.theoretical",
+    "P05.cta.portfolio",
+    "P05.cta.related",
+    "P05.data.as_of",
+    "P05.data.demo",
+    "P05.data.source",
+    "P05.hero.answer",
+    "P05.hero.h1",
+    "P05.result.disclaimer",
+    "P05.result.theoretical",
+    "P06.cta.portfolio",
+    "P06.cta.related",
+    "P06.data.as_of",
+    "P06.data.demo",
+    "P06.data.source",
+    "P06.hero.answer",
+    "P06.hero.h1",
+    "P06.result.disclaimer",
+    "P06.result.theoretical",
+    "P07.cta.portfolio",
+    "P07.cta.related",
+    "P07.data.as_of",
+    "P07.data.demo",
+    "P07.data.source",
+    "P07.hero.answer",
+    "P07.hero.h1",
+    "P07.result.disclaimer",
+    "P07.result.label",
+    "P08.cta.portfolio",
+    "P08.cta.related",
+    "P08.data.as_of",
+    "P08.data.demo",
+    "P08.data.source",
+    "P08.hero.answer",
+    "P08.hero.h1",
+    "P08.result.disclaimer",
+    "P08.result.label",
+    "P09.cta.portfolio",
+    "P09.cta.related",
+    "P09.hero.answer",
+    "P09.hero.h1",
+    "P09.result.disclaimer",
+    "P09.result.label",
+    "P10.cta.portfolio",
+    "P10.cta.related",
+    "P10.hero.answer",
+    "P10.hero.h1",
+    "P10.waitlist.consent",
+    "P10.waitlist.demo",
+    "P10.waitlist.demo_success",
+    "P10.waitlist.disabled",
+    "P10.waitlist.email_label",
+    "P10.waitlist.error",
+    "SYS.cta.related",
+    "SYS.hero.answer",
+    "SYS.hero.h1",
+    "SYS.waitlist.consent"
+  ],
+  "related_links": {
+    "P01": [
+      {
+        "page_id": "P02",
+        "label": "금시세 보기"
+      },
+      {
+        "page_id": "P04",
+        "label": "돌반지 금값"
+      },
+      {
+        "page_id": "P07",
+        "label": "장신구 금값"
+      }
+    ],
+    "P02": [
+      {
+        "page_id": "P03",
+        "label": "돈·그램 환산"
+      },
+      {
+        "page_id": "P05",
+        "label": "18K"
+      },
+      {
+        "page_id": "P06",
+        "label": "14K"
+      },
+      {
+        "page_id": "P08",
+        "label": "가격 차이"
+      }
+    ],
+    "P03": [
+      {
+        "page_id": "P02",
+        "label": "금시세"
+      },
+      {
+        "page_id": "P04",
+        "label": "돌반지 금값"
+      },
+      {
+        "page_id": "P07",
+        "label": "장신구 금값"
+      }
+    ],
+    "P04": [
+      {
+        "page_id": "P03",
+        "label": "무게 환산"
+      },
+      {
+        "page_id": "P07",
+        "label": "다른 장신구 금값"
+      },
+      {
+        "page_id": "P09",
+        "label": "판매 준비"
+      }
+    ],
+    "P05": [
+      {
+        "page_id": "P06",
+        "label": "14K 시세"
+      },
+      {
+        "page_id": "P07",
+        "label": "장신구 금값"
+      },
+      {
+        "page_id": "P08",
+        "label": "가격 차이"
+      }
+    ],
+    "P06": [
+      {
+        "page_id": "P05",
+        "label": "18K 시세"
+      },
+      {
+        "page_id": "P07",
+        "label": "장신구 금값"
+      },
+      {
+        "page_id": "P08",
+        "label": "가격 차이"
+      }
+    ],
+    "P07": [
+      {
+        "page_id": "P05",
+        "label": "18K"
+      },
+      {
+        "page_id": "P06",
+        "label": "14K"
+      },
+      {
+        "page_id": "P09",
+        "label": "판매 체크리스트"
+      }
+    ],
+    "P08": [
+      {
+        "page_id": "P02",
+        "label": "금시세"
+      },
+      {
+        "page_id": "P07",
+        "label": "내 장신구 금값"
+      },
+      {
+        "page_id": "P09",
+        "label": "판매 준비"
+      }
+    ],
+    "P09": [
+      {
+        "page_id": "P02",
+        "label": "시세"
+      },
+      {
+        "page_id": "P04",
+        "label": "돌반지"
+      },
+      {
+        "page_id": "P07",
+        "label": "장신구 금값"
+      }
+    ],
+    "P10": [
+      {
+        "page_id": "P01",
+        "label": "홈"
+      },
+      {
+        "page_id": "P07",
+        "label": "내 금값 확인"
+      }
+    ],
+    "SYS": [
+      {
+        "page_id": "P10",
+        "label": "출시 알림 안내"
+      }
+    ]
+  },
+  "cta_targets": {
+    "P01": "P10",
+    "P02": "P10",
+    "P03": "P10",
+    "P04": "P10",
+    "P05": "P10",
+    "P06": "P10",
+    "P07": "P10",
+    "P08": "P10",
+    "P09": "P10",
+    "P10": "P10"
+  },
+  "notes": [
+    "P10 CTA disabled; no submit or navigation behavior in static SVG.",
+    "SEO and conditional keys not shown remain in COPY.",
+    "Functional labels are design annotations; not new approved marketing copy."
+  ]
+}

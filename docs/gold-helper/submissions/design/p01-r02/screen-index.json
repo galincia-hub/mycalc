@@ -1,0 +1,460 @@
+[
+  {
+    "path": "screens/p01-390.svg",
+    "page_id": "P01",
+    "width": 390,
+    "height": 1461,
+    "keys": [
+      "P01.hero.h1",
+      "P01.hero.answer",
+      "P01.result.label",
+      "P01.data.demo",
+      "P01.data.source",
+      "P01.data.as_of",
+      "P01.result.disclaimer",
+      "P01.cta.related",
+      "P01.cta.portfolio"
+    ],
+    "text_lines": 35,
+    "estimated_overflow": 0,
+    "git_blob_sha": "7dae6eeb14eef8c8255ba044d3e0cf0b0fac9de5"
+  },
+  {
+    "path": "screens/p01-1440.svg",
+    "page_id": "P01",
+    "width": 1440,
+    "height": 940,
+    "keys": [
+      "P01.hero.h1",
+      "P01.hero.answer",
+      "P01.result.label",
+      "P01.data.demo",
+      "P01.data.source",
+      "P01.data.as_of",
+      "P01.result.disclaimer",
+      "P01.cta.related",
+      "P01.cta.portfolio"
+    ],
+    "text_lines": 31,
+    "estimated_overflow": 0,
+    "git_blob_sha": "372acae1967512112cf36fac51acb4e9837f4e9d"
+  },
+  {
+    "path": "screens/p02-390.svg",
+    "page_id": "P02",
+    "width": 390,
+    "height": 1414,
+    "keys": [
+      "P02.hero.h1",
+      "P02.hero.answer",
+      "P02.data.demo",
+      "P02.data.source",
+      "P02.data.as_of",
+      "P02.result.label",
+      "P02.result.disclaimer",
+      "P02.cta.related",
+      "P02.cta.portfolio"
+    ],
+    "text_lines": 35,
+    "estimated_overflow": 0,
+    "git_blob_sha": "696ad348f59767cf4a0f74d3ad2f03cbea01ec29"
+  },
+  {
+    "path": "screens/p02-1440.svg",
+    "page_id": "P02",
+    "width": 1440,
+    "height": 909,
+    "keys": [
+      "P02.hero.h1",
+      "P02.hero.answer",
+      "P02.data.demo",
+      "P02.data.source",
+      "P02.data.as_of",
+      "P02.result.label",
+      "P02.result.disclaimer",
+      "P02.cta.related",
+      "P02.cta.portfolio"
+    ],
+    "text_lines": 33,
+    "estimated_overflow": 0,
+    "git_blob_sha": "b756fd6ac43638d77e48a6d7a57f9664ddeb6b2d"
+  },
+  {
+    "path": "screens/p03-390.svg",
+    "page_id": "P03",
+    "width": 390,
+    "height": 1005,
+    "keys": [
+      "P03.hero.h1",
+      "P03.hero.answer",
+      "P03.result.label",
+      "P03.result.disclaimer",
+      "P03.cta.related",
+      "P03.cta.portfolio"
+    ],
+    "text_lines": 23,
+    "estimated_overflow": 0,
+    "git_blob_sha": "1f3ff81b497782796ef0364170e4cbfa41bf29a6"
+  },
+  {
+    "path": "screens/p03-1440.svg",
+    "page_id": "P03",
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      "P03.hero.h1",
+      "P03.hero.answer",
+      "P03.result.label",
+      "P03.result.disclaimer",
+      "P03.cta.related",
+      "P03.cta.portfolio"
+    ],
+    "text_lines": 22,
+    "estimated_overflow": 0,
+    "git_blob_sha": "216e66788531f1bb3bab5fb5b25fd75e5494dcca"
+  },
+  {
+    "path": "screens/p04-390.svg",
+    "page_id": "P04",
+    "width": 390,
+    "height": 1429,
+    "keys": [
+      "P04.hero.h1",
+      "P04.hero.answer",
+      "P04.result.label",
+      "P04.data.demo",
+      "P04.data.source",
+      "P04.data.as_of",
+      "P04.result.disclaimer",
+      "P04.cta.related",
+      "P04.cta.portfolio"
+    ],
+    "text_lines": 39,
+    "estimated_overflow": 0,
+    "git_blob_sha": "2f03917af16fec972889765921d824812c6a902d"
+  },
+  {
+    "path": "screens/p04-1440.svg",
+    "page_id": "P04",
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      "P04.hero.h1",
+      "P04.hero.answer",
+      "P04.result.label",
+      "P04.data.demo",
+      "P04.data.source",
+      "P04.data.as_of",
+      "P04.result.disclaimer",
+      "P04.cta.related",
+      "P04.cta.portfolio"
+    ],
+    "text_lines": 34,
+    "estimated_overflow": 0,
+    "git_blob_sha": "331f3bc749e8c3a1e71d4157bbef07ade9904de8"
+  },
+  {
+    "path": "screens/p05-390.svg",
+    "page_id": "P05",
+    "width": 390,
+    "height": 1471,
+    "keys": [
+      "P05.hero.h1",
+      "P05.hero.answer",
+      "P05.result.theoretical",
+      "P05.data.demo",
+      "P05.data.source",
+      "P05.data.as_of",
+      "P05.result.disclaimer",
+      "P05.cta.related",
+      "P05.cta.portfolio"
+    ],
+    "text_lines": 39,
+    "estimated_overflow": 0,
+    "git_blob_sha": "9bce887b4a70e6ece9f06a7e394da9959b8b3d80"
+  },
+  {
+    "path": "screens/p05-1440.svg",
+    "page_id": "P05",
+    "width": 1440,
+    "height": 905,
+    "keys": [
+      "P05.hero.h1",
+      "P05.hero.answer",
+      "P05.result.theoretical",
+      "P05.data.demo",
+      "P05.data.source",
+      "P05.data.as_of",
+      "P05.result.disclaimer",
+      "P05.cta.related",
+      "P05.cta.portfolio"
+    ],
+    "text_lines": 34,
+    "estimated_overflow": 0,
+    "git_blob_sha": "2a4eeeb5dffe693149372587533d29738d8aad7c"
+  },
+  {
+    "path": "screens/p06-390.svg",
+    "page_id": "P06",
+    "width": 390,
+    "height": 1485,
+    "keys": [
+      "P06.hero.h1",
+      "P06.hero.answer",
+      "P06.result.theoretical",
+      "P06.data.demo",
+      "P06.data.source",
+      "P06.data.as_of",
+      "P06.result.disclaimer",
+      "P06.cta.related",
+      "P06.cta.portfolio"
+    ],
+    "text_lines": 40,
+    "estimated_overflow": 0,
+    "git_blob_sha": "529f4d9ac48f8e5a97b112d7bd0d229b42f2c49e"
+  },
+  {
+    "path": "screens/p06-1440.svg",
+    "page_id": "P06",
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      "P06.hero.h1",
+      "P06.hero.answer",
+      "P06.result.theoretical",
+      "P06.data.demo",
+      "P06.data.source",
+      "P06.data.as_of",
+      "P06.result.disclaimer",
+      "P06.cta.related",
+      "P06.cta.portfolio"
+    ],
+    "text_lines": 34,
+    "estimated_overflow": 0,
+    "git_blob_sha": "8a0aa7183aad79c32b323f0c824a9771effbb91a"
+  },
+  {
+    "path": "screens/p07-390.svg",
+    "page_id": "P07",
+    "width": 390,
+    "height": 1558,
+    "keys": [
+      "P07.hero.h1",
+      "P07.hero.answer",
+      "P07.result.label",
+      "P07.data.demo",
+      "P07.data.source",
+      "P07.data.as_of",
+      "P07.result.disclaimer",
+      "P07.cta.related",
+      "P07.cta.portfolio"
+    ],
+    "text_lines": 44,
+    "estimated_overflow": 0,
+    "git_blob_sha": "3267e307d58d2b50d85e7e246e70f4cc5a3c71be"
+  },
+  {
+    "path": "screens/p07-1440.svg",
+    "page_id": "P07",
+    "width": 1440,
+    "height": 986,
+    "keys": [
+      "P07.hero.h1",
+      "P07.hero.answer",
+      "P07.result.label",
+      "P07.data.demo",
+      "P07.data.source",
+      "P07.data.as_of",
+      "P07.result.disclaimer",
+      "P07.cta.related",
+      "P07.cta.portfolio"
+    ],
+    "text_lines": 39,
+    "estimated_overflow": 0,
+    "git_blob_sha": "8cec072f85e539b37da411cdfa97eb77cbcc07a4"
+  },
+  {
+    "path": "screens/p08-390.svg",
+    "page_id": "P08",
+    "width": 390,
+    "height": 1183,
+    "keys": [
+      "P08.hero.h1",
+      "P08.hero.answer",
+      "P08.result.label",
+      "P08.data.demo",
+      "P08.data.source",
+      "P08.data.as_of",
+      "P08.result.disclaimer",
+      "P08.cta.related",
+      "P08.cta.portfolio"
+    ],
+    "text_lines": 29,
+    "estimated_overflow": 0,
+    "git_blob_sha": "36b653032159d0fe18558c266521e3cd52d234e1"
+  },
+  {
+    "path": "screens/p08-1440.svg",
+    "page_id": "P08",
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      "P08.hero.h1",
+      "P08.hero.answer",
+      "P08.result.label",
+      "P08.data.demo",
+      "P08.data.source",
+      "P08.data.as_of",
+      "P08.result.disclaimer",
+      "P08.cta.related",
+      "P08.cta.portfolio"
+    ],
+    "text_lines": 24,
+    "estimated_overflow": 0,
+    "git_blob_sha": "d2c93c95faf58b2c62351dcb5e9cb8231e68974b"
+  },
+  {
+    "path": "screens/p09-390.svg",
+    "page_id": "P09",
+    "width": 390,
+    "height": 1075,
+    "keys": [
+      "P09.hero.h1",
+      "P09.hero.answer",
+      "P09.result.label",
+      "P09.result.disclaimer",
+      "P09.cta.related",
+      "P09.cta.portfolio"
+    ],
+    "text_lines": 27,
+    "estimated_overflow": 0,
+    "git_blob_sha": "6ee859c5473660221c214128be36330218e7191f"
+  },
+  {
+    "path": "screens/p09-1440.svg",
+    "page_id": "P09",
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      "P09.hero.h1",
+      "P09.hero.answer",
+      "P09.result.label",
+      "P09.result.disclaimer",
+      "P09.cta.related",
+      "P09.cta.portfolio"
+    ],
+    "text_lines": 24,
+    "estimated_overflow": 0,
+    "git_blob_sha": "cd30c767f0ec1e0172a34f115dd381bea29d799c"
+  },
+  {
+    "path": "screens/p10-390.svg",
+    "page_id": "P10",
+    "width": 390,
+    "height": 925,
+    "keys": [
+      "P10.hero.h1",
+      "P10.hero.answer",
+      "P10.waitlist.demo",
+      "P10.waitlist.email_label",
+      "P10.waitlist.consent",
+      "P10.cta.portfolio",
+      "P10.waitlist.disabled",
+      "P10.cta.related"
+    ],
+    "text_lines": 23,
+    "estimated_overflow": 0,
+    "git_blob_sha": "4cee1b311752d6e468dd6404ce1b13dc50474c69"
+  },
+  {
+    "path": "screens/p10-1440.svg",
+    "page_id": "P10",
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      "P10.hero.h1",
+      "P10.hero.answer",
+      "P10.waitlist.demo",
+      "P10.waitlist.email_label",
+      "P10.waitlist.consent",
+      "P10.cta.portfolio",
+      "P10.waitlist.disabled",
+      "P10.cta.related"
+    ],
+    "text_lines": 19,
+    "estimated_overflow": 0,
+    "git_blob_sha": "7d87c9a2ffd552d4e2fce2c59eacf43e190361e5"
+  },
+  {
+    "path": "screens/sys-390.svg",
+    "page_id": "SYS",
+    "width": 390,
+    "height": 600,
+    "keys": [
+      "SYS.hero.h1",
+      "SYS.hero.answer",
+      "SYS.waitlist.consent",
+      "SYS.cta.related"
+    ],
+    "text_lines": 15,
+    "estimated_overflow": 0,
+    "git_blob_sha": "911efcf983cb104dec429673287d8f5f4a40d6f0"
+  },
+  {
+    "path": "screens/sys-1440.svg",
+    "page_id": "SYS",
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      "SYS.hero.h1",
+      "SYS.hero.answer",
+      "SYS.waitlist.consent",
+      "SYS.cta.related"
+    ],
+    "text_lines": 12,
+    "estimated_overflow": 0,
+    "git_blob_sha": "978fcaa8ee58dfe2fe3648ef3fb8e53764d0c80d"
+  },
+  {
+    "path": "screens/states-390.svg",
+    "page_id": "states",
+    "width": 390,
+    "height": 1515,
+    "keys": [
+      "P02.data.stale",
+      "P02.data.source",
+      "P02.data.as_of",
+      "P02.data.unavailable",
+      "P04.result.input_error",
+      "P04.result.theoretical",
+      "P04.data.demo",
+      "P10.waitlist.disabled",
+      "P10.waitlist.error",
+      "P10.waitlist.demo_success"
+    ],
+    "text_lines": 32,
+    "estimated_overflow": 0,
+    "git_blob_sha": "7b0df9b6a25f11269bfb9a9bc4fe64d9d4476b66"
+  },
+  {
+    "path": "screens/states-1440.svg",
+    "page_id": "states",
+    "width": 1440,
+    "height": 840,
+    "keys": [
+      "P02.data.stale",
+      "P02.data.source",
+      "P02.data.as_of",
+      "P02.data.unavailable",
+      "P04.result.input_error",
+      "P04.result.theoretical",
+      "P04.data.demo",
+      "P10.waitlist.disabled",
+      "P10.waitlist.error",
+      "P10.waitlist.demo_success"
+    ],
+    "text_lines": 25,
+    "estimated_overflow": 0,
+    "git_blob_sha": "5431ca0cd6437080ba330c6e7d097c799fa8eccd"
+  }
+]

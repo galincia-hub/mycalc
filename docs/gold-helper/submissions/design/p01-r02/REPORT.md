@@ -1,0 +1,11 @@
+# WP-2 DESIGN ROUND 02
+- 담당 DESIGN / p01-r02 / v4.2 Phase 1 / GDS v1.1 후보
+- 기준 gold-helper-integration @ 2e579a970d0eabab8fac61bab4ff9b8c2e289af2, CONTRACT v0.3. #7 인수 승인본 보존, #8 카피 원본 유지, #9 최신 통합 후보 적용.
+- SUBMITTED (Draft PR, MASTER 검수 대기). 기획 64%/본개발 0% 유지. MASTER_PROGRESS 미수정.
+- B안 기반+A안 단순 UX, 기존 GDS 값 유지, 반응형/상태 규격 추가. 기존 기획 삭제 없음, 실제 포트폴리오/자산 상세/회원/투자분석/차트 추가 없음. 1차 11 ID만.
+- 핵심 5개+6개 공통 변형, 각 390/1440 11개 및 상태 2개 = 24 SVG. [디자인](DESIGN_SYSTEM.md), [토큰](tokens.json), [페이지](page-map.md), [카피](copy-binding.json), [QA](QA.md), [검수 원본](qa-results.json), [인덱스](screen-index.json), [권리](asset-rights.md), [렌더 원본](render-source.js.txt), [manifest](manifest.json).
+- Chromium 24/24 렌더, 글자 넘침 0; 93개 시각 카피 키 유효, LINK_MAP 11 ID 일치. ref 갱신 전 tree SHA와 로컬 검수본 대조. 실제 기능/스크린리더/기기별 폰트/중간폭/이벤트 미검수, fallback 폰트 사용.
+- 기존 ZIP 16개 검증, 14개 공개 미업로드. 비공개 영구 보관 위치/실물 이전 확인 미결, 다운로드 보존. 99개/20개/원본 5개 미확보 상태 유지.
+- 최신 계약 반영: data.source/result.theoretical/waitlist.demo_success 및 LINK_MAP 보정; 실제 success/verified 비활성. 새 기능·마케팅 문구 확정 없음.
+- 의존성: DEV 실제 화면/입력/이벤트/상태 QA, MKT 기능 레이블 검수, MASTER 최종 시각·데이터 권리·개인정보 승인. 외부 자동 프리뷰 미확인; 실행형 HTML/운영/DB/배포 변경 없음.
+- 다음: MASTER 검수→DEV/MKT 결합 검수→기기·정책 검수→승인본 Grok 인계. 추가 방향 탐색 없음. HEAD SHA 정본은 PR 메타데이터.
