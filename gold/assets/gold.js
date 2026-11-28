@@ -85,3 +85,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-portfolio-link]').forEach(link => {
+    let timer;
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      clearTimeout(timer);
+      if (entry.isIntersecting && entry.intersectionRatio >= .5 && !document.hidden) timer = setTimeout(() => Gold.once('portfolio_cta_view', 'navigation'), 1000);
+    }), {threshold: [.5]});
+    observer.observe(link);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); });
+    link.addEventListener('click', () => Gold.once('portfolio_cta_click', 'navigation'));
+  });
+});
