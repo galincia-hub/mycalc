@@ -1,0 +1,1217 @@
+[
+  {
+    "page_id": "P01",
+    "content_key": "seo.title",
+    "text_ko": "금값 도우미 | 내 금의 가치를 한눈에",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P01",
+    "content_key": "seo.description",
+    "text_ko": "순금 시세부터 돌반지, 18K·14K 귀금속의 예상 가치까지 상황에 맞게 확인하세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P01",
+    "content_key": "hero.h1",
+    "text_ko": "오늘 금값, 내 금은 얼마일까요?",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P01",
+    "content_key": "hero.answer",
+    "text_ko": "내가 가진 금의 가치를 상황에 맞게 확인해 보세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P01",
+    "content_key": "cta.related",
+    "text_ko": "금시세 보기 · 돌반지 금값 · 장신구 금값",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P02,P04,P07; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P01",
+    "content_key": "cta.portfolio",
+    "text_ko": "내 금 관리 기능 출시 알림 받기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "P02",
+    "content_key": "seo.title",
+    "text_ko": "오늘 금시세 | 금 한 돈 살 때·팔 때 가격",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P02",
+    "content_key": "seo.description",
+    "text_ko": "순금 한 돈과 1g의 살 때·팔 때 기준가를 출처와 고시 시각으로 확인하세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P02",
+    "content_key": "hero.h1",
+    "text_ko": "오늘 금시세",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P02",
+    "content_key": "hero.answer",
+    "text_ko": "금을 살 때와 팔 때의 기준가는 달라요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P02",
+    "content_key": "cta.related",
+    "text_ko": "돈·그램 환산 · 18K · 14K · 가격 차이",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P03,P05,P06,P08; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P02",
+    "content_key": "cta.portfolio",
+    "text_ko": "내 금 관리 기능 출시 알림 받기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "P03",
+    "content_key": "seo.title",
+    "text_ko": "금 한 돈 몇 g? | 돈·그램 환산",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P03",
+    "content_key": "seo.description",
+    "text_ko": "금 한 돈은 3.75g입니다. 돈과 그램을 원하는 무게로 환산해 보세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P03",
+    "content_key": "hero.h1",
+    "text_ko": "금 한 돈은 몇 그램일까요?",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P03",
+    "content_key": "hero.answer",
+    "text_ko": "금 한 돈은 3.75g이에요.",
+    "source_url": "https://www.dige.co.kr/",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P03",
+    "content_key": "cta.related",
+    "text_ko": "금시세 · 돌반지 금값 · 장신구 금값",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P02,P04,P07; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P03",
+    "content_key": "cta.portfolio",
+    "text_ko": "내 금 관리 기능 출시 알림 받기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "P04",
+    "content_key": "seo.title",
+    "text_ko": "돌반지 팔 때 가격 | 돌반지 금값 확인",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P04",
+    "content_key": "seo.description",
+    "text_ko": "돌반지의 순도, 한 개 무게와 수량으로 예상 가치를 확인하고 매입 전 확인할 점을 알아보세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P04",
+    "content_key": "hero.h1",
+    "text_ko": "우리 아이 돌반지, 지금은 얼마일까요?",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P04",
+    "content_key": "hero.answer",
+    "text_ko": "돌반지의 순도와 무게, 개수를 알면 예상 가치를 확인할 수 있어요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P04",
+    "content_key": "cta.related",
+    "text_ko": "무게 환산 · 다른 장신구 금값 · 판매 준비",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P03,P07,P09; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P04",
+    "content_key": "cta.portfolio",
+    "text_ko": "돌반지도 내 금으로 관리하고 싶다면 출시 알림 받기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "P05",
+    "content_key": "seo.title",
+    "text_ko": "18K 금시세 | 18K 팔 때 예상 가치",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P05",
+    "content_key": "seo.description",
+    "text_ko": "18K의 팔 때 기준가 또는 표시된 이론값을 확인하고 순도와 실제 금속 중량으로 예상 가치를 알아보세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P05",
+    "content_key": "hero.h1",
+    "text_ko": "18K 금, 지금 팔면 얼마일까요?",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P05",
+    "content_key": "hero.answer",
+    "text_ko": "18K는 금 함량이 약 75%인 합금이에요.",
+    "source_url": "https://m.ssgold.co.kr/shopinfo/faq.html",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P05",
+    "content_key": "cta.related",
+    "text_ko": "14K 시세 · 장신구 금값 · 가격 차이",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P06,P07,P08; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "cta.portfolio",
+    "text_ko": "내 금 관리 기능 출시 알림 받기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "P06",
+    "content_key": "seo.title",
+    "text_ko": "14K 금시세 | 14K 팔 때 예상 가치",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P06",
+    "content_key": "seo.description",
+    "text_ko": "14K의 팔 때 기준가 또는 표시된 이론값을 확인하고 순도와 실제 금속 중량으로 예상 가치를 알아보세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P06",
+    "content_key": "hero.h1",
+    "text_ko": "14K 금, 지금 팔면 얼마일까요?",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P06",
+    "content_key": "hero.answer",
+    "text_ko": "14K 제품의 585 각인은 금 함량 약 58.5%를 나타내요. 실제 순도는 확인이 필요해요.",
+    "source_url": "https://m.ssgold.co.kr/shopinfo/faq.html",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P06",
+    "content_key": "cta.related",
+    "text_ko": "18K 시세 · 장신구 금값 · 가격 차이",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P05,P07,P08; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "cta.portfolio",
+    "text_ko": "내 금 관리 기능 출시 알림 받기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "P07",
+    "content_key": "seo.title",
+    "text_ko": "금목걸이·반지 팔기 | 장신구 금값 확인",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P07",
+    "content_key": "seo.description",
+    "text_ko": "목걸이, 반지, 팔찌의 순도와 금속 무게를 선택해 예상 가치를 확인하세요. 보석 무게는 제외해야 합니다.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P07",
+    "content_key": "hero.h1",
+    "text_ko": "서랍 속 목걸이와 반지, 지금은 얼마일까요?",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P07",
+    "content_key": "hero.answer",
+    "text_ko": "장신구는 순도와 실제 금속 무게를 기준으로 예상 가치를 확인해요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P07",
+    "content_key": "cta.related",
+    "text_ko": "18K · 14K · 판매 체크리스트",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P05,P06,P09; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "cta.portfolio",
+    "text_ko": "잊고 있던 금도 관리하고 싶다면 출시 알림 받기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "P08",
+    "content_key": "seo.title",
+    "text_ko": "금 살 때 팔 때 차이 | 금값이 다른 이유",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P08",
+    "content_key": "seo.description",
+    "text_ko": "같은 순금이라도 살 때와 팔 때 가격이 다른 이유와 기준가를 비교할 때 주의할 점을 확인하세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P08",
+    "content_key": "hero.h1",
+    "text_ko": "금값은 왜 살 때와 팔 때가 다를까요?",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P08",
+    "content_key": "hero.answer",
+    "text_ko": "판매 가격과 매입 가격은 비용과 거래 기준이 달라 차이가 날 수 있어요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P08",
+    "content_key": "cta.related",
+    "text_ko": "금시세 · 내 장신구 금값 · 판매 준비",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P02,P07,P09; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P08",
+    "content_key": "cta.portfolio",
+    "text_ko": "내 금 관리 기능 출시 알림 받기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "P09",
+    "content_key": "seo.title",
+    "text_ko": "금 팔기 전 체크리스트 | 금은방 매입가격 비교",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P09",
+    "content_key": "seo.description",
+    "text_ko": "금제품의 순도, 실측 중량, 공제 항목과 최종 견적을 비교하는 방법을 확인하세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P09",
+    "content_key": "hero.h1",
+    "text_ko": "금을 팔기 전에 이것부터 확인하세요",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P09",
+    "content_key": "hero.answer",
+    "text_ko": "같은 날, 같은 순도와 중량으로 최종 수령액을 비교해 보세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P09",
+    "content_key": "cta.related",
+    "text_ko": "시세 · 돌반지 · 장신구 금값",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P02,P04,P07; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P09",
+    "content_key": "cta.portfolio",
+    "text_ko": "내 금 관리 기능 출시 알림 받기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "P10",
+    "content_key": "seo.title",
+    "text_ko": "내 금 관리 출시 알림 | 금값 도우미",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P10",
+    "content_key": "seo.description",
+    "text_ko": "실물 금 자산을 한눈에 관리하는 기능을 준비 중입니다. 출시 알림 안내를 확인하세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P10",
+    "content_key": "hero.h1",
+    "text_ko": "내 금의 가치를, 한눈에.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P10",
+    "content_key": "hero.answer",
+    "text_ko": "내 금을 한곳에서 관리하는 기능을 준비하고 있어요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "MK01 대표 후보 재사용, 최종 승인 전"
+  },
+  {
+    "page_id": "P10",
+    "content_key": "cta.related",
+    "text_ko": "홈 · 내 금값 확인",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P01,P07; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P10",
+    "content_key": "cta.portfolio",
+    "text_ko": "출시 알림 신청하기",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "P10 이동; 실제 자산 등록/회원가입/즉시 관리 약속 금지"
+  },
+  {
+    "page_id": "SYS",
+    "content_key": "seo.title",
+    "text_ko": "개인정보 처리 안내 | 금값 도우미",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "SYS",
+    "content_key": "seo.description",
+    "text_ko": "출시 알림 관련 개인정보 처리 안내 페이지입니다.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "SYS",
+    "content_key": "hero.h1",
+    "text_ko": "개인정보 처리 안내",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "SYS",
+    "content_key": "hero.answer",
+    "text_ko": "출시 알림 신청에 관한 개인정보 처리 안내는 확정 후 제공됩니다.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "SYS",
+    "content_key": "cta.related",
+    "text_ko": "출시 알림 안내",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "내부 연결 대상 순서: P10; 각각 독립 링크; 식별자/내부 note 고객 노출 금지. LINK_MAP.json 참조."
+  },
+  {
+    "page_id": "P01",
+    "content_key": "data.as_of",
+    "text_ko": "시세 기준: {as_of_kst}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "실제 출처와 단위·순도·방향 동시 노출. 시각 미확인 시 표시 금지."
+  },
+  {
+    "page_id": "P01",
+    "content_key": "data.stale",
+    "text_ko": "최근 확인된 시세예요. 최신 가격과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "stale 전용; 허용 지연 기준은 MASTER/DEV 확정 후 적용."
+  },
+  {
+    "page_id": "P01",
+    "content_key": "data.unavailable",
+    "text_ko": "지금은 확인된 시세가 없어요. 나중에 다시 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "금액 숨김; 0원 또는 이전 가격으로 대체 금지."
+  },
+  {
+    "page_id": "P01",
+    "content_key": "data.demo",
+    "text_ko": "시연용 가상 가격입니다. 실제 시세가 아닙니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "demo 전용; 숫자와 같은 영역에 노출."
+  },
+  {
+    "page_id": "P01",
+    "content_key": "result.disclaimer",
+    "text_ko": "예상 금액은 실제 매입·판매 견적과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "순도·금속 중량·매장 조건에 따라 달라짐."
+  },
+  {
+    "page_id": "P02",
+    "content_key": "data.as_of",
+    "text_ko": "시세 기준: {as_of_kst}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "실제 출처와 단위·순도·방향 동시 노출. 시각 미확인 시 표시 금지."
+  },
+  {
+    "page_id": "P02",
+    "content_key": "data.stale",
+    "text_ko": "최근 확인된 시세예요. 최신 가격과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "stale 전용; 허용 지연 기준은 MASTER/DEV 확정 후 적용."
+  },
+  {
+    "page_id": "P02",
+    "content_key": "data.unavailable",
+    "text_ko": "지금은 확인된 시세가 없어요. 나중에 다시 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "금액 숨김; 0원 또는 이전 가격으로 대체 금지."
+  },
+  {
+    "page_id": "P02",
+    "content_key": "data.demo",
+    "text_ko": "시연용 가상 가격입니다. 실제 시세가 아닙니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "demo 전용; 숫자와 같은 영역에 노출."
+  },
+  {
+    "page_id": "P02",
+    "content_key": "result.disclaimer",
+    "text_ko": "예상 금액은 실제 매입·판매 견적과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "순도·금속 중량·매장 조건에 따라 달라짐."
+  },
+  {
+    "page_id": "P04",
+    "content_key": "data.as_of",
+    "text_ko": "시세 기준: {as_of_kst}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "실제 출처와 단위·순도·방향 동시 노출. 시각 미확인 시 표시 금지."
+  },
+  {
+    "page_id": "P04",
+    "content_key": "data.stale",
+    "text_ko": "최근 확인된 시세예요. 최신 가격과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "stale 전용; 허용 지연 기준은 MASTER/DEV 확정 후 적용."
+  },
+  {
+    "page_id": "P04",
+    "content_key": "data.unavailable",
+    "text_ko": "지금은 확인된 시세가 없어요. 나중에 다시 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "금액 숨김; 0원 또는 이전 가격으로 대체 금지."
+  },
+  {
+    "page_id": "P04",
+    "content_key": "data.demo",
+    "text_ko": "시연용 가상 가격입니다. 실제 시세가 아닙니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "demo 전용; 숫자와 같은 영역에 노출."
+  },
+  {
+    "page_id": "P04",
+    "content_key": "result.disclaimer",
+    "text_ko": "예상 금액은 실제 매입·판매 견적과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "순도·금속 중량·매장 조건에 따라 달라짐."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "data.as_of",
+    "text_ko": "시세 기준: {as_of_kst}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "실제 출처와 단위·순도·방향 동시 노출. 시각 미확인 시 표시 금지."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "data.stale",
+    "text_ko": "최근 확인된 시세예요. 최신 가격과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "stale 전용; 허용 지연 기준은 MASTER/DEV 확정 후 적용."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "data.unavailable",
+    "text_ko": "지금은 확인된 시세가 없어요. 나중에 다시 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "금액 숨김; 0원 또는 이전 가격으로 대체 금지."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "data.demo",
+    "text_ko": "시연용 가상 가격입니다. 실제 시세가 아닙니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "demo 전용; 숫자와 같은 영역에 노출."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "result.disclaimer",
+    "text_ko": "예상 금액은 실제 매입·판매 견적과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "순도·금속 중량·매장 조건에 따라 달라짐."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "data.as_of",
+    "text_ko": "시세 기준: {as_of_kst}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "실제 출처와 단위·순도·방향 동시 노출. 시각 미확인 시 표시 금지."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "data.stale",
+    "text_ko": "최근 확인된 시세예요. 최신 가격과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "stale 전용; 허용 지연 기준은 MASTER/DEV 확정 후 적용."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "data.unavailable",
+    "text_ko": "지금은 확인된 시세가 없어요. 나중에 다시 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "금액 숨김; 0원 또는 이전 가격으로 대체 금지."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "data.demo",
+    "text_ko": "시연용 가상 가격입니다. 실제 시세가 아닙니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "demo 전용; 숫자와 같은 영역에 노출."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "result.disclaimer",
+    "text_ko": "예상 금액은 실제 매입·판매 견적과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "순도·금속 중량·매장 조건에 따라 달라짐."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "data.as_of",
+    "text_ko": "시세 기준: {as_of_kst}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "실제 출처와 단위·순도·방향 동시 노출. 시각 미확인 시 표시 금지."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "data.stale",
+    "text_ko": "최근 확인된 시세예요. 최신 가격과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "stale 전용; 허용 지연 기준은 MASTER/DEV 확정 후 적용."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "data.unavailable",
+    "text_ko": "지금은 확인된 시세가 없어요. 나중에 다시 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "금액 숨김; 0원 또는 이전 가격으로 대체 금지."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "data.demo",
+    "text_ko": "시연용 가상 가격입니다. 실제 시세가 아닙니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "demo 전용; 숫자와 같은 영역에 노출."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "result.disclaimer",
+    "text_ko": "예상 금액은 실제 매입·판매 견적과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "순도·금속 중량·매장 조건에 따라 달라짐."
+  },
+  {
+    "page_id": "P08",
+    "content_key": "data.as_of",
+    "text_ko": "시세 기준: {as_of_kst}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "실제 출처와 단위·순도·방향 동시 노출. 시각 미확인 시 표시 금지."
+  },
+  {
+    "page_id": "P08",
+    "content_key": "data.stale",
+    "text_ko": "최근 확인된 시세예요. 최신 가격과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "stale 전용; 허용 지연 기준은 MASTER/DEV 확정 후 적용."
+  },
+  {
+    "page_id": "P08",
+    "content_key": "data.unavailable",
+    "text_ko": "지금은 확인된 시세가 없어요. 나중에 다시 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "금액 숨김; 0원 또는 이전 가격으로 대체 금지."
+  },
+  {
+    "page_id": "P08",
+    "content_key": "data.demo",
+    "text_ko": "시연용 가상 가격입니다. 실제 시세가 아닙니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "demo 전용; 숫자와 같은 영역에 노출."
+  },
+  {
+    "page_id": "P08",
+    "content_key": "result.disclaimer",
+    "text_ko": "예상 금액은 실제 매입·판매 견적과 다를 수 있어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "순도·금속 중량·매장 조건에 따라 달라짐."
+  },
+  {
+    "page_id": "P01",
+    "content_key": "result.label",
+    "text_ko": "순금 한 돈 기준가",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P02",
+    "content_key": "result.label",
+    "text_ko": "고객이 살 때 / 고객이 팔 때",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "direction별 구분; 해당 가격 부재 시 미제공 표시."
+  },
+  {
+    "page_id": "P03",
+    "content_key": "result.label",
+    "text_ko": "환산 결과: {weight_g}g",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "돈→g; g→돈은 DEV와 별도 변수 합의 후 추가"
+  },
+  {
+    "page_id": "P03",
+    "content_key": "result.disclaimer",
+    "text_ko": "돈은 관행 환산 단위이며 무게는 g으로도 함께 확인하세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P04",
+    "content_key": "result.label",
+    "text_ko": "예상 금의 가치: 약 {price_krw}원",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "고시 매입 기준으로 계산된 경우에만 사용; 실제 수령액 아님. 추정 범위 임의 생성 금지."
+  },
+  {
+    "page_id": "P04",
+    "content_key": "result.theoretical",
+    "text_ko": "금 함량으로 계산한 이론적 재료 가치: 약 {price_krw}원. 실제 매입가는 아니에요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "24K×함량 기반; 실제 매입가 아님. 승인된 기준가 있을 때만."
+  },
+  {
+    "page_id": "P04",
+    "content_key": "result.input_error",
+    "text_ko": "순도와 제품 한 개의 금속 무게, 수량을 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "양수 중량·양의 정수 수량; 모르는 순도는 추정 금액 확정 금지."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "result.label",
+    "text_ko": "예상 금의 가치: 약 {price_krw}원",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "고시 매입 기준으로 계산된 경우에만 사용; 실제 수령액 아님. 추정 범위 임의 생성 금지."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "result.theoretical",
+    "text_ko": "금 함량으로 계산한 이론적 재료 가치: 약 {price_krw}원. 실제 매입가는 아니에요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "24K×함량 기반; 실제 매입가 아님. 승인된 기준가 있을 때만."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "result.input_error",
+    "text_ko": "순도와 제품 한 개의 금속 무게, 수량을 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "양수 중량·양의 정수 수량; 모르는 순도는 추정 금액 확정 금지."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "result.label",
+    "text_ko": "예상 금의 가치: 약 {price_krw}원",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "고시 매입 기준으로 계산된 경우에만 사용; 실제 수령액 아님. 추정 범위 임의 생성 금지."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "result.theoretical",
+    "text_ko": "금 함량으로 계산한 이론적 재료 가치: 약 {price_krw}원. 실제 매입가는 아니에요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "24K×함량 기반; 실제 매입가 아님. 승인된 기준가 있을 때만."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "result.input_error",
+    "text_ko": "순도와 제품 한 개의 금속 무게, 수량을 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "양수 중량·양의 정수 수량; 모르는 순도는 추정 금액 확정 금지."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "result.label",
+    "text_ko": "예상 금의 가치: 약 {price_krw}원",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "고시 매입 기준으로 계산된 경우에만 사용; 실제 수령액 아님. 추정 범위 임의 생성 금지."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "result.theoretical",
+    "text_ko": "금 함량으로 계산한 이론적 재료 가치: 약 {price_krw}원. 실제 매입가는 아니에요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "24K×함량 기반; 실제 매입가 아님. 승인된 기준가 있을 때만."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "result.input_error",
+    "text_ko": "순도와 제품 한 개의 금속 무게, 수량을 확인해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "양수 중량·양의 정수 수량; 모르는 순도는 추정 금액 확정 금지."
+  },
+  {
+    "page_id": "P08",
+    "content_key": "result.label",
+    "text_ko": "같은 순도·중량·출처의 살 때와 팔 때 기준가 비교",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "동일 기준 시각/조건이 아니면 차액 산출 금지."
+  },
+  {
+    "page_id": "P09",
+    "content_key": "result.label",
+    "text_ko": "순도 확인 → 금속 중량 확인 → 공제 항목 확인 → 최종 견적 비교",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "일반 체크리스트 초안; 매장별 조건 문의."
+  },
+  {
+    "page_id": "P09",
+    "content_key": "result.disclaimer",
+    "text_ko": "보증서나 신분증이 필요한지는 방문할 매장에 확인해 주세요.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "법정 의무로 단정하지 않음."
+  },
+  {
+    "page_id": "P10",
+    "content_key": "waitlist.email_label",
+    "text_ko": "출시 소식을 받을 이메일",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "실제 수집 금지; 데모는 가상 주소만."
+  },
+  {
+    "page_id": "P10",
+    "content_key": "waitlist.consent",
+    "text_ko": "내 금 관리 기능 출시 알림을 위해 이메일을 수집·이용하는 안내를 확인하고 동의합니다.",
+    "source_url": null,
+    "verified_at": null,
+    "status": "draft",
+    "note": "동의 초안. 처리자·목적·항목·보유기간·거부권·철회·삭제·확인 정책 확정 전 활성화 금지. 사전 선택 금지."
+  },
+  {
+    "page_id": "P10",
+    "content_key": "waitlist.success",
+    "text_ko": "출시 알림 신청이 접수됐어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "운영 서버 저장 성공 후에만; 확인메일 발송/인증 완료를 의미하지 않음. 데모에서는 별도 가상 접수 표기."
+  },
+  {
+    "page_id": "P10",
+    "content_key": "waitlist.error",
+    "text_ko": "신청이 완료되지 않았어요. 이메일을 확인하거나 잠시 후 다시 시도해 주세요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "실제 장애 원인에 맞게 세분화; 중복 여부 공개 금지."
+  },
+  {
+    "page_id": "P10",
+    "content_key": "waitlist.demo",
+    "text_ko": "시연 화면입니다. 실제 이메일을 입력하지 마세요. 신청 정보는 전송되지 않습니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": ""
+  },
+  {
+    "page_id": "P10",
+    "content_key": "waitlist.disabled",
+    "text_ko": "출시 알림 신청은 준비 중이에요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "실제 수집/정책 승인 전 기본 상태."
+  },
+  {
+    "page_id": "SYS",
+    "content_key": "waitlist.consent",
+    "text_ko": "개인정보 처리 방침은 출시 전 확정될 예정입니다. 지금은 실제 이메일을 받지 않습니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/ec9d84fbf3fe813cdf062633181a45c252a5f5ab/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "운영용 개인정보처리방침 아님."
+  },
+  {
+    "page_id": "P01",
+    "content_key": "data.source",
+    "text_ko": "시세 출처: {provider}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "신규 키 제안; provider와 승인된 source_url 연결. 시연은 실제 출처로 오인되지 않게 가상 표시. 이용권/기준시각 미확보 시 실제 가격 숨김."
+  },
+  {
+    "page_id": "P02",
+    "content_key": "data.source",
+    "text_ko": "시세 출처: {provider}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "신규 키 제안; provider와 승인된 source_url 연결. 시연은 실제 출처로 오인되지 않게 가상 표시. 이용권/기준시각 미확보 시 실제 가격 숨김."
+  },
+  {
+    "page_id": "P04",
+    "content_key": "data.source",
+    "text_ko": "시세 출처: {provider}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "신규 키 제안; provider와 승인된 source_url 연결. 시연은 실제 출처로 오인되지 않게 가상 표시. 이용권/기준시각 미확보 시 실제 가격 숨김."
+  },
+  {
+    "page_id": "P05",
+    "content_key": "data.source",
+    "text_ko": "시세 출처: {provider}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "신규 키 제안; provider와 승인된 source_url 연결. 시연은 실제 출처로 오인되지 않게 가상 표시. 이용권/기준시각 미확보 시 실제 가격 숨김."
+  },
+  {
+    "page_id": "P06",
+    "content_key": "data.source",
+    "text_ko": "시세 출처: {provider}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "신규 키 제안; provider와 승인된 source_url 연결. 시연은 실제 출처로 오인되지 않게 가상 표시. 이용권/기준시각 미확보 시 실제 가격 숨김."
+  },
+  {
+    "page_id": "P07",
+    "content_key": "data.source",
+    "text_ko": "시세 출처: {provider}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "신규 키 제안; provider와 승인된 source_url 연결. 시연은 실제 출처로 오인되지 않게 가상 표시. 이용권/기준시각 미확보 시 실제 가격 숨김."
+  },
+  {
+    "page_id": "P08",
+    "content_key": "data.source",
+    "text_ko": "시세 출처: {provider}",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "신규 키 제안; provider와 승인된 source_url 연결. 시연은 실제 출처로 오인되지 않게 가상 표시. 이용권/기준시각 미확보 시 실제 가격 숨김."
+  },
+  {
+    "page_id": "P10",
+    "content_key": "waitlist.demo_success",
+    "text_ko": "시연이 완료됐어요. 실제 신청은 접수되지 않았습니다.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "신규 키 제안; 시연 전용. 실제 저장·발송·운영 성공 이벤트 없음."
+  },
+  {
+    "page_id": "P10",
+    "content_key": "waitlist.verified",
+    "text_ko": "이메일 확인이 완료됐어요.",
+    "source_url": "https://github.com/galincia-hub/mycalc/blob/9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820/docs/gold-helper/CONTRACT.md",
+    "verified_at": "2026-11-28",
+    "status": "draft",
+    "note": "신규 키 제안; 실제 확인 성공 이후에만 사용. Phase 1 정책/실제 수집 승인 전 비활성; 시연에서 사용 금지."
+  }
+]

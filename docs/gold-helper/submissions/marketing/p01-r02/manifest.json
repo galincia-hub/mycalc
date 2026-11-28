@@ -1,0 +1,85 @@
+{
+  "role": "marketing",
+  "task_id": "p01-r02",
+  "base_commit": "9828b80d3fcd5c33e42a9765ee3d9fbe6bde3820",
+  "version": "1.2",
+  "status": "SUBMITTED",
+  "files": [
+    {
+      "path": "COPY.json",
+      "type": "json",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "기존 인수 승인 카피 및 CONTRACT v0.2 기반 자체 작성; 실제 시세·PII 없음",
+      "validation_status": "135 unique keys; 111 unchanged, 15 modified, 9 proposed; runtime pending"
+    },
+    {
+      "path": "LINK_MAP.json",
+      "type": "json",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "기존 인수 승인 카피 및 CONTRACT v0.2 기반 자체 작성; 실제 시세·PII 없음",
+      "validation_status": "11 origins and valid targets; UI pending"
+    },
+    {
+      "path": "REPORT.md",
+      "type": "markdown",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "기존 인수 승인 카피 및 CONTRACT v0.2 기반 자체 작성; 실제 시세·PII 없음",
+      "validation_status": "MASTER review pending"
+    },
+    {
+      "path": "manifest.json",
+      "type": "json",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "기존 인수 승인 카피 및 CONTRACT v0.2 기반 자체 작성; 실제 시세·PII 없음",
+      "validation_status": "MASTER review pending"
+    }
+  ]
+}
