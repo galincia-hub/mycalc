@@ -100,17 +100,17 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* 방문 통계(gold 전용 비식별): 기존 /counter.html 의 mycalc_page_views 수집 방식을 재사용한다.
-   - 전송 값: page_path(쿼리·해시 제외), 문서 제목, 'gold', 허용 분류값(ref_type). referrer 전체·user agent·입력값은 전송하지 않는다.
+   - 전송 값: page_path(쿼리·해시 제외), 제목, 'gold', 허용 분류값(ref_type). referrer 전체·user agent·입력값은 전송하지 않는다.
    - 접속 정보(주소·키)는 새 파일에 복제하지 않고 기존 counter.html 에서 실행 시 읽는다.
-   - 이벤트(portfolio_cta_*)는 기존 테이블에 이벤트 컬럼이 없어 저장하지 않는다(logs/J4.md 한계 참조). 이메일/waitlist 이벤트는 없다. */
+   - 관심 이벤트는 새 테이블·컬럼 없이 같은 행 형식으로 저장한다: page_path=/gold/_event/<이벤트명>, page_title=<이벤트명>.
+     저장 대상은 '이 기능에 관심 있어요'(component_id=interest)의 portfolio_cta_view/click 뿐이며 안내 페이지 이동 링크(navigation)는 저장하지 않는다.
+   - 이메일/waitlist 이벤트는 없다. */
 (() => {
   if (GOLD_CONFIG.emailEnabled) return;
   const BOT = /bot|crawler|spider|crawling|googlebot|bingbot|yandexbot|baiduspider|slurp|duckduckbot|facebookexternalhit|ia_archiver|msnbot|scrapy|applebot|semrushbot|ahrefsbot|petalbot|bytespider/i;
   if (BOT.test(navigator.userAgent) || navigator.webdriver) return;
   const path = location.pathname.replace(/index\.html$/, '');
   if (!/^\/gold\/(?:[a-z0-9-]+\/)?$/.test(path)) return;
-  const key = 'gold:stat:' + path;
-  try { if (sessionStorage.getItem(key)) return; } catch (_) { return; }
   function refType() {
     let host = '';
     try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) { return 'other'; }
@@ -123,15 +123,28 @@ document.addEventListener('DOMContentLoaded', () => {
     return 'other';
   }
   const type = refType();
-  fetch('/counter.html', {credentials: 'omit'}).then(r => r.ok ? r.text() : '').then(text => {
-    const url = (text.match(/var S='(https:\/\/[a-z0-9.-]+\.supabase\.co)'/) || [])[1];
-    const token = (text.match(/var K='([\w.-]+)'/) || [])[1];
-    if (!url || !token) return;
-    try { sessionStorage.setItem(key, '1'); } catch (_) { return; }
-    return fetch(url + '/rest/v1/mycalc_page_views', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json', apikey: token, Authorization: 'Bearer ' + token, Prefer: 'return=minimal'},
-      body: JSON.stringify({page_path: path, page_title: document.title, subdomain: 'gold', referrer: '', ref_type: type, user_agent: ''})
-    });
-  }).catch(() => {});
+  let config;
+  function getConfig() {
+    return config || (config = fetch('/counter.html', {credentials: 'omit'}).then(r => r.ok ? r.text() : '').then(text => ({
+      url: (text.match(/var S='(https:\/\/[a-z0-9.-]+\.supabase\.co)'/) || [])[1],
+      token: (text.match(/var K='([\w.-]+)'/) || [])[1]
+    })));
+  }
+  function send(statPath, title, dedupKey) {
+    try { if (sessionStorage.getItem(dedupKey)) return; sessionStorage.setItem(dedupKey, '1'); } catch (_) { return; }
+    getConfig().then(c => {
+      if (!c.url || !c.token) return;
+      return fetch(c.url + '/rest/v1/mycalc_page_views', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', apikey: c.token, Authorization: 'Bearer ' + c.token, Prefer: 'return=minimal'},
+        body: JSON.stringify({page_path: statPath, page_title: title, subdomain: 'gold', referrer: '', ref_type: type, user_agent: ''})
+      });
+    }).catch(() => {});
+  }
+  send(path, document.title, 'gold:stat:' + path);
+  document.addEventListener('gold:analytics', e => {
+    const d = e.detail || {};
+    if ((d.event !== 'portfolio_cta_view' && d.event !== 'portfolio_cta_click') || d.component_id !== 'interest') return;
+    send('/gold/_event/' + d.event, d.event, 'gold:stat:event:' + d.event);
+  });
 })();
