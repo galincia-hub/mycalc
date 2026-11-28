@@ -141,6 +141,7 @@ body {margin:0;background:#fff;}
 .gold-app .result {overflow-wrap:anywhere;font-size:24px;font-weight:800;color:#806022;}
 .gold-app .footer {padding:20px 18px 95px;color:#606467;}
 .gold-app .footer a {display:inline-flex;min-height:44px;align-items:center;}
+.gold-app .footer a + a {margin-left:16px;}
 .gold-app .bottom-nav {position:fixed;bottom:0;left:0;right:0;z-index:5;padding-bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px #0000000a;}
 .gold-app .nav-item {text-align:center;}
 @media (min-width:761px) {.gold-app.gold-desktop .bottom-nav {position:static;max-width:none;} .gold-app .footer {padding-bottom:20px;} }
