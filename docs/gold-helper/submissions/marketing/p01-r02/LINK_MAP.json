@@ -1,0 +1,148 @@
+{
+  "P01": [
+    {
+      "page_id": "P02",
+      "label": "금시세 보기"
+    },
+    {
+      "page_id": "P04",
+      "label": "돌반지 금값"
+    },
+    {
+      "page_id": "P07",
+      "label": "장신구 금값"
+    }
+  ],
+  "P02": [
+    {
+      "page_id": "P03",
+      "label": "돈·그램 환산"
+    },
+    {
+      "page_id": "P05",
+      "label": "18K"
+    },
+    {
+      "page_id": "P06",
+      "label": "14K"
+    },
+    {
+      "page_id": "P08",
+      "label": "가격 차이"
+    }
+  ],
+  "P03": [
+    {
+      "page_id": "P02",
+      "label": "금시세"
+    },
+    {
+      "page_id": "P04",
+      "label": "돌반지 금값"
+    },
+    {
+      "page_id": "P07",
+      "label": "장신구 금값"
+    }
+  ],
+  "P04": [
+    {
+      "page_id": "P03",
+      "label": "무게 환산"
+    },
+    {
+      "page_id": "P07",
+      "label": "다른 장신구 금값"
+    },
+    {
+      "page_id": "P09",
+      "label": "판매 준비"
+    }
+  ],
+  "P05": [
+    {
+      "page_id": "P06",
+      "label": "14K 시세"
+    },
+    {
+      "page_id": "P07",
+      "label": "장신구 금값"
+    },
+    {
+      "page_id": "P08",
+      "label": "가격 차이"
+    }
+  ],
+  "P06": [
+    {
+      "page_id": "P05",
+      "label": "18K 시세"
+    },
+    {
+      "page_id": "P07",
+      "label": "장신구 금값"
+    },
+    {
+      "page_id": "P08",
+      "label": "가격 차이"
+    }
+  ],
+  "P07": [
+    {
+      "page_id": "P05",
+      "label": "18K"
+    },
+    {
+      "page_id": "P06",
+      "label": "14K"
+    },
+    {
+      "page_id": "P09",
+      "label": "판매 체크리스트"
+    }
+  ],
+  "P08": [
+    {
+      "page_id": "P02",
+      "label": "금시세"
+    },
+    {
+      "page_id": "P07",
+      "label": "내 장신구 금값"
+    },
+    {
+      "page_id": "P09",
+      "label": "판매 준비"
+    }
+  ],
+  "P09": [
+    {
+      "page_id": "P02",
+      "label": "시세"
+    },
+    {
+      "page_id": "P04",
+      "label": "돌반지"
+    },
+    {
+      "page_id": "P07",
+      "label": "장신구 금값"
+    }
+  ],
+  "P10": [
+    {
+      "page_id": "P01",
+      "label": "홈"
+    },
+    {
+      "page_id": "P07",
+      "label": "내 금값 확인"
+    }
+  ],
+  "SYS": [
+    {
+      "page_id": "P10",
+      "label": "출시 알림 안내"
+    }
+  ]
+}
