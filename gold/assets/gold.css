@@ -1,7 +1,4 @@
-/* 금값 도우미 · C안 원본 재현용 CSS · 승인 후보
- * 적용 범위: 디자인 샘플. 실제 회원/포트폴리오/데이터 기능은 포함하지 않음.
- * .gold-app 아래에 스코프. 도넛/라인 SVG는 DEV가 실제 데이터로 교체.
- */
+/* 금값 도우미 공통 스타일 (.gold-app 아래에 스코프) */
 .gold-app {
   --canvas: #ffffff;
   --surface: #ffffff;
@@ -147,3 +144,6 @@ body {margin:0;background:#fff;}
 .gold-app .bottom-nav {position:fixed;bottom:0;left:0;right:0;z-index:5;padding-bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px #0000000a;}
 .gold-app .nav-item {text-align:center;}
 @media (min-width:761px) {.gold-app.gold-desktop .bottom-nav {position:static;max-width:none;} .gold-app .footer {padding-bottom:20px;} }
+
+/* 하단 고정 내비가 키보드 포커스 대상을 가리지 않도록 */
+html {scroll-padding-bottom:90px;}
