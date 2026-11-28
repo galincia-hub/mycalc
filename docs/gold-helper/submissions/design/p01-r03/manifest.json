@@ -1,0 +1,166 @@
+{
+  "role": "design",
+  "task_id": "p01-r03",
+  "base_commit": "594f7a7aab3276cea7648d709f187b69eeceae81",
+  "version": "C-reference-1.0",
+  "status": "SUBMITTED",
+  "files": [
+    {
+      "path": "gold_C_reference.css",
+      "type": "css",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own design source, owner visual approval; no third-party binaries",
+      "validation_status": "source read; exact Git blob match gate"
+    },
+    {
+      "path": "tokens.json",
+      "type": "tokens",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own design source, owner visual approval; no third-party binaries",
+      "validation_status": "reviewed; implementation QA pending"
+    },
+    {
+      "path": "asset-rights.md",
+      "type": "document",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own design source, owner visual approval; no third-party binaries",
+      "validation_status": "reviewed; implementation QA pending"
+    },
+    {
+      "path": "DESIGN_SYSTEM.md",
+      "type": "document",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own design source, owner visual approval; no third-party binaries",
+      "validation_status": "reviewed; implementation QA pending"
+    },
+    {
+      "path": "page-map.md",
+      "type": "document",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own design source, owner visual approval; no third-party binaries",
+      "validation_status": "reviewed; implementation QA pending"
+    },
+    {
+      "path": "REPORT.md",
+      "type": "document",
+      "page_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "SYS"
+      ],
+      "source_or_rights": "own design source, owner visual approval; no third-party binaries",
+      "validation_status": "reviewed; implementation QA pending"
+    },
+    {
+      "path": "manifest.json",
+      "type": "manifest",
+      "page_ids": [],
+      "source_or_rights": "own documentation",
+      "validation_status": "JSON"
+    }
+  ],
+  "private_artifacts": [
+    {
+      "name": "gold_C_home_design.png",
+      "id": "1NBhUOfsg6u1CpLNtXs1BRT2XK3lcf3Qs",
+      "size": 160590,
+      "sha256": "88826224e24e945007e4fb6a673b93ab0a5f7110b908eee0492336e9d653dd18",
+      "pixels": [
+        780,
+        1836
+      ],
+      "scope": "Phase 1 visual reference; 390 CSS px at 2x; sample values and unsupported functions not for production"
+    },
+    {
+      "name": "gold_C_portfolio_design.png",
+      "id": "19Wgw_8Ey1ERD36G9Pua2-7yset8k9mKx",
+      "size": 166931,
+      "sha256": "04016b575dcd70fa484dc12496c25dc8999e2458001e5c32d29d3a7a63a99a9e",
+      "pixels": [
+        780,
+        1878
+      ],
+      "scope": "Phase 2 reference only; no implementation"
+    },
+    {
+      "name": "gold_C_design_board.png",
+      "id": "1TVXDnbIUvxHDsUWJMi2tMo3xxi60cFgk",
+      "size": 381410,
+      "sha256": "716f3e0b01094ff6a701cf354935dd2d2bb8c454a88d10a1f71982a999d37009",
+      "pixels": [
+        1252,
+        1522
+      ],
+      "scope": "Private combined reference"
+    }
+  ],
+  "approval": "Owner visual approval / MASTER integration pending"
+}
