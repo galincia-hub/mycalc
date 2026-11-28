@@ -6,15 +6,15 @@
 | 항목 | 상태 | 담당 / 다음 |
 |---|---|---|
 | Phase 1 상위 기획 | 초안 작성 | MASTER / 상세 확정 |
-| 기능 와이어프레임 | DEV p01-r02 작업 브랜치 발견; PR 미제출, WORKING | DEV / 필수 파일 및 QA 제출, 최신 COPY 연결 |
-| 디자인 | 인수 승인·PR #7 통합 (최종 디자인 미승인) | DESIGN / Phase 1 적용 및 시각 검수 |
-| 마케팅/카피 | #8 인수 및 #9 ROUND 02 통합 시연 후보 승인 | MKT / 실제 화면 검수 대기, 신규 기획 보류 |
+| 기능 와이어프레임 | #10 제출 9개, 소스/모의 검수 통과; REVISION (병합 보류) | DEV / GDS v1.1 정합·경계값·중복 방지·실제 양폭 QA |
+| 디자인 | #7 인수 및 #11 GDS v1.1/24 SVG 통합 시연 후보 승인 | DESIGN / DEV 화면 정합 및 접근성 검수, 최종 시각 승인 대기 |
+| 마케팅/카피 | #8·#9 통합 후보 승인 유지; DEV 135개/COPY·LINK_MAP 일치 확인 | MKT / DEV 보완 후 실제 화면 카피·이벤트 교차 검수 |
 | 협업 규정/제출 규칙 | 작성 | MASTER / 각 작업방 전파 |
 | 공통 페이지·콘텐츠·데이터 계약 | v0.3 ROUND 02 시연 카피 연결 | MASTER / 상세 정책 확정 |
 | 통합 브랜치 | 생성 | gold-helper-integration |
 | 1차 상세 데이터·권리 정책 | 미결 | DEV+MASTER / 출처 및 조건 검증 |
 | 이메일 대기명단/개인정보/발송 정책 | 미결 | MASTER / 출시 전 승인 |
-| 제출 PR 검수 및 통합 | #7·#8·#9 후보 승인 및 integration 병합 | MASTER / DEV 제출 및 시연 QA 대기 |
+| 제출 PR 검수 및 통합 | #7·#8·#9·#11 후보 승인 및 integration 병합; #10 REVISION | MASTER / DEV 재검수 및 승인본 release manifest 대기 |
 | Grok Bot 개발 인계 | 대기 | 승인본 release manifest |
 | 운영 배포 | 미착수 / 금지 | 별도 소유자 승인 후 Grok Bot |
 | 2·3차 | 보존만 | 개발 금지 |
@@ -26,7 +26,7 @@
 ## 제출/승인 기록
 | 담당 | 원본 HEAD / PR | 검수 및 통합 | 남은 일 |
 |---|---|---|---|
-| DEV | PR 및 작업 브랜치 확인되지 않음 | 사용자 전달 v4.1 월별 차트 보고만 수신; JSON/HTML 미확보 | v4.2 인벤토리·기능 시연·데이터 명세·QA 제출 |
+| DEV | #10 / 034b9f7b0c5e07158f168c1bd40823d3c0276f46 | 9개 파일 열람; 7개 기존 원본 SHA-256/ZIP 검증; REVISION, 미병합 | 실제 Chromium 양폭 QA, GDS v1.1 및 경계값/이벤트 보완 |
 | DESIGN | #7 / 509455a30fe691c5fc7355fc1dc2a72b752ad3d2 | 9개 실제 파일 확인, 인수 승인, merge 43efdf12cd787fea588464cac8af4f2387e42ee1 | GDS 후보 시연 적용, 390/1440 검수, 비공개 원본 14개 실물 이전/권리 |
 | MKT | #8 / a55df79a5a0a8d410154bf9c1bdaaf25c2fbb84b | 6개 실제 파일 확인, 126/126 고유키, 필수 필드 누락 0, 11 ID 및 8 이벤트; 인수 승인, merge 1a9b6555f338ff8e4877f7edbb3f9bf44155401a | 실제 카피 바인딩 및 이벤트 QA, 데이터 권리/개인정보 정책 |
 승인은 인수 및 통합 시연 후보에 한정. 출시 승인 아님. MASTER만 이 표를 갱신한다.
@@ -49,3 +49,16 @@ DEV 기존 결과물 제출 → MASTER 기능/디자인/카피 결합 → Phase 
 - 승인 후보 연결: MKT p01-r02/COPY.json, LINK_MAP.json + p01-r01/ANALYTICS_SPEC.md, SEO_SPEC.md, CONTENT_SOURCES.md; DESIGN p01-r01/tokens.json, page-map.md, DESIGN_SYSTEM.md. 실제 릴리스 manifest는 DEV 및 교차 검수 완료 후만 작성.
 - DEV 미제출 자료를 승인·병합하지 않음. 390/1440 동작, 데이터·이벤트·PII 미수집 QA와 공개 프리뷰 금지 조건 검증 필요. 저장소 호스팅 자동 프리뷰 설정은 외부 관리자 미확인. 운영 master는 94b8fa7332dc0874007ffc5f64e4b479937d1e8f 유지, 배포 없음.
 - 소유자 결정은 시세 사용권/비용, 이메일 수집·보관·철회 및 발송 정책, 최종 시각/출시 승인 시점에 증거를 모아 요청. 지금은 별도 결정 없이 통합 시연 검수 진행 가능. 전체 기획 64%/본개발 0% 유지. 99개/20개/원본 5개 미확보 유지.
+
+## 2026-11-28 ROUND 02 — MASTER 2차 실제 검수 및 병합
+| 담당 | 최신 PR/HEAD | MASTER 판정 및 근거 | 후속 |
+|---|---|---|---|
+| DESIGN | #11 / dd0d19e3e05b4eb142d4d813cdf2c84b47699d08 | APPROVED (통합 시연 후보만), merge ae2cbf3b8b397402ac8d0627fbf5d376e9a33aa6; 실제 35파일 및 manifest 일치, SVG 24 blob SHA 대조 24/24, 제출자 Chromium 결과 24/24 overflow 0, 대표 5개 SVG 소스·표시 내용 검사, 시각 카피 키 93/93 및 LINK_MAP 일치, GDS 기존 핵심 토큰 유지 | B안 기반+A 단순 UX를 통합 시연 기준으로 사용, 실제 DEV 교차 시각/접근성/기기 폰트 검수; 최종 출시 시각 승인 아님 |
+| MKT | #9 / 417683792f0465b553d86f571e51aedbe7d07147 | 기존 통합 승인 유지, #10 내장 COPY 135개·LINK_MAP 원본 완전 일치, #11 시각 카피 키 확인 | DEV 보완 뒤 실제 카피/이벤트 검수; 신규 PR·콘텐츠 확장 불필요 |
+| DEV | #10 / 034b9f7b0c5e07158f168c1bd40823d3c0276f46 | REVISION (Draft 유지), 실제 9파일 열람, HTML blob e2c54235171e28d30947de10c33df1d6e0578c26, MASTER 별도 모의 DOM 17/17, CSP/noindex/가상 이메일·실제 접수 이벤트 미발행 확인; 단위 경계/0원 표시 및 알림 loading 중 동의 토글 문제 확인 | GDS v1.1/fixture 정합, 경계값/중복·가시성 이벤트/접근성 수정, 390×844·1440×900 실제 브라우저 재현 증거 제출, 인벤토리 ZIP ID 정정 |
+
+- PR 검수 의견: #11 comment 7238016276, #10 comment 7238022358, #9 comment 7238022707. #11만 이번 회차에 병합, #10은 기술적으로 mergeable이나 검수 게이트 미충족으로 병합하지 않음.
+- DESIGN 정적 SVG 렌더 기록은 제출자의 검수 증거이며 MASTER 독립 브라우저 실행 또는 DEV 실제 화면 검수로 간주하지 않는다. MASTER는 raw 다운로드 연결 실패로 최신 HTML Chromium 실행 불가. 디자인/개발 가상 24K 구매가격(680,000 vs 700,000) 불일치 등은 담당자 협의 후 단일 fixture로 정합화; 실제 시세 아님.
+- DEV 기존 7개 파일은 대화 첨부 원본 및 ZIP을 MASTER가 SHA-256 대조/무결성 검사 재확인. ZIP SHA-256 4cac50bf27e7b01749fa604480da5bfae106ca96ee08d3ad711260e2e6fbc563. ZIP은 공개 GitHub 미등록, 영구 비공개 전달 경로 미결. 월별 시세 JSON은 원본 확보/보존만, 시세 사실·재사용권은 미승인. Phase 2 백로그 보존, 추가 구현 금지.
+- 승인 후보 참조: DESIGN p01-r02 GDS v1.1/tokens/page-map/SVG, MKT p01-r02 COPY/LINK_MAP 및 p01-r01 SEO/ANALYTICS/CONTENT_SOURCES. CONTRACT v0.3 유지(범위·페이지·이벤트 변경 없음). 개발 승인 이후 release manifest 고정. 순도/돈수 이미지 안내의 Phase 1 편입은 소유자 결정 후보, 승인 전 구현 금지.
+- 정책 게이트 유지: 시세 재사용권 확보 0곳, 데이터/48시간·휴일 정책·실제 이메일 보관/철회/발송 미확정; 비용/개인정보/출시 승인 등은 근거 확보 후 별도 소유자 결정. 당장 기술 보완에는 추가 결정 불필요. 전체 기획 64%, 본개발 0%, 기존 99개/20개 원본 대조 미완. 운영 master/사이트/DB/API/메일/배포 설정 변경 없음. 호스팅 자동 프리뷰 설정 미확인, 별도 프리뷰 생성 없음.
