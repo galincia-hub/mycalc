@@ -3,13 +3,13 @@
 
 ## 1. 단일 정본과 우선순위
 이 문서의 출시 축소·fallback 규칙 > CONTRACT v0.3 > 승인된 디자인/마케팅 원본 > DEV 시연 초안. 충돌은 Grok가 아래 기준으로 해결, 일반 기술 결정은 자율. 기존 v4.1/99개/20개 및 Phase 2 백로그 보존. 원본 5개 미확보는 이번 출시 게이트 아님.
-- DESIGN #11 (병합, HEAD dd0d19e3e05b4eb142d4d813cdf2c84b47699d08): docs/gold-helper/submissions/design/p01-r02/DESIGN_SYSTEM.md, tokens.json, page-map.md, screens/*.svg, QA.md. B안 카드 + A안 단순 UX 채택. 24개 SVG는 정적 시각 기준, 구현 소스 아님. 
+- DESIGN #12 (병합, HEAD cca1c6718f995eb5471a22bc2280b71e85526549): docs/gold-helper/submissions/design/p01-r03/gold_C_reference.css (정본, blob 78d2ff8a2585fba3e017715eecd5e7685c99b980), DESIGN_SYSTEM.md, tokens.json, page-map.md. 화이트 중심 C안 시각 정본 채택. #11 p01-r02는 기존 기능·상태 매핑 및 이력 참고용이며 B+A 시각 규격은 대체됨. 원본 시안은 asset-rights.md의 소유자 전용 파일(권한 연결 필요); 공개 공유 변경 금지.
 - MKT #9 (병합, HEAD 417683792f0465b553d86f571e51aedbe7d07147): docs/gold-helper/submissions/marketing/p01-r02/COPY.json(135개), LINK_MAP.json. #8 p01-r01/SEO_SPEC.md, ANALYTICS_SPEC.md, CONTENT_SOURCES.md 유지. 출시 fallback/개인정보 상태 문구는 본 문서 우선.
 - DEV #10 (Draft/REVISION, HEAD 034b9f7b0c5e07158f168c1bd40823d3c0276f46): docs/gold-helper/submissions/dev/p01-r02/prototype.html, PAGE_SPEC.md, DATA_SPEC.md, QA.md, qa-browser.py. HTML blob e2c54235171e28d30947de10c33df1d6e0578c26. 기능 참조만 승인, 미검수 코드 그대로 배포 금지. #10 기존 MASTER 리뷰 댓글의 결함 수정 및 실제 브라우저 QA를 Grok가 인수; 별도 WP 응답 대기 금지.
 - 운영 저장소 galincia-hub/mycalc, master 기준 확인 SHA 94b8fa7332dc0874007ffc5f64e4b479937d1e8f. gold-helper-integration에는 기획 자산만. 운영 작업은 최신 master에서 새 gold-helper-launch-p1 브랜치 생성, 파일과 명세를 선택적으로 가져올 것. integration 전체를 master에 병합하지 않는다. 공개 저장소에 비공개 정보/실제 이메일/키/권리 미확인 데이터 금지. 외부 Netlify branch preview 자동설정 미확인, 승인 없는 공개 프리뷰 금지.
 
 ## 2. 제품/화면
-브랜드 금값 도우미, 대표 슬로건 '내 금, 지금 얼마일까?', 홈 H1은 MKT '오늘 금값, 내 금은 얼마일까요?'를 기본으로, 가격 미확보 모드에서는 '내 금, 지금 얼마일까요?'로 변경. 페이지당 핵심 답→간단 선택/결과→관련 질문→내 금 관리 CTA. GDS v1.1 채택: #F5F5F2 배경, #FFFFFF 카드, #20241F 본문, #805B20 주행동, #F5EBDD 선택, 과도한 장식 없음. 390 모바일 1열/20px, 1440 중앙1120/2열, CTA56/칩44/입력48, 기본 텍스트16. 모바일 하단 내비 safe area. 사이트 외부 유입과 기존 mycalc 복귀 링크. 기존 mycalc 공통 디자인 규칙은 운영 기존 페이지에 유지, /gold/ 내부만 GDS 브랜드 예외. 이미 존재하는 URL/redirect와 충돌 여부 검증. 기존 사이트 코드 최소 수정.
+브랜드 금값 도우미, 대표 슬로건 '내 금, 지금 얼마일까?', 홈 H1은 MKT '오늘 금값, 내 금은 얼마일까요?'를 기본으로, 가격 미확보 모드에서는 '내 금, 지금 얼마일까요?'로 변경. 페이지당 핵심 답→간단 선택/결과→관련 질문→내 금 관리 CTA. C-reference-1.0 채택: #FFFFFF 배경/카드, #191C1E 본문, #606467 보조, #ECE9E4 경계, #987437/#806022 골드(강조/버튼만). 390 모바일 1열/좌우16px, 카드 radius17/padding17, H1 22px/금액32px, 1440 중앙1120/2열. CSS 원본의 33~34px 샘플 선택 버튼은 실제 터치 영역 44px 이상, 긴 금액/문구·대비·확대·포커스 검수. 첨부 C안 왼쪽 홈 구조를 재현하되 현재 승인 메뉴/기능 및 출시 모드를 유지. 가상 금액·등락률·미니 차트·미구현 알림 상태는 노출하지 않는다. 오른쪽 자산 UI는 Phase 2 보존만. 모바일 하단 내비 safe area. 사이트 외부 유입과 기존 mycalc 복귀 링크. 기존 mycalc 공통 디자인 규칙은 운영 기존 페이지에 유지, /gold/ 내부만 GDS 브랜드 예외. 이미 존재하는 URL/redirect와 충돌 여부 검증. 기존 사이트 코드 최소 수정.
 |ID|운영 후보 경로|필수|
 |---|---|---|
 |P01|/gold/|대표 질문 카드, 시세 상태, 주요 계산 링크|
@@ -41,7 +41,7 @@
 기존 mycalc CLAUDE.md/docs/CHECKLIST.md의 index/subindex(금융·투자 등 기존 분류에서 적절한 최소 진입점)/카운터/메타/canonical/JSON-LD/sitemap/admin/STATUS 의무를 기존 구조 확인 후 필요한 범위로 반영. gold 신규 경로는 기존 8개 도메인 전체 네비 강제 개편 금지. 전체 카운트/기존 로직 회귀 검증. 검색 가능 초기 HTML, 고유 title/meta/H1, 실제 a href, 정상 HTTP 200, canonical, sitemap에는 indexable 실제 공개 URL만. Google Search Console 사이트맵 제출/URL 검사(접근권한 있으면)와 기존 방문 통계 재사용. 새 SDK 설치/광고 도입 금지. 기존 GA 또는 Supabase 방문 카운터 확인; 중복 추적 방지. 카운터의 전체 referrer/query 등 PII 유입 위험 점검, gold에서는 허용된 경로/도메인 분류 및 비식별 값만 전달. 개인정보 안내 정합성 확인. 이벤트 8개 CONTRACT 유지, 초기 실제 가능한 page_view/result_view/related_click/portfolio_cta_view/portfolio_cta_click 먼저. 50% 1초 노출, 세션 기준 중복 제거, 봇/내부 제외, 0 분모 N/A. 기존 수단으로 불가하면 유료 신규 도입 없이 GSC·검증된 방문/관심 지표만, 누락 보고. EMAIL OFF이면 저장/확인/철회 이벤트 0. GSC 클릭과 세션 구분. 상위 노출 보장하지 않음. 출시 후 4~8주 관찰, 목표 검증 세션 1000/유효 알림 30 및 노출 대비 3%는 기존 잠정 가설(EMAIL OFF에서 클릭만 별도 보고).
 
 ## 6. Grok/Orca 원스톱 실행 및 게이트
-1) 최신 master/호스팅/기존 측정 확인, 전용 출시 브랜치에서 공통 파일 및 11페이지 구현. GDS/COPY/LINK_MAP을 참조하고 #10 결함 직접 수정. 운영 코드에 검수용 자산/HTML/비공개 계획을 노출하지 말 것.
+1) 최신 master/호스팅/기존 측정 확인, 전용 출시 브랜치에서 공통 파일 및 11페이지 구현. C안 CSS를 직접 재사용하고 기존 HTML의 컴포넌트 클래스/상태를 매핑, COPY/LINK_MAP을 연결하며 #10 결함 직접 수정. P01/P04(공통 계산 템플릿)/P10을 먼저 실제 구현해 시각·기능 검수하고 통과한 공통 스타일을 나머지 페이지에 적용. 디자인 재제작 및 중복 프로토타입 단계 금지. 운영 코드에 검수용 자산/HTML/비공개 계획을 노출하지 말 것.
 2) 소유자 결정 확인: MANUAL fallback 승인, 이메일 정책/저장·발송 인프라 승인, 실제 운영 배포 승인. 안전한 기본은 MANUAL+EMAIL OFF. 승인 대기 중 구현/비공개 로컬 QA 가능, 운영 반영 금지. 추가 기능/유료 비용/새 서비스 계정 요청을 남발하지 말 것.
 3) 실제 Chromium 390x844/1440x900 + 320/중간폭 간단 확인: 모든 페이지 정상 이동/직접 URL 새로고침, 가격/단위 변환/경계값/결측/방향/수량, 키보드/포커스/오류/가로 넘침/콘솔/네트워크, 기존 페이지/네비/카운터/SEO 회귀, 실제 배포 모드별 이벤트/PII 검사. QA 전체 로그(마지막 15개만 아님), 테스트 전용 주소/데이터 사용 및 운영 통계 제외, EMAIL ON이면 저장 권한/동의/중복/확인/철회/삭제 및 스팸 방지 확인. 실제 운영 smoke/rollback 준비. 디자인 24 SVG 검수는 실제 기능 검수 아님. 전 테스트 결과와 실패/제외를 명시.
 4) 운영 승인 및 위 필수 조건 통과시에만 운영 PR 병합·Netlify 배포, 실 URL HTTP/모바일/계산/수요 측정 확인, 필요 시 되돌릴 commit/배포 식별자 기록. 실패한 모듈은 안전 모드로 축소할 수 있으나 핵심 계산/SEO/보안 실패면 해당 페이지 비공개 또는 출시 중단. 당일 목표라도 가상값/허위 신청/검수 생략 금지.
