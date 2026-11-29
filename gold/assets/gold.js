@@ -175,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     comparison.addEventListener('input', () => { edited = true; result.textContent = ''; note.textContent = '같은 순도·중량과 출처·시각 및 거래 조건을 확인해 주세요.'; });
     comparison.elements.purity.addEventListener('change', () => { comparison.elements.buy.value = ''; comparison.elements.sell.value = ''; result.textContent = ''; if (comparison.elements.purity.value === '24k') applyQuote(); });
+    comparison.elements.unit.addEventListener('change', () => { comparison.elements.buy.value = ''; comparison.elements.sell.value = ''; result.textContent = ''; });
     comparison.addEventListener('submit', event => { event.preventDefault(); calculate(); });
     GoldPrice.ready.then(() => { if (!edited) applyQuote(); });
   }
