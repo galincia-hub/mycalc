@@ -301,8 +301,8 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const total = Gold.calculate({price: f.price.value, priceUnit: f.priceUnit.value, weight: f.weight.value, weightUnit: f.weightUnit.value, quantity: f.quantity.value});
       const grams = Gold.toGrams(Number(f.weight.value), f.weightUnit.value), don = grams / 3.75, donKey = Number(don.toPrecision(12));
-      const unitText = (donNames[donKey] ?? fmt(don) + ' 돈') + '(' + fmt(grams) + 'g)';
-      setResult('', total.toLocaleString('ko-KR') + '원', kindName() + ' · ' + names[purity] + ' · 한 개 ' + unitText + ' × ' + f.quantity.value + '개 · 기준가 ' + fmt(perDon()) + '원/돈(판매 기준)');
+      const unitText = (donNames[donKey] ?? fmt(don) + '돈') + '(' + fmt(grams) + 'g)';
+      setResult('', total.toLocaleString('ko-KR') + '원', kindName() + ' · ' + names[purity] + ' · 개당 ' + unitText + ' × ' + f.quantity.value + '개 · 기준가 ' + fmt(perDon()) + '원/돈(판매 기준)');
       if (!announced) { announced = true; Gold.emit('result_view', 'calculator'); }
     } catch (error) { setResult('error', error.message, ''); }
   }
