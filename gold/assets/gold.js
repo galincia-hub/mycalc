@@ -52,6 +52,35 @@ const Gold = (() => {
   }
   return {toGrams, calculate, emit, once};
 })();
+// C안 선택 컴포넌트(.switch/.chips/.tiles.choice 공용): role=radiogroup, 화살표·Home/End 이동, 하나만 탭 정지.
+const GoldUI = (() => {
+  function choice(group, onPick) {
+    const items = () => [...group.querySelectorAll('[role=radio]')];
+    const sync = () => { const list = items(), cur = list.find(i => i.getAttribute('aria-checked') === 'true') || list[0]; list.forEach(i => { i.tabIndex = i === cur ? 0 : -1; }); };
+    const set = value => { items().forEach(i => i.setAttribute('aria-checked', String(value !== null && i.dataset.value === String(value)))); sync(); };
+    const value = () => items().find(i => i.getAttribute('aria-checked') === 'true')?.dataset.value ?? null;
+    group.addEventListener('click', event => {
+      const button = event.target.closest('[role=radio]');
+      if (!button || !group.contains(button)) return;
+      set(button.dataset.value);
+      if (onPick) onPick(button.dataset.value, button);
+    });
+    group.addEventListener('keydown', event => {
+      const list = items(), index = list.indexOf(document.activeElement);
+      if (index < 0) return;
+      const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[event.key];
+      let next = null;
+      if (step) next = list[(index + step + list.length) % list.length];
+      else if (event.key === 'Home') next = list[0];
+      else if (event.key === 'End') next = list[list.length - 1];
+      if (!next) return;
+      event.preventDefault(); next.focus(); next.click();
+    });
+    sync();
+    return {set, value};
+  }
+  return {choice};
+})();
 document.addEventListener('DOMContentLoaded', () => {
   Gold.emit('page_view', document.body.dataset.page);
   document.querySelectorAll('[data-related]').forEach(link => link.addEventListener('click', () => Gold.emit('related_click', link.dataset.related)));
@@ -206,10 +235,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-market]').forEach(card => {
-    const purity = card.querySelector('[data-manual-purity]'), input = card.querySelector('[data-manual-price]');
-    const restore = () => { input.value = GoldPrice.read(purity.value) ?? ''; };
-    purity.addEventListener('change', restore);
-    input.addEventListener('input', () => GoldPrice.save(purity.value, Number(input.value)));
+    const input = card.querySelector('[data-manual-price]');
+    let purity = '24k', direction = 'sell';
+    const names = {'24k': '순금 24K', '18k': '18K', '14k': '14K'};
+    const restore = () => { input.value = GoldPrice.read(purity) ?? ''; };
+    function highlight() {
+      card.querySelectorAll('[data-quote-key]').forEach(quote => quote.classList.toggle('selected', quote.dataset.quoteKey === purity + ':' + direction));
+      const line = card.querySelector('[data-market-selected]');
+      if (!line || !GoldPrice.current()) return;
+      const price = GoldPrice.get(purity, direction);
+      line.textContent = price === null ? names[purity] + ' 살 때는 제품과 공임에 따라 견적이 달라요.' : names[purity] + ' ' + (direction === 'sell' ? '팔 때' : '살 때') + ' 1돈 ' + price.toLocaleString('ko-KR') + '원';
+    }
+    GoldUI.choice(card.querySelector('[data-switch=purity]'), value => { purity = value; restore(); highlight(); });
+    const directionGroup = card.querySelector('[data-switch=direction]');
+    if (directionGroup) GoldUI.choice(directionGroup, value => { direction = value; highlight(); });
+    input.addEventListener('input', () => GoldPrice.save(purity, Number(input.value)));
     restore();
     GoldPrice.ready.then(() => {
       const data = GoldPrice.current();
@@ -219,15 +259,86 @@ document.addEventListener('DOMContentLoaded', () => {
       card.querySelector('[data-market-status]').textContent = '고시 확인';
       const quotes = card.querySelector('[data-quotes]');
       [['24k','sell','순금 팔 때'],['24k','buy','순금 살 때'],['18k','sell','18K 팔 때'],['14k','sell','14K 팔 때']].forEach(([p,d,label]) => {
-        const quote = document.createElement('div'); quote.className = 'quote';
+        const quote = document.createElement('div'); quote.className = 'quote'; quote.dataset.quoteKey = p + ':' + d;
         const name = document.createElement('span'); name.textContent = label + ' · 1돈';
         const amount = document.createElement('b'); amount.textContent = GoldPrice.get(p,d).toLocaleString('ko-KR') + '원';
         quote.append(name, amount); quotes.append(quote);
       });
+      highlight();
       const source = card.querySelector('[data-market-source]');
       const kstDay = new Date().toLocaleDateString('en-US', {timeZone:'Asia/Seoul', weekday:'short'});
       source.textContent = '고시: ' + data.as_of_kst.replace('T',' ').replace('+09:00',' KST') + ' · ' + data.provider + ' · ' + data.conditions + (['Sat','Sun'].includes(kstDay) ? ' · 주말에는 마지막 고시를 확인해 주세요.' : '');
       const link = document.createElement('a'); link.href = data.source_url; link.rel = 'noopener noreferrer'; link.textContent = '출처 확인 →'; source.append(' ',link);
     });
   });
+});
+
+/* 즉시 계산(돌반지·장신구): 칩·스테퍼·선택 컴포넌트로 입력하면 계산 버튼 없이 결과가 바뀐다. 계산은 Gold.calculate 그대로. */
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.querySelector('[data-live]');
+  if (!form) return;
+  const f = form.elements, card = form.closest('.card');
+  const result = card.querySelector('[data-result]'), amount = result.querySelector('[data-amount]'), cond = result.querySelector('[data-cond]');
+  const note = card.querySelector('[data-price-note]');
+  const names = {'24k': '순금 24K', '18k': '18K', '14k': '14K'};
+  const donNames = {0.5: '반 돈', 1: '한 돈', 2: '두 돈'};
+  const fmt = n => Number(n.toPrecision(12)).toLocaleString('ko-KR', {maximumFractionDigits: 12});
+  let purity = form.querySelector('[data-group=purity] [aria-checked=true]').dataset.value, previousUnit = f.weightUnit.value, previousPriceUnit = 'don', announced = false;
+  const kindGroup = form.querySelector('[data-group=kind]');
+  const kindName = () => kindGroup ? kindGroup.querySelector('[aria-checked=true]')?.dataset.label || '장신구' : '돌반지';
+  const perDon = () => f.priceUnit.value === 'g' ? Number(f.price.value) * 3.75 : Number(f.price.value);
+  function setNote(text) { note.textContent = text; }
+  function applyPrice(changedPurity) {
+    const hadValue = f.price.value !== '', saved = GoldPrice.read(purity), quoted = GoldPrice.get(purity, 'sell');
+    f.price.value = saved ?? quoted ?? ''; f.priceUnit.value = 'don'; previousPriceUnit = 'don';
+    const prefix = changedPurity && hadValue ? '순도를 바꿔서 이전 순도 기준가는 쓰지 않아요. ' : '';
+    setNote(prefix + (saved !== null ? names[purity] + ' 기준가를 이 브라우저 탭에서 입력한 값으로 적용했어요. 바꾸면 다른 화면에도 적용돼요.' : quoted !== null ? '승인된 ' + names[purity] + ' 팔 때 시세를 자동으로 넣었어요. 직접 고칠 수 있어요.' : names[purity] + ' 기준가를 한 번만 입력해 주세요. 다른 화면에서도 이 탭에서는 다시 묻지 않아요.'));
+  }
+  function setResult(state, amountText, condText) { result.className = 'result-card' + (state ? ' is-' + state : ''); amount.textContent = amountText; cond.textContent = condText; }
+  function update() {
+    if (f.price.value === '') return setResult('empty', names[purity] + ' 기준가를 입력하면 바로 계산돼요', '');
+    if (f.weight.value === '') return setResult('empty', '금속 무게를 입력하거나 고르면 바로 계산돼요', '');
+    try {
+      const total = Gold.calculate({price: f.price.value, priceUnit: f.priceUnit.value, weight: f.weight.value, weightUnit: f.weightUnit.value, quantity: f.quantity.value});
+      const grams = Gold.toGrams(Number(f.weight.value), f.weightUnit.value), don = grams / 3.75, donKey = Number(don.toPrecision(12));
+      const unitText = (donNames[donKey] ?? fmt(don) + ' 돈') + '(' + fmt(grams) + 'g)';
+      setResult('', total.toLocaleString('ko-KR') + '원', kindName() + ' · ' + names[purity] + ' · 한 개 ' + unitText + ' × ' + f.quantity.value + '개 · 기준가 ' + fmt(perDon()) + '원/돈(판매 기준)');
+      if (!announced) { announced = true; Gold.emit('result_view', 'calculator'); }
+    } catch (error) { setResult('error', error.message, ''); }
+  }
+  function syncChips() {
+    const don = f.weightUnit.value === 'don' ? Number(f.weight.value) : NaN;
+    const chip = f.weight.value !== '' ? [...chips.items()].find(item => Number(item.dataset.value) === don) : null;
+    chips.group.set(chip ? chip.dataset.value : null);
+  }
+  const purityGroup = GoldUI.choice(form.querySelector('[data-group=purity]'), value => { purity = value; applyPrice(true); update(); });
+  if (kindGroup) GoldUI.choice(kindGroup, update);
+  const chipsEl = form.querySelector('[data-group=chips]');
+  const chips = {items: () => chipsEl.querySelectorAll('[role=radio]'), group: GoldUI.choice(chipsEl, value => { f.weightUnit.value = 'don'; previousUnit = 'don'; f.weight.value = value; update(); })};
+  const quantity = f.quantity, minus = form.querySelector('[data-step="-1"]'), plus = form.querySelector('[data-step="1"]');
+  function syncStepper() { const n = Number(quantity.value); minus.disabled = Number.isFinite(n) && n <= 1 && quantity.value !== ''; plus.disabled = Number.isFinite(n) && n >= 999; }
+  [minus, plus].forEach(button => button.addEventListener('click', () => {
+    const n = Number(quantity.value), base = Number.isInteger(n) && n >= 1 ? Math.min(n, 999) : 1;
+    quantity.value = quantity.value === '' ? 1 : String(Math.min(999, Math.max(1, base + Number(button.dataset.step))));
+    syncStepper(); update();
+  }));
+  quantity.addEventListener('input', () => { syncStepper(); update(); });
+  f.weight.addEventListener('input', () => { syncChips(); update(); });
+  f.weightUnit.addEventListener('change', () => {
+    const value = Number(f.weight.value);
+    if (f.weight.value !== '' && Number.isFinite(value)) f.weight.value = String(Number((Gold.toGrams(value, previousUnit) / (f.weightUnit.value === 'don' ? 3.75 : 1)).toPrecision(14)));
+    previousUnit = f.weightUnit.value; syncChips(); update();
+  });
+  f.price.addEventListener('input', () => { GoldPrice.save(purity, perDon()); if (f.price.value !== '') setNote(names[purity] + ' 기준가를 직접 입력했어요. 이 탭의 다른 화면에도 적용돼요.'); update(); });
+  f.priceUnit.addEventListener('change', () => {
+    const value = Number(f.price.value);
+    if (f.price.value !== '' && Number.isFinite(value)) {
+      const donValue = previousPriceUnit === 'g' ? value * 3.75 : value;
+      f.price.value = String(Number((f.priceUnit.value === 'g' ? donValue / 3.75 : donValue).toPrecision(14)));
+    }
+    previousPriceUnit = f.priceUnit.value; update();
+  });
+  form.addEventListener('submit', event => event.preventDefault());
+  applyPrice(false); syncChips(); syncStepper(); update();
+  GoldPrice.ready.then(() => { if (f.price.value === '') { applyPrice(false); update(); } });
 });
