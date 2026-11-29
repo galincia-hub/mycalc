@@ -13,16 +13,35 @@ const GoldPrice = (() => {
     const v = num(data?.prices?.[purity]?.[direction]);
     return v === null ? null : Math.round(data.unit === 'g' ? v * 3.75 : v);
   }
-  // 기준일이 오늘(KST)보다 3일을 넘게 지났으면 true: 날짜만 눈에 띄게 표시한다.
-  function stale() {
-    if (!data) return false;
-    const today = new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Seoul'});
-    return (Date.parse(today) - Date.parse(data.date)) / 86400000 > 3;
+  // 영업일 계산용 간단 목록(토·일 제외 + 2026~2027 공휴일·대체공휴일). 참고용이며 틀려도 날짜 강조 색만 달라진다.
+  const holidays = new Set(['2026-01-01','2026-02-16','2026-02-17','2026-02-18','2026-03-02','2026-05-05','2026-05-25','2026-06-03','2026-08-17','2026-09-24','2026-09-25','2026-09-26','2026-10-05','2026-10-09','2026-12-25',
+    '2027-01-01','2027-02-08','2027-02-09','2027-03-01','2027-05-05','2027-05-13','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-04','2027-10-11','2027-12-25','2027-12-27']);
+  const todayKst = () => new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Seoul'});
+  // 기준일 다음 날부터 오늘까지의 영업일 수.
+  function businessDaysSince(date, today) {
+    let n = 0;
+    const d = new Date(date + 'T00:00:00Z'), end = Date.parse(today + 'T00:00:00Z');
+    for (let i = 0; i < 4000; i++) {
+      d.setUTCDate(d.getUTCDate() + 1);
+      if (d.getTime() > end) break;
+      const day = d.getUTCDay();
+      if (day !== 0 && day !== 6 && !holidays.has(d.toISOString().slice(0, 10))) n++;
+    }
+    return n;
+  }
+  // 영업일 기준으로 3일을 넘게 지났을 때만 true(주말·휴일 공백은 제외): 날짜만 눈에 띄게 표시한다.
+  const stale = () => !!data && businessDaysSince(data.date, todayKst()) > 3;
+  // "11월 27일(금) 기준" + 오늘 새 고시가 없으면 " · 최근 영업일 시세"
+  function label() {
+    if (!data) return '';
+    const d = new Date(data.date + 'T00:00:00Z');
+    const text = (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일(' + '일월화수목금토'[d.getUTCDay()] + ') 기준';
+    return data.date === todayKst() ? text : text + ' · 최근 영업일 시세';
   }
   const asOf = () => data ? data.date.replace(/-/g, '.') : '';
   function read(purity) { try { const n = Number(sessionStorage.getItem('gold:price:' + purity)); return Number.isFinite(n) && n > 0 ? n : null; } catch (_) { return null; } }
   function save(purity, price) { if (!purities.includes(purity)) return; try { if (Number.isFinite(price) && price > 0) sessionStorage.setItem('gold:price:' + purity, String(price)); else sessionStorage.removeItem('gold:price:' + purity); } catch (_) {} }
-  return {ready, get, stale, asOf, read, save, current: () => data};
+  return {ready, get, stale, label, asOf, read, save, current: () => data};
 })();
 const Gold = (() => {
   const toGrams = (value, unit) => unit === 'don' ? value * 3.75 : value;
@@ -309,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const source = card.querySelector('[data-market-source]');
       source.textContent = '출처: ';
       const link = document.createElement('a'); link.href = data.source_url || '#'; link.rel = 'noopener noreferrer'; link.textContent = data.source;
-      const date = document.createElement('time'); date.dateTime = data.date; date.textContent = '기준일 ' + GoldPrice.asOf(); if (GoldPrice.stale()) date.className = 'stale';
+      const date = document.createElement('time'); date.dateTime = data.date; date.textContent = GoldPrice.label(); if (GoldPrice.stale()) date.className = 'stale';
       source.append(link, ' · ', date, data.unit === 'g' ? ' · 1g 고시가 × 3.75g(1돈) 환산' : '', ' · 참고용 가격이에요.');
     });
   });
