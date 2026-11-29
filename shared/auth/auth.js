@@ -11,6 +11,9 @@
   var SDK_SRI = 'sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ';
   var RESET_PATH = '/shared/auth/reset/';
   var sdkPromise = null, clientPromise = null, settingsPromise = null;
+  // 방금 로그인했는지: 확인 메일·구글 로그인으로 돌아온 주소(access_token) 또는 이 화면에서 로그인 성공.
+  // 새로고침으로 이어진 로그인 상태와 구분해 "첫 로그인" 처리를 한 번만 하게 한다.
+  var freshLogin = /access_token=/.test(location.hash) && !/type=recovery/.test(location.hash);
 
   function loadSdk() {
     if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
@@ -68,7 +71,8 @@
         signUp: function (email, password) {
           return wrap(client.auth.signUp({email: email, password: password, options: {emailRedirectTo: redirectTo}}));
         },
-        signIn: function (email, password) { return wrap(client.auth.signInWithPassword({email: email, password: password})); },
+        signIn: function (email, password) { freshLogin = true; return wrap(client.auth.signInWithPassword({email: email, password: password})).catch(function (e) { freshLogin = false; throw e; }); },
+        consumeFreshLogin: function () { var f = freshLogin; freshLogin = false; return f; },
         signOut: function () { return wrap(client.auth.signOut({scope: 'local'})); },
         requestReset: function (email) {
           var next = encodeURIComponent(location.pathname);

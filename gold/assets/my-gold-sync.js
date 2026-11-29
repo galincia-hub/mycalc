@@ -175,7 +175,7 @@
       }
       api.onChange(function (event, session) {
         if (!session) { loggedOut(); return; }
-        if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') setTimeout(function () { loggedIn(session, event === 'SIGNED_IN' && currentUid !== session.user.id); }, 0);
+        if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') setTimeout(function () { loggedIn(session, api.consumeFreshLogin()); }, 0);
       });
     }).catch(function () {
       if (openBtn) { openBtn.disabled = true; openBtn.textContent = '회원 기능을 불러오지 못했어요'; }
