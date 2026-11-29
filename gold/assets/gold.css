@@ -200,3 +200,21 @@ html {scroll-padding-bottom:90px;}
 /* 기준일이 3일을 넘게 지난 경우 날짜만 눈에 띄게 */
 .gold-app .market-card time.stale{color:#b42318;font-weight:700;text-decoration:underline}
 .gold-app .market-card [data-market-source] a{display:inline;min-height:0;padding:0}
+
+/* 금시세 추세(C안 .trend-card/.periods/.period/.line-chart/.chart-labels 시안 그대로) */
+.gold-app .trend-card {padding-top:13px;padding-bottom:13px;}
+.gold-app .trend-card[hidden] {display:none;}
+.gold-app .periods {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;}
+.gold-app .period {border:1px solid transparent;border-radius:var(--radius-chip);background:var(--neutral);font-size:12px;font-weight:650;height:33px;min-height:44px;padding:0 2px;color:var(--ink);cursor:pointer;}
+.gold-app .period[aria-pressed=true] {background:white;border-color:var(--gold);color:var(--ink);}
+.gold-app .trend-gain {font-size:16px;font-weight:800;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin:0 0 4px;letter-spacing:-.4px;}
+.gold-app .trend-gain.up {color:var(--positive);}
+.gold-app .trend-gain.down {color:#2f5fa8;}
+.gold-app .chart-wrap {position:relative;touch-action:pan-y;}
+.gold-app .line-chart {width:100%;height:150px;display:block;overflow:visible;}
+.gold-app [data-trend=compact] .line-chart {height:57px;}
+.gold-app .chart-line {fill:none;stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;}
+.gold-app .chart-area {fill:var(--gold-wash);stroke:none;}
+.gold-app .chart-labels {display:flex;justify-content:space-between;gap:4px;font-size:11px;color:var(--secondary);margin-top:4px;}
+.gold-app .chart-tip {position:absolute;top:-4px;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font-size:11px;padding:3px 7px;border-radius:7px;white-space:nowrap;pointer-events:none;}
+.gold-app .trend-card .micro {margin:6px 0 0;}
