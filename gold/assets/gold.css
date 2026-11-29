@@ -218,3 +218,24 @@ html {scroll-padding-bottom:90px;}
 .gold-app .chart-labels {display:flex;justify-content:space-between;gap:4px;font-size:11px;color:var(--secondary);margin-top:4px;}
 .gold-app .chart-tip {position:absolute;top:-4px;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font-size:11px;padding:3px 7px;border-radius:7px;white-space:nowrap;pointer-events:none;}
 .gold-app .trend-card .micro {margin:6px 0 0;}
+
+/* 내 금 보관함(P10): C안 카드·칩·타일·스테퍼·결과 카드 재사용 */
+.gold-app .holdings-notice {margin:2px 0 0;padding:10px 12px;border-radius:11px;background:var(--neutral);color:var(--secondary);font-size:12px;line-height:1.5;}
+.gold-app [data-holdings-form] input[type=number],
+.gold-app [data-holdings-form] input[type=text],
+.gold-app [data-holdings-form] select {min-height:48px;}
+.gold-app .holdings-form-actions {display:grid;gap:8px;}
+.gold-app [data-holdings-submit] {min-height:56px;}
+.gold-app .holdings-list {padding:0;border:0;border-radius:0;}
+.gold-app .holdings-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;min-height:54px;padding:10px 0;border-bottom:1px solid var(--line);}
+.gold-app .holdings-row:last-child {border:0;}
+.gold-app .holdings-row .asset-value {text-align:right;}
+.gold-app .holdings-row .asset-value.is-missing {color:var(--secondary);font-weight:650;}
+.gold-app .holdings-actions {display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1;}
+.gold-app .holdings-actions button {min-height:44px;min-width:44px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius-button);background:white;color:var(--gold-dark);font-weight:700;}
+.gold-app .holdings-actions button[data-delete] {color:#a32020;border-color:#e3b0ac;}
+@media (min-width:761px) {
+  .gold-app.gold-desktop [data-holdings-total],
+  .gold-app.gold-desktop [data-holdings-interest],
+  .gold-app.gold-desktop [data-holdings-related] {grid-column:1/-1;}
+}

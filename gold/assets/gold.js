@@ -464,3 +464,312 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }).catch(() => {});
 });
+
+/* 내 금 보관함: 로그인 없이 localStorage(goldHoldings.v1)에만 저장. 서버·이메일·보유 수치는 전송하지 않는다.
+   평가액은 오늘의 금시세(price.json) 팔 때 기준가(원/돈) × 무게 × 수량. 18K·14K는 시세가 없으면 직접 입력하거나 합계에서 제외하며, 24K를 곱해 만들지 않는다. */
+const GoldHoldings = (() => {
+  const KEY = 'goldHoldings.v1';
+  const MAX = 50;
+  const purities = new Set(['24k', '18k', '14k']);
+  const units = new Set(['don', 'g']);
+  const names = {'24k': '순금 24K', '18k': '18K', '14k': '14K'};
+  const fmt = n => Number(n.toPrecision(12)).toLocaleString('ko-KR', {maximumFractionDigits: 12});
+  const money = n => Math.round(n).toLocaleString('ko-KR') + '원';
+  function uid() { try { return crypto.randomUUID(); } catch (_) { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); } }
+  function sanitize(item) {
+    if (!item || typeof item !== 'object') return null;
+    const purity = purities.has(item.purity) ? item.purity : null;
+    const weightUnit = units.has(item.weightUnit) ? item.weightUnit : null;
+    const weight = Number(item.weight), quantity = Number(item.quantity);
+    if (!purity || !weightUnit || !Number.isFinite(weight) || weight <= 0 || !Number.isInteger(quantity) || quantity < 1 || quantity > 999) return null;
+    const grams = Gold.toGrams(weight, weightUnit);
+    if (!Number.isFinite(grams) || grams < .001 || grams > 37500) return null;
+    const manual = Number(item.manualPriceDon);
+    return {
+      id: typeof item.id === 'string' && item.id ? item.id.slice(0, 64) : uid(),
+      name: typeof item.name === 'string' ? item.name.trim().slice(0, 40) : '',
+      purity, weight, weightUnit, quantity,
+      manualPriceDon: Number.isFinite(manual) && manual > 0 ? manual : null
+    };
+  }
+  function load() {
+    let writable = true, recovered = false, raw;
+    try { raw = localStorage.getItem(KEY); } catch (_) { return {items: [], writable: false, recovered: false}; }
+    if (!raw) return {items: [], writable, recovered};
+    let data;
+    try { data = JSON.parse(raw); } catch (_) { return {items: [], writable, recovered: true}; }
+    const source = Array.isArray(data?.items) ? data.items : (Array.isArray(data) ? data : null);
+    if (!source) return {items: [], writable, recovered: true};
+    const items = source.map(sanitize).filter(Boolean);
+    return {items, writable, recovered: items.length !== source.length};
+  }
+  function save(items) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({v: 1, items}));
+      return true;
+    } catch (_) { return false; }
+  }
+  function officialPrice(purity) { return GoldPrice.get(purity, 'sell'); }
+  function priceOf(item) {
+    const official = officialPrice(item.purity);
+    if (official !== null) return {priceDon: official, source: 'official', official};
+    if (item.manualPriceDon) return {priceDon: item.manualPriceDon, source: 'manual', official: null};
+    return {priceDon: null, source: 'missing', official: null};
+  }
+  function valueOf(item) {
+    const price = priceOf(item);
+    const grams = Gold.toGrams(item.weight, item.weightUnit);
+    if (price.priceDon === null) return {grams, total: null, ...price};
+    try {
+      return {grams, total: Gold.calculate({price: price.priceDon, priceUnit: 'don', weight: item.weight, weightUnit: item.weightUnit, quantity: item.quantity}), ...price};
+    } catch (_) { return {grams, total: null, source: 'error', official: price.official, priceDon: price.priceDon}; }
+  }
+  function summarize(items) {
+    let grams = 0, total = 0, priced = 0, missing = 0;
+    items.forEach(item => {
+      const row = valueOf(item);
+      grams += row.grams * item.quantity;
+      if (row.total !== null) { total += row.total; priced++; } else missing++;
+    });
+    return {grams, total, priced, missing, count: items.length};
+  }
+  return {KEY, MAX, names, fmt, money, uid, sanitize, load, save, officialPrice, priceOf, valueOf, summarize};
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const root = document.querySelector('[data-holdings]');
+  if (!root) return;
+  const form = root.querySelector('[data-holdings-form]'), f = form.elements;
+  const list = document.querySelector('[data-holdings-list]');
+  const empty = document.querySelector('[data-holdings-empty]');
+  const countEl = document.querySelector('[data-holdings-count]');
+  const clearBtn = document.querySelector('[data-holdings-clear]');
+  const statusEl = document.querySelector('[data-holdings-status]');
+  const errorEl = form.querySelector('[data-holdings-error]');
+  const amountEl = document.querySelector('[data-holdings-amount]');
+  const summaryEl = document.querySelector('[data-holdings-summary]');
+  const metaEl = document.querySelector('[data-holdings-meta]');
+  const totalCard = document.querySelector('[data-holdings-total]');
+  const titleEl = root.querySelector('[data-holdings-form-title]');
+  const submitBtn = form.querySelector('[data-holdings-submit]');
+  const cancelBtn = form.querySelector('[data-holdings-cancel]');
+  const manualBox = form.querySelector('[data-holdings-manual]');
+  const kindGroup = form.querySelector('[data-group=kind]');
+  let state = GoldHoldings.load();
+  let items = state.items;
+  let editingId = null;
+  let previousUnit = f.weightUnit.value;
+  let priceReady = false;
+  const setStatus = text => { statusEl.textContent = text || ''; };
+  const setError = text => { errorEl.hidden = !text; errorEl.textContent = text || ''; };
+  function purity() { return form.querySelector('[data-group=purity] [aria-checked=true]')?.dataset.value || '24k'; }
+  function persist() {
+    if (!state.writable) { setStatus('이 브라우저에는 저장할 수 없어요. 사생활 보호 모드이거나 저장 공간이 가득 찼을 수 있어요.'); return false; }
+    if (!GoldHoldings.save(items)) { state.writable = false; setStatus('이 브라우저에는 저장할 수 없어요. 사생활 보호 모드이거나 저장 공간이 가득 찼을 수 있어요.'); return false; }
+    return true;
+  }
+  function syncManual() {
+    const official = GoldHoldings.officialPrice(purity());
+    manualBox.hidden = !priceReady || official !== null;
+    if (official !== null) f.manualPriceDon.value = '';
+  }
+  function syncStepper() {
+    const n = Number(f.quantity.value);
+    form.querySelector('[data-step="-1"]').disabled = Number.isFinite(n) && n <= 1 && f.quantity.value !== '';
+    form.querySelector('[data-step="1"]').disabled = Number.isFinite(n) && n >= 999;
+  }
+  function resetForm() {
+    editingId = null;
+    titleEl.textContent = '항목 추가';
+    submitBtn.textContent = '보관함에 저장';
+    cancelBtn.hidden = true;
+    f.name.value = '';
+    f.weight.value = '1';
+    f.weightUnit.value = 'don';
+    previousUnit = 'don';
+    f.quantity.value = '1';
+    f.manualPriceDon.value = '';
+    kind.group.set(null);
+    purityGroup.set('24k');
+    chips.group.set('1');
+    setError('');
+    syncManual();
+    syncStepper();
+  }
+  function fillForm(item) {
+    editingId = item.id;
+    titleEl.textContent = '항목 수정';
+    submitBtn.textContent = '수정 저장';
+    cancelBtn.hidden = false;
+    f.name.value = item.name;
+    f.weight.value = String(item.weight);
+    f.weightUnit.value = item.weightUnit;
+    previousUnit = item.weightUnit;
+    f.quantity.value = String(item.quantity);
+    f.manualPriceDon.value = item.manualPriceDon ? String(item.manualPriceDon) : '';
+    const match = [...kindGroup.querySelectorAll('[role=radio]')].find(btn => btn.dataset.label === item.name);
+    kind.group.set(match ? match.dataset.value : null);
+    purityGroup.set(item.purity);
+    const don = item.weightUnit === 'don' ? Number(item.weight) : NaN;
+    const chip = [...chips.items()].find(btn => Number(btn.dataset.value) === don);
+    chips.group.set(chip ? chip.dataset.value : null);
+    setError('');
+    syncManual();
+    syncStepper();
+    form.scrollIntoView({block: 'start', behavior: 'smooth'});
+    f.weight.focus();
+  }
+  function renderTotal() {
+    const sum = GoldHoldings.summarize(items);
+    const ready = !!GoldPrice.current();
+    totalCard.classList.toggle('is-empty', !items.length);
+    if (!items.length) {
+      amountEl.textContent = '0원';
+      summaryEl.textContent = '아직 저장한 금이 없어요.';
+    } else if (!ready) {
+      amountEl.textContent = priceReady ? '시세 없음' : '시세를 불러오는 중';
+      summaryEl.textContent = priceReady ? '오늘의 금시세를 불러오지 못했어요. 기준가를 직접 입력하면 합계에 포함돼요.' : '오늘의 금시세를 아직 불러오지 못했어요. 불러와지면 평가액이 채워져요.';
+    } else if (sum.priced === 0) {
+      amountEl.textContent = '시세 없음';
+      summaryEl.textContent = '총 중량 ' + GoldHoldings.fmt(sum.grams) + 'g(' + GoldHoldings.fmt(sum.grams / 3.75) + '돈) · 시세가 있는 항목이 없어 합계를 내지 않았어요.';
+    } else {
+      amountEl.textContent = GoldHoldings.money(sum.total);
+      let text = '총 중량 ' + GoldHoldings.fmt(sum.grams) + 'g(' + GoldHoldings.fmt(sum.grams / 3.75) + '돈) · ' + sum.priced + '개 항목 합계';
+      if (sum.missing) text += ' · 시세 없음 ' + sum.missing + '개는 합계에서 빼 두었어요';
+      summaryEl.textContent = text;
+    }
+    if (ready) {
+      const data = GoldPrice.current();
+      const date = document.createElement('time');
+      date.dateTime = data.date; date.textContent = GoldPrice.label();
+      if (GoldPrice.stale()) date.className = 'stale';
+      metaEl.replaceChildren('출처: ' + data.source + ' · ', date, ' · 팔 때 기준 · 참고용.');
+    } else metaEl.textContent = priceReady ? '오늘의 금시세를 불러오지 못했어요. 기준가를 직접 입력하면 평가액을 볼 수 있어요.' : '시세 기준일과 출처는 오늘의 금시세를 불러온 뒤에 표시해요.';
+    countEl.textContent = items.length + '개';
+    empty.hidden = items.length > 0;
+    clearBtn.hidden = !items.length;
+  }
+  function renderList() {
+    list.replaceChildren();
+    items.forEach(item => {
+      const row = GoldHoldings.valueOf(item);
+      const article = document.createElement('article');
+      article.className = 'holdings-row';
+      article.dataset.id = item.id;
+      const info = document.createElement('div');
+      const name = document.createElement('p'); name.className = 'asset-name'; name.textContent = item.name || GoldHoldings.names[item.purity];
+      const detail = document.createElement('p'); detail.className = 'asset-detail';
+      const unitText = item.weightUnit === 'don' ? GoldHoldings.fmt(item.weight) + '돈(' + GoldHoldings.fmt(row.grams) + 'g)' : GoldHoldings.fmt(item.weight) + 'g(' + GoldHoldings.fmt(row.grams / 3.75) + '돈)';
+      detail.textContent = GoldHoldings.names[item.purity] + ' · 개당 ' + unitText + ' × ' + item.quantity + '개' + (row.source === 'manual' ? ' · 직접 입력 기준가' : '');
+      info.append(name, detail);
+      const value = document.createElement('p');
+      value.className = 'asset-value numeric' + (row.total === null ? ' is-missing' : '');
+      value.textContent = row.total !== null ? GoldHoldings.money(row.total) : (row.source === 'error' ? '계산할 수 없음' : '시세 없음');
+      const actions = document.createElement('div'); actions.className = 'holdings-actions';
+      const edit = document.createElement('button'); edit.type = 'button'; edit.dataset.edit = item.id; edit.textContent = '수정';
+      const del = document.createElement('button'); del.type = 'button'; del.dataset.delete = item.id; del.textContent = '삭제';
+      actions.append(edit, del);
+      article.append(info, value, actions);
+      list.append(article);
+    });
+    renderTotal();
+  }
+  function readItem() {
+    const weight = Number(f.weight.value), quantity = Number(f.quantity.value);
+    const manual = Number(f.manualPriceDon.value);
+    const draft = GoldHoldings.sanitize({
+      id: editingId || GoldHoldings.uid(),
+      name: f.name.value,
+      purity: purity(),
+      weight, weightUnit: f.weightUnit.value,
+      quantity,
+      manualPriceDon: f.manualPriceDon.value !== '' && Number.isFinite(manual) && manual > 0 ? manual : null
+    });
+    if (!draft) throw new Error('순도와 무게(0.001~37,500g), 수량(1~999개)을 확인해 주세요.');
+    if (GoldHoldings.officialPrice(draft.purity) !== null) draft.manualPriceDon = null;
+    return draft;
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    setError('');
+    let draft;
+    try { draft = readItem(); } catch (error) { setError(error.message); return; }
+    if (!editingId && items.length >= GoldHoldings.MAX) { setError('보관함은 최대 ' + GoldHoldings.MAX + '개까지 저장할 수 있어요.'); return; }
+    if (editingId) {
+      const index = items.findIndex(item => item.id === editingId);
+      if (index < 0) { setError('수정할 항목을 찾지 못했어요. 다시 선택해 주세요.'); return; }
+      items[index] = draft;
+    } else items = items.concat(draft);
+    if (!persist()) return;
+    setStatus(editingId ? '수정한 항목을 이 브라우저에 저장했어요.' : '이 브라우저 보관함에 저장했어요.');
+    resetForm();
+    renderList();
+  });
+  list.addEventListener('click', event => {
+    const editId = event.target.closest('[data-edit]')?.dataset.edit;
+    const deleteId = event.target.closest('[data-delete]')?.dataset.delete;
+    if (editId) {
+      const item = items.find(row => row.id === editId);
+      if (item) fillForm(item);
+      return;
+    }
+    if (!deleteId) return;
+    if (!confirm('이 항목을 삭제할까요? 이 브라우저에서만 지워져요.')) return;
+    items = items.filter(item => item.id !== deleteId);
+    if (editingId === deleteId) resetForm();
+    if (!persist()) return;
+    setStatus('항목을 삭제했어요.');
+    renderList();
+  });
+  clearBtn.addEventListener('click', () => {
+    if (!items.length || !confirm('보관함에 저장한 모든 항목을 삭제할까요? 이 브라우저에서만 지워져요.')) return;
+    items = [];
+    if (!persist()) return;
+    setStatus('보관함을 모두 비웠어요.');
+    resetForm();
+    renderList();
+  });
+  const kind = {group: GoldUI.choice(kindGroup, (_value, button) => { if (button) f.name.value = button.dataset.label || ''; })};
+  const purityGroup = GoldUI.choice(form.querySelector('[data-group=purity]'), () => { syncManual(); });
+  const chipsEl = form.querySelector('[data-group=chips]');
+  const chips = {items: () => chipsEl.querySelectorAll('[role=radio]'), group: GoldUI.choice(chipsEl, value => { f.weightUnit.value = 'don'; previousUnit = 'don'; f.weight.value = value; })};
+  [form.querySelector('[data-step="-1"]'), form.querySelector('[data-step="1"]')].forEach(button => button.addEventListener('click', () => {
+    const n = Number(f.quantity.value), base = Number.isInteger(n) && n >= 1 ? Math.min(n, 999) : 1;
+    f.quantity.value = f.quantity.value === '' ? 1 : String(Math.min(999, Math.max(1, base + Number(button.dataset.step))));
+    syncStepper();
+  }));
+  f.quantity.addEventListener('input', syncStepper);
+  f.weight.addEventListener('input', () => {
+    const don = f.weightUnit.value === 'don' ? Number(f.weight.value) : NaN;
+    const chip = f.weight.value !== '' ? [...chips.items()].find(item => Number(item.dataset.value) === don) : null;
+    chips.group.set(chip ? chip.dataset.value : null);
+  });
+  f.weightUnit.addEventListener('change', () => {
+    const value = Number(f.weight.value);
+    if (f.weight.value !== '' && Number.isFinite(value)) f.weight.value = String(Number((Gold.toGrams(value, previousUnit) / (f.weightUnit.value === 'don' ? 3.75 : 1)).toPrecision(14)));
+    previousUnit = f.weightUnit.value;
+    const don = f.weightUnit.value === 'don' ? Number(f.weight.value) : NaN;
+    const chip = f.weight.value !== '' ? [...chips.items()].find(item => Number(item.dataset.value) === don) : null;
+    chips.group.set(chip ? chip.dataset.value : null);
+  });
+  f.name.addEventListener('input', () => {
+    const match = [...kindGroup.querySelectorAll('[role=radio]')].find(btn => btn.dataset.label === f.name.value.trim());
+    kind.group.set(match ? match.dataset.value : null);
+  });
+  cancelBtn.addEventListener('click', () => { resetForm(); setStatus('수정을 취소했어요.'); });
+  window.addEventListener('storage', event => {
+    if (event.key !== GoldHoldings.KEY) return;
+    state = GoldHoldings.load();
+    items = state.items;
+    renderList();
+  });
+  if (!state.writable) setStatus('이 브라우저에는 저장할 수 없어요. 사생활 보호 모드이거나 저장 공간이 가득 찼을 수 있어요.');
+  else if (state.recovered) {
+    setStatus('저장된 일부 항목을 읽지 못해 복구했어요. 목록을 한 번 확인해 주세요.');
+    persist();
+  }
+  syncManual();
+  syncStepper();
+  renderList();
+  GoldPrice.ready.then(() => { priceReady = true; syncManual(); renderList(); });
+});
