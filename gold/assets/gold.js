@@ -405,3 +405,62 @@ document.addEventListener('DOMContentLoaded', () => {
   applyPrice(false); syncChips(); syncStepper(); update();
   GoldPrice.ready.then(() => { if (!priceEdited && (f.price.value === '' || form.hasAttribute('data-quote-first'))) { applyPrice(false); update(); } });
 });
+
+/* 금시세 추세 그래프: gold/data/history.json(날짜·종가)만 읽는다. 3·6개월/1년 기간은 마지막 기록일 기준. */
+document.addEventListener('DOMContentLoaded', () => {
+  const cards = document.querySelectorAll('[data-trend]');
+  if (!cards.length) return;
+  fetch('/gold/data/history.json', {cache: 'no-cache', credentials: 'omit'}).then(r => r.ok ? r.json() : null).then(data => {
+    const rows = data && Array.isArray(data.rows) ? data.rows.filter(r => Array.isArray(r) && /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && Number.isFinite(r[1]) && r[1] > 0) : [];
+    if (rows.length < 2) return;
+    const fmt = n => Math.round(n).toLocaleString('ko-KR');
+    const day = s => { const [y, m, d] = s.split('-').map(Number); return y + '.' + m + '.' + d; };
+    const last = rows[rows.length - 1];
+    cards.forEach(card => {
+      const compact = card.dataset.trend === 'compact';
+      const svg = card.querySelector('[data-chart]'), tip = card.querySelector('[data-chart-tip]'), wrap = card.querySelector('[data-chart-wrap]');
+      const gain = card.querySelector('[data-trend-gain]');
+      const W = 300, H = compact ? 57 : 150, pad = 4;
+      let view = [];
+      function draw(months) {
+        const from = new Date(last[0] + 'T00:00:00Z'); from.setUTCMonth(from.getUTCMonth() - months);
+        const start = from.toISOString().slice(0, 10);
+        view = rows.filter(r => r[0] >= start);
+        if (view.length < 2) view = rows.slice();
+        const vals = view.map(r => r[1]), lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+        const t0 = Date.parse(view[0][0]), t1 = Date.parse(view[view.length - 1][0]), tw = t1 - t0 || 1;
+        const x = r => (Date.parse(r[0]) - t0) / tw * W;
+        const y = r => pad + (1 - (r[1] - lo) / span) * (H - pad * 2);
+        const pts = view.map(r => x(r).toFixed(1) + ',' + y(r).toFixed(1));
+        view.forEach((r, i) => { r._x = x(r) / W; });
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.innerHTML = '<polygon class="chart-area" points="0,' + H + ' ' + pts.join(' ') + ' ' + W + ',' + H + '"/><polyline class="chart-line" points="' + pts.join(' ') + '"/>';
+        const first = view[0], end = view[view.length - 1], diff = end[1] - first[1], pct = diff / first[1] * 100;
+        gain.className = 'trend-gain ' + (diff >= 0 ? 'up' : 'down');
+        gain.textContent = fmt(end[1]) + '원/g (1돈 ' + fmt(end[1] * 3.75) + '원) · ' + (diff >= 0 ? '▲ ' : '▼ ') + fmt(Math.abs(diff)) + '원 (' + (diff >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1) + '%)';
+        card.querySelector('[data-chart-from]').textContent = day(first[0]);
+        card.querySelector('[data-chart-to]').textContent = day(end[0]);
+        svg.setAttribute('aria-label', day(first[0]) + '부터 ' + day(end[0]) + '까지 금 1g 종가 추세. 최저 ' + fmt(lo) + '원, 최고 ' + fmt(hi) + '원, 기간 변화 ' + (diff >= 0 ? '+' : '−') + fmt(Math.abs(diff)) + '원');
+        tip.hidden = true;
+      }
+      card.querySelector('[data-trend-source]').textContent = '출처: ' + (data.source || '') + ' · 단위 ' + (data.unit || '원/g') + ' · ' + day(rows[0][0]) + '~' + day(last[0]) + ' 일별 종가 · 은행 고시가와 달라요(참고용).';
+      card.querySelectorAll('[data-range]').forEach(button => button.addEventListener('click', () => {
+        card.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        draw(Number(button.dataset.range));
+      }));
+      function show(clientX) {
+        const box = wrap.getBoundingClientRect(); if (!box.width || !view.length) return;
+        const p = Math.min(1, Math.max(0, (clientX - box.left) / box.width));
+        let best = view[0]; view.forEach(r => { if (Math.abs(r._x - p) < Math.abs(best._x - p)) best = r; });
+        tip.hidden = false; tip.textContent = day(best[0]) + ' · ' + fmt(best[1]) + '원/g';
+        tip.style.left = Math.min(Math.max(best._x * 100, 22), 78) + '%';
+      }
+      if (!compact) {
+        wrap.addEventListener('pointermove', e => show(e.clientX));
+        wrap.addEventListener('pointerdown', e => show(e.clientX));
+        wrap.addEventListener('pointerleave', () => { tip.hidden = true; });
+      }
+      draw(3); card.hidden = false;
+    });
+  }).catch(() => {});
+});

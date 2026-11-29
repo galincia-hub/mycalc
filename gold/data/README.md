@@ -40,3 +40,10 @@
 ```
 python3 -m json.tool gold/data/price.json > /dev/null && echo OK
 ```
+
+# gold/data/history.json — 추세 그래프용 일별 종가
+
+그래프(3개월/6개월/1년)는 이 파일만 읽습니다. 출처는 KRX 금시세 국내 금 일별 종가(네이버 증권), 단위 원/g이며 2025-11-27~2026-11-27 245행입니다(1회 수동 조회).
+- `rows`는 날짜 오름차순 `["YYYY-MM-DD", 종가숫자]`입니다. SER5는 하루 한 번 **마지막 줄 뒤에 새 날짜 한 줄만 추가**합니다(같은 날짜 중복·과거 수정 금지, 휴장일은 건너뜀).
+- 쉼표로 줄을 잇는 것 외에 다른 줄은 건드리지 않습니다. 기간(3·6개월/1년)은 마지막 기록일 기준이라 코드 수정이 필요 없습니다.
+- 확인: `python3 -m json.tool gold/data/history.json > /dev/null && echo OK`
