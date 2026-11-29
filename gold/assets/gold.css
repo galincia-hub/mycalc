@@ -148,3 +148,12 @@ body {margin:0;background:#fff;}
 
 /* 하단 고정 내비가 키보드 포커스 대상을 가리지 않도록 */
 html {scroll-padding-bottom:90px;}
+.gold-app [hidden] {display:none!important;}
+.gold-app .market-card .market-quotes {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;}
+.gold-app .market-card .quote {padding:10px;}
+.gold-app .market-card .quote b {font-size:20px;white-space:normal;overflow-wrap:anywhere;}
+.gold-app .market-card .manual-price {display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px;}
+.gold-app .market-card .provider-links a {min-height:44px;}
+.gold-app .tile .asset-name,.gold-app .tile .asset-detail {display:block;}
+.gold-app .card .tile {color:var(--ink);}
+@media (min-width:761px) {.gold-app .market-card {grid-column:1/-1;}}

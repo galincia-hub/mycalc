@@ -189,3 +189,31 @@ document.addEventListener('DOMContentLoaded', () => {
     send('/gold/_event/' + d.event, d.event, 'gold:stat:event:' + d.event);
   });
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-market]').forEach(card => {
+    const purity = card.querySelector('[data-manual-purity]'), input = card.querySelector('[data-manual-price]');
+    const restore = () => { input.value = GoldPrice.read(purity.value) ?? ''; };
+    purity.addEventListener('change', restore);
+    input.addEventListener('input', () => GoldPrice.save(purity.value, Number(input.value)));
+    restore();
+    GoldPrice.ready.then(() => {
+      const data = GoldPrice.current();
+      if (!data) return;
+      card.querySelector('[data-market-pending]').hidden = true;
+      card.querySelector('[data-market-fresh]').hidden = false;
+      card.querySelector('[data-market-status]').textContent = '고시 확인';
+      const quotes = card.querySelector('[data-quotes]');
+      [['24k','sell','순금 팔 때'],['24k','buy','순금 살 때'],['18k','sell','18K 팔 때'],['14k','sell','14K 팔 때']].forEach(([p,d,label]) => {
+        const quote = document.createElement('div'); quote.className = 'quote';
+        const name = document.createElement('span'); name.textContent = label + ' · 1돈';
+        const amount = document.createElement('b'); amount.textContent = GoldPrice.get(p,d).toLocaleString('ko-KR') + '원';
+        quote.append(name, amount); quotes.append(quote);
+      });
+      const source = card.querySelector('[data-market-source]');
+      const kstDay = new Date().toLocaleDateString('en-US', {timeZone:'Asia/Seoul', weekday:'short'});
+      source.textContent = '고시: ' + data.as_of_kst.replace('T',' ').replace('+09:00',' KST') + ' · ' + data.provider + ' · ' + data.conditions + (['Sat','Sun'].includes(kstDay) ? ' · 주말에는 마지막 고시를 확인해 주세요.' : '');
+      const link = document.createElement('a'); link.href = data.source_url; link.rel = 'noopener noreferrer'; link.textContent = '출처 확인 →'; source.append(' ',link);
+    });
+  });
+});
