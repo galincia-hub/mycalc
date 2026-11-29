@@ -136,7 +136,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }), {threshold: [.5]});
     observer.observe(cta);
     document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); });
-    cta.addEventListener('click', () => { Gold.once('portfolio_cta_click', 'interest'); cta.textContent = '관심을 표시했어요'; });
+    let saving = false, saved = false;
+    cta.addEventListener('click', () => {
+      if (saving || saved) return;
+      saving = true; cta.setAttribute('aria-busy', 'true');
+      GoldStats.track('portfolio_cta_click').then(ok => {
+        saving = false; cta.removeAttribute('aria-busy');
+        if (ok) { saved = true; cta.textContent = '관심을 표시했어요'; Gold.emit('portfolio_cta_click', 'interest'); }
+        else cta.textContent = '잠시 뒤 다시 눌러 주세요';
+      });
+    });
   }
 });
 
@@ -195,17 +204,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* 방문 통계(gold 전용 비식별): 기존 /counter.html 의 mycalc_page_views 수집 방식을 재사용한다.
-   - 전송 값: page_path(쿼리·해시 제외), 제목, 'gold', 허용 분류값(ref_type). referrer 전체·user agent·입력값은 전송하지 않는다.
+   - 전송 값: page_path(쿼리·해시 제외), 제목, 'gold', 허용 분류값(ref_type). referrer 전체·user agent·입력값·금액은 전송하지 않는다.
    - 접속 정보(주소·키)는 새 파일에 복제하지 않고 기존 counter.html 에서 실행 시 읽는다.
-   - 관심 이벤트는 새 테이블·컬럼 없이 같은 행 형식으로 저장한다: page_path=/gold/_event/<이벤트명>, page_title=<이벤트명>.
-     저장 대상은 '이 기능에 관심 있어요'(component_id=interest)의 portfolio_cta_view/click 뿐이며 안내 페이지 이동 링크(navigation)는 저장하지 않는다.
+   - 이벤트는 새 테이블·컬럼 없이 같은 행 형식으로 저장한다: page_path=/gold/_event/<이벤트명>, page_title=<이벤트명>.
+     저장 대상: interest 의 portfolio_cta_view/click, result_view, related_click (세션당 이벤트별 1회, component 값은 보내지 않음). navigation 링크는 저장하지 않는다.
+   - '전송됨' 기록(세션 dedup)은 HTTP 성공 응답을 확인한 뒤에만 남긴다. 실패(네트워크·429·5xx)는 짧게 최대 2회 재시도 후 포기하며 화면을 막지 않는다.
+   - 테스트 기록 분리: URL 에 goldtest=1 이 있거나 localStorage 'goldtest' 가 있으면 /gold/_test/<이벤트명> 으로 보내 운영 집계와 분리한다.
    - 이메일/waitlist 이벤트는 없다. */
-(() => {
-  if (GOLD_CONFIG.emailEnabled) return;
+const GoldStats = (() => {
+  const none = {track: () => Promise.resolve(false)};
+  if (GOLD_CONFIG.emailEnabled) return none;
   const BOT = /bot|crawler|spider|crawling|googlebot|bingbot|yandexbot|baiduspider|slurp|duckduckbot|facebookexternalhit|ia_archiver|msnbot|scrapy|applebot|semrushbot|ahrefsbot|petalbot|bytespider/i;
-  if (BOT.test(navigator.userAgent) || navigator.webdriver) return;
+  if (BOT.test(navigator.userAgent) || navigator.webdriver) return none;
   const path = location.pathname.replace(/index\.html$/, '');
-  if (!/^\/gold\/(?:[a-z0-9-]+\/)?$/.test(path)) return;
+  if (!/^\/gold\/(?:[a-z0-9-]+\/)?$/.test(path)) return none;
+  let testMode = false;
+  try { testMode = new URLSearchParams(location.search).get('goldtest') === '1' || !!localStorage.getItem('goldtest'); } catch (_) {}
+  const keyPrefix = testMode ? 'gold:stat:test:' : 'gold:stat:';
+  const stored = new Set(['result_view', 'related_click', 'portfolio_cta_view', 'portfolio_cta_click']);
   function refType() {
     let host = '';
     try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) { return 'other'; }
@@ -225,23 +241,49 @@ document.addEventListener('DOMContentLoaded', () => {
       token: (text.match(/var K='([\w.-]+)'/) || [])[1]
     })));
   }
-  function send(statPath, title, dedupKey) {
-    try { if (sessionStorage.getItem(dedupKey)) return; sessionStorage.setItem(dedupKey, '1'); } catch (_) { return; }
-    getConfig().then(c => {
-      if (!c.url || !c.token) return;
-      return fetch(c.url + '/rest/v1/mycalc_page_views', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', apikey: c.token, Authorization: 'Bearer ' + c.token, Prefer: 'return=minimal'},
-        body: JSON.stringify({page_path: statPath, page_title: title, subdomain: 'gold', referrer: '', ref_type: type, user_agent: ''})
-      });
-    }).catch(() => {});
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  async function post(statPath, title) {
+    const c = await getConfig();
+    if (!c.url || !c.token) return false;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const r = await fetch(c.url + '/rest/v1/mycalc_page_views', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', apikey: c.token, Authorization: 'Bearer ' + c.token, Prefer: 'return=minimal'},
+          body: JSON.stringify({page_path: statPath, page_title: title, subdomain: 'gold', referrer: '', ref_type: type, user_agent: ''})
+        });
+        if (r.ok) return true;
+        if (r.status !== 429 && r.status < 500) return false;
+      } catch (_) {}
+      if (attempt < 2) await wait(600 * (attempt + 1));
+    }
+    return false;
   }
-  send(path, document.title, 'gold:stat:' + path);
+  const inflight = new Map();
+  // 반환: Promise<boolean> — 서버가 저장을 확인했거나 이 세션에서 이미 저장 확인된 경우에만 true.
+  function record(statPath, title, dedupKey) {
+    try { if (sessionStorage.getItem(dedupKey)) return Promise.resolve(true); } catch (_) { return Promise.resolve(false); }
+    if (inflight.has(dedupKey)) return inflight.get(dedupKey);
+    const job = post(statPath, title).then(ok => {
+      if (ok) { try { sessionStorage.setItem(dedupKey, '1'); } catch (_) {} }
+      inflight.delete(dedupKey);
+      return ok;
+    }, () => { inflight.delete(dedupKey); return false; });
+    inflight.set(dedupKey, job);
+    return job;
+  }
+  function track(event) {
+    if (event === 'page_view') return record(testMode ? '/gold/_test/page_view' : path, testMode ? 'page_view' : document.title, keyPrefix + (testMode ? 'page_view' : path));
+    if (!stored.has(event)) return Promise.resolve(false);
+    return record((testMode ? '/gold/_test/' : '/gold/_event/') + event, event, keyPrefix + 'event:' + event);
+  }
+  track('page_view');
   document.addEventListener('gold:analytics', e => {
     const d = e.detail || {};
-    if ((d.event !== 'portfolio_cta_view' && d.event !== 'portfolio_cta_click') || d.component_id !== 'interest') return;
-    send('/gold/_event/' + d.event, d.event, 'gold:stat:event:' + d.event);
+    if (d.event === 'result_view' || d.event === 'related_click') track(d.event);
+    else if (d.event === 'portfolio_cta_view' && d.component_id === 'interest') track(d.event);
   });
+  return {track};
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
