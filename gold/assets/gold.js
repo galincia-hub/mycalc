@@ -159,14 +159,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   const comparison = document.querySelector('[data-comparison]');
   if (comparison) {
-    const result = document.querySelector('[data-comparison-result]');
-    comparison.addEventListener('input', () => { result.textContent = ''; });
-    comparison.addEventListener('submit', event => {
-      event.preventDefault();
+    const result = document.querySelector('[data-comparison-result]'), note = comparison.querySelector('[data-comparison-note]');
+    let edited = false;
+    function calculate() {
       const buy = Number(comparison.elements.buy.value), sell = Number(comparison.elements.sell.value), difference = Math.round(buy - sell);
-      if (!comparison.elements.conditions.value || !Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell <= 0 || !Number.isSafeInteger(difference) || !Number.isSafeInteger(Math.round(buy)) || !Number.isSafeInteger(Math.round(sell))) { result.className = 'error'; result.textContent = '같은 조건을 확인하고 유효한 기준가를 입력해 주세요.'; return; }
-      result.className = 'result'; result.textContent = '살 때 − 팔 때 차액: ' + difference.toLocaleString('ko-KR') + '원/' + comparison.elements.unit.value; Gold.emit('result_view', 'buy-sell');
-    });
+      if (!Number.isFinite(buy) || !Number.isFinite(sell) || buy <= 0 || sell <= 0 || !Number.isSafeInteger(difference) || !Number.isSafeInteger(Math.round(buy)) || !Number.isSafeInteger(Math.round(sell))) { result.className = 'error'; result.textContent = '같은 기준의 유효한 두 가격을 입력해 주세요.'; return; }
+      const purity = comparison.elements.purity.selectedOptions[0].textContent;
+      result.className = 'result'; result.textContent = purity + ' · 1' + comparison.elements.unit.value + ' 기준 살 때 − 팔 때: ' + difference.toLocaleString('ko-KR') + '원 · 차이율 ' + ((buy - sell) / buy * 100).toLocaleString('ko-KR', {maximumFractionDigits: 2}) + '% (살 때 가격 기준). 세금과 공임 등 거래 조건에 따라 달라요.'; Gold.emit('result_view', 'buy-sell');
+    }
+    function applyQuote() {
+      const data = GoldPrice.current();
+      if (!data || comparison.elements.purity.value !== '24k') return;
+      comparison.elements.buy.value = GoldPrice.get('24k', 'buy'); comparison.elements.sell.value = GoldPrice.get('24k', 'sell'); comparison.elements.unit.value = '돈';
+      note.textContent = data.provider + ' · ' + data.as_of_kst.replace('T', ' ') + ' · ' + data.conditions + ' (같은 고시, 1돈)'; calculate();
+    }
+    comparison.addEventListener('input', () => { edited = true; result.textContent = ''; note.textContent = '같은 순도·중량과 출처·시각 및 거래 조건을 확인해 주세요.'; });
+    comparison.elements.purity.addEventListener('change', () => { comparison.elements.buy.value = ''; comparison.elements.sell.value = ''; result.textContent = ''; if (comparison.elements.purity.value === '24k') applyQuote(); });
+    comparison.addEventListener('submit', event => { event.preventDefault(); calculate(); });
+    GoldPrice.ready.then(() => { if (!edited) applyQuote(); });
   }
 });
 
