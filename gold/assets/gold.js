@@ -560,10 +560,16 @@ document.addEventListener('DOMContentLoaded', () => {
   let editingId = null;
   let previousUnit = f.weightUnit.value;
   let priceReady = false;
+  let remote = null; // 로그인 시 /gold/assets/my-gold-sync.js가 서버 저장소를 연결한다. 없으면 1차(브라우저 저장) 그대로.
+  const where = () => remote ? '내 계정' : '이 브라우저';
   const setStatus = text => { statusEl.textContent = text || ''; };
   const setError = text => { errorEl.hidden = !text; errorEl.textContent = text || ''; };
   function purity() { return form.querySelector('[data-group=purity] [aria-checked=true]')?.dataset.value || '24k'; }
   function persist() {
+    if (remote) {
+      remote.save(items).then(ok => { if (!ok) setStatus('내 계정에 저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.'); });
+      return true;
+    }
     if (!state.writable) { setStatus('이 브라우저에는 저장할 수 없어요. 사생활 보호 모드이거나 저장 공간이 가득 찼을 수 있어요.'); return false; }
     if (!GoldHoldings.save(items)) { state.writable = false; setStatus('이 브라우저에는 저장할 수 없어요. 사생활 보호 모드이거나 저장 공간이 가득 찼을 수 있어요.'); return false; }
     return true;
@@ -701,7 +707,7 @@ document.addEventListener('DOMContentLoaded', () => {
       items[index] = draft;
     } else items = items.concat(draft);
     if (!persist()) return;
-    setStatus(editingId ? '수정한 항목을 이 브라우저에 저장했어요.' : '이 브라우저 보관함에 저장했어요.');
+    setStatus(editingId ? '수정한 항목을 ' + where() + '에 저장했어요.' : where() + ' 보관함에 저장했어요.');
     resetForm();
     renderList();
   });
@@ -714,7 +720,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (!deleteId) return;
-    if (!confirm('이 항목을 삭제할까요? 이 브라우저에서만 지워져요.')) return;
+    if (!confirm('이 항목을 삭제할까요? ' + where() + '에서만 지워져요.')) return;
     items = items.filter(item => item.id !== deleteId);
     if (editingId === deleteId) resetForm();
     if (!persist()) return;
@@ -722,7 +728,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderList();
   });
   clearBtn.addEventListener('click', () => {
-    if (!items.length || !confirm('보관함에 저장한 모든 항목을 삭제할까요? 이 브라우저에서만 지워져요.')) return;
+    if (!items.length || !confirm('보관함에 저장한 모든 항목을 삭제할까요? ' + where() + '에서만 지워져요.')) return;
     items = [];
     if (!persist()) return;
     setStatus('보관함을 모두 비웠어요.');
@@ -758,7 +764,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   cancelBtn.addEventListener('click', () => { resetForm(); setStatus('수정을 취소했어요.'); });
   window.addEventListener('storage', event => {
-    if (event.key !== GoldHoldings.KEY) return;
+    if (remote || event.key !== GoldHoldings.KEY) return;
     state = GoldHoldings.load();
     items = state.items;
     renderList();
@@ -768,8 +774,14 @@ document.addEventListener('DOMContentLoaded', () => {
     setStatus('저장된 일부 항목을 읽지 못해 복구했어요. 목록을 한 번 확인해 주세요.');
     persist();
   }
+  window.GoldHoldingsView = {
+    attach(adapter, serverItems) { remote = adapter; items = serverItems.map(GoldHoldings.sanitize).filter(Boolean); resetForm(); setStatus(''); renderList(); },
+    detach() { remote = null; state = GoldHoldings.load(); items = state.items; resetForm(); setStatus(''); renderList(); },
+    isRemote: () => !!remote
+  };
   syncManual();
   syncStepper();
   renderList();
+  document.dispatchEvent(new Event('gold-holdings-view-ready'));
   GoldPrice.ready.then(() => { priceReady = true; syncManual(); renderList(); });
 });

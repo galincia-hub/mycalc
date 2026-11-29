@@ -9,6 +9,8 @@
 <link rel="canonical" href="https://mycalc.co.kr/gold/my-gold/">
 <link rel="stylesheet" href="/gold/assets/gold.css">
 <script defer src="/gold/assets/gold.js"></script>
+<script defer src="/shared/auth/auth.js"></script>
+<script defer src="/gold/assets/my-gold-sync.js"></script>
 </head>
 <body data-page="my-gold">
 <div class="gold-app gold-desktop">
@@ -21,6 +23,23 @@
 <h1>내 금 보관함</h1>
 <p class="muted">보유한 금의 순도와 무게를 기록하고, 오늘의 금시세로 예상 평가액을 확인해요.</p>
 </div>
+
+<section class="card account-card" data-account aria-label="내 계정">
+<div data-account-out>
+<div class="account-row">
+<p class="muted">로그인하면 다른 기기에서도 내 보관함을 볼 수 있어요. 로그인하지 않아도 지금처럼 쓸 수 있어요.</p>
+<button class="outline-button" type="button" data-account-open aria-expanded="false" aria-controls="account-panel">로그인 / 가입</button>
+</div>
+<p class="account-copy" data-account-copy hidden></p>
+<div id="account-panel" data-account-panel hidden></div>
+</div>
+<div data-account-in hidden>
+<div class="account-row">
+<p><span class="account-email" data-account-email></span><br><span class="micro">내 계정에 저장 중</span></p>
+<button class="outline-button" type="button" data-account-logout>로그아웃</button>
+</div>
+</div>
+</section>
 
 <section class="card result-card" data-holdings-total>
 <p class="result-label">총 평가액 <span class="micro">(참고용)</span></p>
