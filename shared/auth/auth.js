@@ -69,7 +69,7 @@
           return wrap(client.auth.signUp({email: email, password: password, options: {emailRedirectTo: redirectTo}}));
         },
         signIn: function (email, password) { return wrap(client.auth.signInWithPassword({email: email, password: password})); },
-        signOut: function () { return wrap(client.auth.signOut()); },
+        signOut: function () { return wrap(client.auth.signOut({scope: 'local'})); },
         requestReset: function (email) {
           var next = encodeURIComponent(location.pathname);
           return wrap(client.auth.resetPasswordForEmail(email, {redirectTo: location.origin + RESET_PATH + '?next=' + next}));
