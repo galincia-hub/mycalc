@@ -1,0 +1,8 @@
+{
+  "status": "pending",
+  "note": "시세 데이터 이용 권한을 확인하고 있습니다.",
+  "providers": [
+    {"name": "한국금거래소", "url": "https://www.koreagoldx.co.kr/"},
+    {"name": "대한투자금거래소", "url": "https://www.dige.co.kr/"}
+  ]
+}

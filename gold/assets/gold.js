@@ -1,5 +1,33 @@
 'use strict';
 const GOLD_CONFIG = Object.freeze({ priceMode: 'MANUAL', emailEnabled: false });
+// 가격은 승인된 출처와 시각이 검증된 경우에만 공개한다.
+const GoldPrice = (() => {
+  let data = null;
+  const purities = ['24k', '18k', '14k'];
+  function validate(value, now = Date.now()) {
+    if (!value || value.status !== 'fresh' || value.rights_status !== 'approved' ||
+        typeof value.provider !== 'string' || !value.provider.trim() ||
+        typeof value.conditions !== 'string' || !value.conditions.trim() || value.unit !== 'KRW/don') return false;
+    try { if (new URL(value.source_url).protocol !== 'https:') return false; } catch (_) { return false; }
+    const timestamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?\+09:00$/;
+    if (!timestamp.test(value.as_of_kst) || !timestamp.test(value.collected_at_kst)) return false;
+    const asOf = Date.parse(value.as_of_kst), collected = Date.parse(value.collected_at_kst);
+    if (!Number.isFinite(asOf) || !Number.isFinite(collected) || asOf > now || collected > now || collected < asOf || now - asOf > 48 * 3600000 || now - collected > 48 * 3600000) return false;
+    if (!Array.isArray(value.items)) return false;
+    const keys = new Set();
+    for (const item of value.items) {
+      const key = item.purity + ':' + item.direction;
+      if (!purities.includes(item.purity) || !['sell', 'buy'].includes(item.direction) || keys.has(key) || !Number.isSafeInteger(item.price_krw_per_don) || item.price_krw_per_don <= 0) return false;
+      keys.add(key);
+    }
+    return ['24k:sell', '24k:buy', '18k:sell', '14k:sell'].every(key => keys.has(key));
+  }
+  const ready = fetch('/gold/data/price.json', {credentials: 'omit'}).then(r => r.ok ? r.json() : null).then(value => { if (validate(value)) data = value; }).catch(() => {});
+  function get(purity, direction) { return data?.items.find(item => item.purity === purity && item.direction === direction)?.price_krw_per_don ?? null; }
+  function read(purity) { try { const n = Number(sessionStorage.getItem('gold:price:' + purity)); return Number.isFinite(n) && n > 0 ? n : null; } catch (_) { return null; } }
+  function save(purity, price) { if (!purities.includes(purity)) return; try { if (Number.isFinite(price) && price > 0) sessionStorage.setItem('gold:price:' + purity, String(price)); else sessionStorage.removeItem('gold:price:' + purity); } catch (_) {} }
+  return {ready, validate, get, read, save, current: () => data};
+})();
 const Gold = (() => {
   const toGrams = (value, unit) => unit === 'don' ? value * 3.75 : value;
   function calculate({price, priceUnit, weight, weightUnit, quantity}) {
@@ -30,6 +58,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.querySelector('[data-calculator]');
   if (form) {
     const weight = form.elements.weight, unit = form.elements.weightUnit;
+    const purity = () => form.elements.purity?.value || (['18k', '14k'].includes(document.body.dataset.page) ? document.body.dataset.page : '24k');
+    function applyPrice() {
+      const saved = GoldPrice.read(purity()), quoted = GoldPrice.get(purity(), 'sell');
+      form.elements.price.value = saved ?? quoted ?? '';
+      form.elements.priceUnit.value = 'don';
+      document.querySelector('[data-result]').textContent = '';
+    }
+    form.elements.purity?.addEventListener('change', applyPrice);
+    form.elements.price.addEventListener('input', () => {
+      const value = Number(form.elements.price.value);
+      GoldPrice.save(purity(), form.elements.priceUnit.value === 'g' ? value * 3.75 : value);
+    });
+    GoldPrice.ready.then(() => { if (!form.elements.price.value) applyPrice(); });
     let previousUnit = unit.value;
     unit.addEventListener('change', () => {
       const value = Number(weight.value);
