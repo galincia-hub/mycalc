@@ -1,32 +1,28 @@
 'use strict';
 const GOLD_CONFIG = Object.freeze({ priceMode: 'MANUAL', emailEnabled: false });
-// 가격은 승인된 출처와 시각이 검증된 경우에만 공개한다.
+// 오늘의 금시세: /gold/data/price.json 한 파일만 읽는다. 하루 한 번 이 파일의 숫자와 기준일만 고치면 된다.
 const GoldPrice = (() => {
   let data = null;
   const purities = ['24k', '18k', '14k'];
-  function validate(value, now = Date.now()) {
-    if (!value || value.status !== 'fresh' || value.rights_status !== 'approved' ||
-        typeof value.provider !== 'string' || !value.provider.trim() ||
-        typeof value.conditions !== 'string' || !value.conditions.trim() || value.unit !== 'KRW/don') return false;
-    try { if (new URL(value.source_url).protocol !== 'https:') return false; } catch (_) { return false; }
-    const timestamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?\+09:00$/;
-    if (!timestamp.test(value.as_of_kst) || !timestamp.test(value.collected_at_kst)) return false;
-    const asOf = Date.parse(value.as_of_kst), collected = Date.parse(value.collected_at_kst);
-    if (!Number.isFinite(asOf) || !Number.isFinite(collected) || asOf > now || collected > now || collected < asOf || now - asOf > 48 * 3600000 || now - collected > 48 * 3600000) return false;
-    if (!Array.isArray(value.items)) return false;
-    const keys = new Set();
-    for (const item of value.items) {
-      const key = item.purity + ':' + item.direction;
-      if (!purities.includes(item.purity) || !['sell', 'buy'].includes(item.direction) || keys.has(key) || !Number.isSafeInteger(item.price_krw_per_don) || item.price_krw_per_don <= 0) return false;
-      keys.add(key);
-    }
-    return ['24k:sell', '24k:buy', '18k:sell', '14k:sell'].every(key => keys.has(key));
+  const num = v => typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null;
+  const ready = fetch('/gold/data/price.json', {cache: 'no-cache', credentials: 'omit'}).then(r => r.ok ? r.json() : null).then(value => {
+    if (value && typeof value.source === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.date) && value.prices) data = value;
+  }).catch(() => {});
+  // 1돈(3.75g) 기준 원. 원본이 1g 가격이면 3.75를 곱한다. 없는 값은 null.
+  function get(purity, direction) {
+    const v = num(data?.prices?.[purity]?.[direction]);
+    return v === null ? null : Math.round(data.unit === 'g' ? v * 3.75 : v);
   }
-  const ready = fetch('/gold/data/price.json', {credentials: 'omit'}).then(r => r.ok ? r.json() : null).then(value => { if (validate(value)) data = value; }).catch(() => {});
-  function get(purity, direction) { return data?.items.find(item => item.purity === purity && item.direction === direction)?.price_krw_per_don ?? null; }
+  // 기준일이 오늘(KST)보다 3일을 넘게 지났으면 true: 날짜만 눈에 띄게 표시한다.
+  function stale() {
+    if (!data) return false;
+    const today = new Date().toLocaleDateString('sv-SE', {timeZone: 'Asia/Seoul'});
+    return (Date.parse(today) - Date.parse(data.date)) / 86400000 > 3;
+  }
+  const asOf = () => data ? data.date.replace(/-/g, '.') : '';
   function read(purity) { try { const n = Number(sessionStorage.getItem('gold:price:' + purity)); return Number.isFinite(n) && n > 0 ? n : null; } catch (_) { return null; } }
   function save(purity, price) { if (!purities.includes(purity)) return; try { if (Number.isFinite(price) && price > 0) sessionStorage.setItem('gold:price:' + purity, String(price)); else sessionStorage.removeItem('gold:price:' + purity); } catch (_) {} }
-  return {ready, validate, get, read, save, current: () => data};
+  return {ready, get, stale, asOf, read, save, current: () => data};
 })();
 const Gold = (() => {
   const toGrams = (value, unit) => unit === 'don' ? value * 3.75 : value;
@@ -180,7 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const data = GoldPrice.current();
       if (!data || comparison.elements.purity.value !== '24k') return;
       comparison.elements.buy.value = GoldPrice.get('24k', 'buy'); comparison.elements.sell.value = GoldPrice.get('24k', 'sell'); comparison.elements.unit.value = '돈';
-      note.textContent = data.provider + ' · ' + data.as_of_kst.replace('T', ' ') + ' · ' + data.conditions + ' (같은 고시, 1돈)'; calculate();
+      if (GoldPrice.get('24k', 'buy') === null || GoldPrice.get('24k', 'sell') === null) { comparison.elements.buy.value = ''; comparison.elements.sell.value = ''; return; }
+      note.textContent = data.source + ' · 기준일 ' + GoldPrice.asOf() + ' · 1돈 환산 (같은 출처의 두 가격)'; calculate();
     }
     comparison.addEventListener('input', () => { edited = true; result.textContent = ''; note.textContent = '같은 순도·중량과 출처·시각 및 거래 조건을 확인해 주세요.'; });
     comparison.elements.purity.addEventListener('change', () => { comparison.elements.buy.value = ''; comparison.elements.sell.value = ''; result.textContent = ''; if (comparison.elements.purity.value === '24k') applyQuote(); });
@@ -289,39 +286,31 @@ const GoldStats = (() => {
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-market]').forEach(card => {
     const input = card.querySelector('[data-manual-price]');
-    let purity = '24k', direction = 'sell';
-    const names = {'24k': '순금 24K', '18k': '18K', '14k': '14K'};
-    const restore = () => { input.value = GoldPrice.read(purity) ?? ''; };
-    function highlight() {
-      card.querySelectorAll('[data-quote-key]').forEach(quote => quote.classList.toggle('selected', quote.dataset.quoteKey === purity + ':' + direction));
-      const line = card.querySelector('[data-market-selected]');
-      if (!line || !GoldPrice.current()) return;
-      const price = GoldPrice.get(purity, direction);
-      line.textContent = price === null ? names[purity] + ' 살 때는 제품과 공임에 따라 견적이 달라요.' : names[purity] + ' ' + (direction === 'sell' ? '팔 때' : '살 때') + ' 1돈 ' + price.toLocaleString('ko-KR') + '원';
-    }
-    GoldUI.choice(card.querySelector('[data-switch=purity]'), value => { purity = value; restore(); highlight(); });
-    const directionGroup = card.querySelector('[data-switch=direction]');
-    if (directionGroup) GoldUI.choice(directionGroup, value => { direction = value; highlight(); });
+    let purity = '24k';
+    const restore = () => { input.value = GoldPrice.read(purity) ?? ''; const q = GoldPrice.get(purity, 'sell'); input.placeholder = q === null ? '' : String(q); };
+    GoldUI.choice(card.querySelector('[data-switch=purity]'), value => { purity = value; restore(); });
     input.addEventListener('input', () => GoldPrice.save(purity, Number(input.value)));
     restore();
     GoldPrice.ready.then(() => {
       const data = GoldPrice.current();
       if (!data) return;
+      restore();
       card.querySelector('[data-market-pending]').hidden = true;
       card.querySelector('[data-market-fresh]').hidden = false;
-      card.querySelector('[data-market-status]').textContent = '고시 확인';
       const quotes = card.querySelector('[data-quotes]');
-      [['24k','sell','순금 팔 때'],['24k','buy','순금 살 때'],['18k','sell','18K 팔 때'],['14k','sell','14K 팔 때']].forEach(([p,d,label]) => {
-        const quote = document.createElement('div'); quote.className = 'quote'; quote.dataset.quoteKey = p + ':' + d;
-        const name = document.createElement('span'); name.textContent = label + ' · 1돈';
-        const amount = document.createElement('b'); amount.textContent = GoldPrice.get(p,d).toLocaleString('ko-KR') + '원';
+      [['24k','sell','순금 한 돈 팔 때'],['24k','buy','순금 한 돈 살 때'],['18k','sell','18K 한 돈 팔 때'],['14k','sell','14K 한 돈 팔 때']].forEach(([p,d,label]) => {
+        const price = GoldPrice.get(p, d);
+        if (price === null) return;
+        const quote = document.createElement('div'); quote.className = 'quote';
+        const name = document.createElement('span'); name.textContent = label;
+        const amount = document.createElement('b'); amount.textContent = price.toLocaleString('ko-KR') + '원';
         quote.append(name, amount); quotes.append(quote);
       });
-      highlight();
       const source = card.querySelector('[data-market-source]');
-      const kstDay = new Date().toLocaleDateString('en-US', {timeZone:'Asia/Seoul', weekday:'short'});
-      source.textContent = '고시: ' + data.as_of_kst.replace('T',' ').replace('+09:00',' KST') + ' · ' + data.provider + ' · ' + data.conditions + (['Sat','Sun'].includes(kstDay) ? ' · 주말에는 마지막 고시를 확인해 주세요.' : '');
-      const link = document.createElement('a'); link.href = data.source_url; link.rel = 'noopener noreferrer'; link.textContent = '출처 확인 →'; source.append(' ',link);
+      source.textContent = '출처: ';
+      const link = document.createElement('a'); link.href = data.source_url || '#'; link.rel = 'noopener noreferrer'; link.textContent = data.source;
+      const date = document.createElement('time'); date.dateTime = data.date; date.textContent = '기준일 ' + GoldPrice.asOf(); if (GoldPrice.stale()) date.className = 'stale';
+      source.append(link, ' · ', date, data.unit === 'g' ? ' · 1g 고시가 × 3.75g(1돈) 환산' : '', ' · 참고용 가격이에요.');
     });
   });
 });
@@ -347,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const useQuote = form.hasAttribute('data-quote-first') && quoted !== null;
     f.price.value = useQuote ? quoted : (saved ?? quoted ?? ''); f.priceUnit.value = 'don'; previousPriceUnit = 'don';
     const prefix = changedPurity && hadValue ? '순도를 바꿔서 이전 순도 기준가는 쓰지 않아요. ' : '';
-    setNote(prefix + (!useQuote && saved !== null ? names[purity] + ' 기준가를 이 브라우저 탭에서 입력한 값으로 적용했어요. 바꾸면 다른 화면에도 적용돼요.' : quoted !== null ? '승인된 ' + names[purity] + ' 팔 때 시세를 자동으로 넣었어요. 직접 고칠 수 있어요.' : names[purity] + ' 기준가를 한 번만 입력해 주세요. 다른 화면에서도 이 탭에서는 다시 묻지 않아요.'));
+    setNote(prefix + (!useQuote && saved !== null ? names[purity] + ' 기준가를 이 브라우저 탭에서 입력한 값으로 적용했어요. 바꾸면 다른 화면에도 적용돼요.' : quoted !== null ? '오늘의 금시세(' + GoldPrice.current().source + ', 기준일 ' + GoldPrice.asOf() + ')의 ' + names[purity] + ' 한 돈 팔 때 값을 넣었어요. 다른 가격이면 직접 고쳐 주세요.' : '오늘의 금시세에 ' + names[purity] + ' 값이 없어요. 기준가를 한 번만 입력해 주세요.'));
   }
   function setResult(state, amountText, condText) { result.className = 'result-card' + (state ? ' is-' + state : ''); amount.textContent = amountText; cond.textContent = condText; }
   function update() {

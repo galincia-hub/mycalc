@@ -197,3 +197,5 @@ html {scroll-padding-bottom:90px;}
 
 .check-step { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ece9e4; }
 .check-step input { width: 22px; height: 22px; flex: 0 0 22px; margin: 2px 0; }
+/* 기준일이 3일을 넘게 지난 경우 날짜만 눈에 띄게 */
+.gold-app .market-card time.stale{color:#b42318;font-weight:700;text-decoration:underline}
