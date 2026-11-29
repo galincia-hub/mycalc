@@ -63,9 +63,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const saved = GoldPrice.read(purity()), quoted = GoldPrice.get(purity(), 'sell');
       form.elements.price.value = saved ?? quoted ?? '';
       form.elements.priceUnit.value = 'don';
+      previousPriceUnit = 'don';
       document.querySelector('[data-result]').textContent = '';
     }
     form.elements.purity?.addEventListener('change', applyPrice);
+    let previousPriceUnit = form.elements.priceUnit.value;
+    form.elements.priceUnit.addEventListener('change', () => {
+      const value = Number(form.elements.price.value);
+      if (form.elements.price.value !== '' && Number.isFinite(value)) {
+        const perDon = previousPriceUnit === 'g' ? value * 3.75 : value;
+        form.elements.price.value = String(Number((form.elements.priceUnit.value === 'g' ? perDon / 3.75 : perDon).toPrecision(14)));
+      }
+      previousPriceUnit = form.elements.priceUnit.value;
+    });
     form.elements.price.addEventListener('input', () => {
       const value = Number(form.elements.price.value);
       GoldPrice.save(purity(), form.elements.priceUnit.value === 'g' ? value * 3.75 : value);
