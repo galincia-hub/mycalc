@@ -283,16 +283,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const names = {'24k': '순금 24K', '18k': '18K', '14k': '14K'};
   const donNames = {0.5: '반 돈', 1: '한 돈', 2: '두 돈'};
   const fmt = n => Number(n.toPrecision(12)).toLocaleString('ko-KR', {maximumFractionDigits: 12});
+  let priceEdited = false;
   let purity = form.querySelector('[data-group=purity] [aria-checked=true]').dataset.value, previousUnit = f.weightUnit.value, previousPriceUnit = 'don', announced = false;
   const kindGroup = form.querySelector('[data-group=kind]');
-  const kindName = () => kindGroup ? kindGroup.querySelector('[aria-checked=true]')?.dataset.label || '장신구' : '돌반지';
+  const kindName = () => kindGroup ? kindGroup.querySelector('[aria-checked=true]')?.dataset.label || '장신구' : (form.dataset.kindLabel || '돌반지');
   const perDon = () => f.priceUnit.value === 'g' ? Number(f.price.value) * 3.75 : Number(f.price.value);
   function setNote(text) { note.textContent = text; }
   function applyPrice(changedPurity) {
     const hadValue = f.price.value !== '', saved = GoldPrice.read(purity), quoted = GoldPrice.get(purity, 'sell');
-    f.price.value = saved ?? quoted ?? ''; f.priceUnit.value = 'don'; previousPriceUnit = 'don';
+    const useQuote = form.hasAttribute('data-quote-first') && quoted !== null;
+    f.price.value = useQuote ? quoted : (saved ?? quoted ?? ''); f.priceUnit.value = 'don'; previousPriceUnit = 'don';
     const prefix = changedPurity && hadValue ? '순도를 바꿔서 이전 순도 기준가는 쓰지 않아요. ' : '';
-    setNote(prefix + (saved !== null ? names[purity] + ' 기준가를 이 브라우저 탭에서 입력한 값으로 적용했어요. 바꾸면 다른 화면에도 적용돼요.' : quoted !== null ? '승인된 ' + names[purity] + ' 팔 때 시세를 자동으로 넣었어요. 직접 고칠 수 있어요.' : names[purity] + ' 기준가를 한 번만 입력해 주세요. 다른 화면에서도 이 탭에서는 다시 묻지 않아요.'));
+    setNote(prefix + (!useQuote && saved !== null ? names[purity] + ' 기준가를 이 브라우저 탭에서 입력한 값으로 적용했어요. 바꾸면 다른 화면에도 적용돼요.' : quoted !== null ? '승인된 ' + names[purity] + ' 팔 때 시세를 자동으로 넣었어요. 직접 고칠 수 있어요.' : names[purity] + ' 기준가를 한 번만 입력해 주세요. 다른 화면에서도 이 탭에서는 다시 묻지 않아요.'));
   }
   function setResult(state, amountText, condText) { result.className = 'result-card' + (state ? ' is-' + state : ''); amount.textContent = amountText; cond.textContent = condText; }
   function update() {
@@ -329,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (f.weight.value !== '' && Number.isFinite(value)) f.weight.value = String(Number((Gold.toGrams(value, previousUnit) / (f.weightUnit.value === 'don' ? 3.75 : 1)).toPrecision(14)));
     previousUnit = f.weightUnit.value; syncChips(); update();
   });
-  f.price.addEventListener('input', () => { GoldPrice.save(purity, perDon()); if (f.price.value !== '') setNote(names[purity] + ' 기준가를 직접 입력했어요. 이 탭의 다른 화면에도 적용돼요.'); update(); });
+  f.price.addEventListener('input', () => { priceEdited = true; GoldPrice.save(purity, perDon()); if (f.price.value !== '') setNote(names[purity] + ' 기준가를 직접 입력했어요. 이 탭의 다른 화면에도 적용돼요.'); update(); });
   f.priceUnit.addEventListener('change', () => {
     const value = Number(f.price.value);
     if (f.price.value !== '' && Number.isFinite(value)) {
@@ -340,5 +342,5 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   form.addEventListener('submit', event => event.preventDefault());
   applyPrice(false); syncChips(); syncStepper(); update();
-  GoldPrice.ready.then(() => { if (f.price.value === '') { applyPrice(false); update(); } });
+  GoldPrice.ready.then(() => { if (!priceEdited && (f.price.value === '' || form.hasAttribute('data-quote-first'))) { applyPrice(false); update(); } });
 });
