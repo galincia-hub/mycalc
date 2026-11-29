@@ -105,6 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const weightForm = document.querySelector('[data-weight]');
   if (weightForm) {
     const result = document.querySelector('[data-weight-result]');
+    document.querySelectorAll('[data-don]').forEach(button => button.addEventListener('click', () => {
+      document.querySelector('[data-preset-result]').textContent = button.textContent + ' = ' + (Number(button.dataset.don) * 3.75).toLocaleString('ko-KR') + 'g';
+      document.querySelectorAll('[data-don]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    }));
     weightForm.addEventListener('input', () => { result.textContent = ''; });
     weightForm.addEventListener('submit', event => {
       event.preventDefault();

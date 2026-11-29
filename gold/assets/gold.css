@@ -157,3 +157,6 @@ html {scroll-padding-bottom:90px;}
 .gold-app .tile .asset-name,.gold-app .tile .asset-detail {display:block;}
 .gold-app .card .tile {color:var(--ink);}
 @media (min-width:761px) {.gold-app .market-card {grid-column:1/-1;}}
+.gold-app .weight-presets {display:flex;flex-wrap:wrap;gap:7px;}
+.gold-app .weight-presets button {min-height:44px;padding:8px 13px;border:1px solid var(--line);border-radius:var(--radius-chip);background:var(--neutral);font-weight:700;}
+.gold-app .weight-presets button[aria-pressed=true] {background:var(--gold-wash);border-color:var(--gold);}
