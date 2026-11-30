@@ -119,5 +119,13 @@ calc();
   fetch(S+'/rest/v1/mycalc_page_views',{method:'POST',headers:{'Content-Type':'application/json','apikey':K,'Authorization':'Bearer '+K,'Prefer':'return=minimal'},body:JSON.stringify({page_path:p,page_title:document.title,subdomain:s,referrer:r,ref_type:t,user_agent:navigator.userAgent})}).catch(function(){});
 })();
 </script>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "8cd9564081e950";
+if(window.wcs) {
+wcs_do();
+}
+</script>
 </body>
 </html>
