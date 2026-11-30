@@ -694,7 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let cagrText = '';
       if (years.size === 1) {
         const y = [...years][0], c = GoldHistory.compare(nowSum, GoldHistory.yearEnd(y));
-        if (c && c.cagr !== null) cagrText = y + '년 말부터 약 ' + Math.floor(c.years) + '년 동안 해마다 평균 ' + signPct(c.cagr) + '씩 ' + (c.cagr >= 0 ? '올랐어요.' : '내렸어요.');
+        if (c && c.cagr !== null) cagrText = y + '년 말부터 약 ' + Math.round(c.years) + '년 동안 해마다 평균 ' + signPct(c.cagr) + '씩 ' + (c.cagr >= 0 ? '올랐어요.' : '내렸어요.');
       } else cagrText = '산 시기가 서로 달라 연평균 상승률은 항목별로 보여 드려요.';
       box.className = 'gain-box ' + (gain >= 0 ? 'up' : 'down');
       box.querySelector('[data-gain-title]').textContent = '산 시기 대비 (' + n + '개 항목)';
