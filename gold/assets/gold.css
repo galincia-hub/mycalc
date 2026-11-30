@@ -282,3 +282,17 @@ html {scroll-padding-bottom:90px;}
 .gold-app .asset-gain {font-size:13px;font-weight:700;margin:3px 0 0;color:var(--secondary);}
 .gold-app .past-source {margin-top:8px;}
 @media (min-width:761px) { .gold-app.gold-desktop [data-past] {grid-column:1/-1;} }
+/* 보관함 가격 변화 그래프 */
+.gold-app .total-graph {margin:0 0 10px;}
+.gold-app .total-graph[hidden] {display:none;}
+.gold-app .holdings-graph {grid-column:1/-1;min-width:0;}
+.gold-app .graph-details summary {cursor:pointer;font-size:13px;font-weight:700;color:var(--gold-dark);min-height:44px;display:flex;align-items:center;}
+.gold-app .value-chart {padding:4px 0 2px;}
+.gold-app .value-chart .trend-gain {font-size:14px;}
+.gold-app .graph-hint {margin:0;}
+.gold-app .past-card {grid-template-columns:minmax(0,1fr);}
+.gold-app .past-row > span {min-width:0;overflow-wrap:anywhere;}
+.gold-app .gain-box {grid-template-columns:minmax(0,1fr);}
+.gold-app .gain-box > *, .gold-app .total-graph > * {min-width:0;overflow-wrap:anywhere;}
+.gold-app .gain-amount {font-size:26px;}
+.gold-app .gain-amount.numeric, .gold-app .past-diff.numeric, .gold-app .past-then.numeric {white-space:normal;}

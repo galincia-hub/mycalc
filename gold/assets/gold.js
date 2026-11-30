@@ -502,8 +502,55 @@ const GoldHistory = (() => {
     const cagr = years >= 1 ? (Math.pow(nowValue / thenValue, 1 / years) - 1) * 100 : null;
     return {thenValue, nowValue, gain, pct, cagr, years, then};
   }
-  return {MIN_YEAR, MAX_YEAR, ready, now, monthsAgo, yearEnd, compare, meta: () => meta};
+  // 산 해 말부터 지금까지: 연말마다 1점 + 지금 1점. 값 = 지금 평가액 × (그 해 말 시세 ÷ 지금 시세)
+  function series(nowValue, fromYear) {
+    const last = now(); if (!last || !(nowValue > 0)) return [];
+    const pts = [];
+    for (let y = fromYear; y <= MAX_YEAR; y++) { const r = yearEnd(y); if (r && r.date < last.date) pts.push({key: y, label: y + '년 말', date: r.date, value: nowValue * r.price / last.price}); }
+    if (pts.length) pts.push({key: 'now', label: '지금(' + last.date.slice(5).replace('-', '.') + ')', date: last.date, value: nowValue});
+    return pts;
+  }
+  return {MIN_YEAR, MAX_YEAR, ready, now, monthsAgo, yearEnd, compare, series, meta: () => meta};
 })();
+
+/* 보관함 가격 변화 그래프: 금시세 추세 그래프와 같은 모양(.line-chart/.chart-tip/.chart-labels). points=[{label,date,value}] */
+function goldValueChart(points, height, stacked) {
+  const money = n => Math.round(n).toLocaleString('ko-KR') + '원';
+  const box = document.createElement('div'); box.className = 'value-chart';
+  const first = points[0], end = points[points.length - 1], diff = end.value - first.value, pct = diff / first.value * 100;
+  const gain = document.createElement('p'); gain.className = 'trend-gain ' + (diff >= 0 ? 'up' : 'down');
+  // stacked(합계): 중간에 항목이 더해져 시작→끝 %가 상승률이 아니므로 금액만 보여 준다
+  gain.textContent = stacked ? '지금 ' + money(end.value) : money(first.value) + ' → ' + money(end.value) + ' · ' + (diff >= 0 ? '▲ ' : '▼ ') + (diff >= 0 ? '+' : '−') + Math.abs(pct).toFixed(1) + '%';
+  if (stacked) gain.className = 'trend-gain up';
+  const wrap = document.createElement('div'); wrap.className = 'chart-wrap';
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  const W = 300, H = height || 110, pad = 4;
+  svg.setAttribute('class', 'line-chart'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
+  svg.style.height = H + 'px';
+  const vals = points.map(p => p.value), lo = Math.min(...vals), hi = Math.max(...vals), span = hi - lo || 1;
+  const t0 = Date.parse(first.date), tw = Date.parse(end.date) - t0 || 1;
+  const xs = points.map(p => (Date.parse(p.date) - t0) / tw);
+  const pts = points.map((p, i) => (xs[i] * W).toFixed(1) + ',' + (pad + (1 - (p.value - lo) / span) * (H - pad * 2)).toFixed(1));
+  svg.innerHTML = '<polygon class="chart-area" points="0,' + H + ' ' + pts.join(' ') + ' ' + W + ',' + H + '"/><polyline class="chart-line" points="' + pts.join(' ') + '"/>';
+  svg.setAttribute('aria-label', first.label + ' ' + money(first.value) + '에서 ' + end.label + ' ' + money(end.value) + '까지 가격 변화, 최저 ' + money(lo) + ', 최고 ' + money(hi));
+  const tip = document.createElement('div'); tip.className = 'chart-tip'; tip.hidden = true;
+  wrap.append(svg, tip);
+  function show(clientX) {
+    const r = wrap.getBoundingClientRect(); if (!r.width) return;
+    const x = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+    let best = 0; xs.forEach((v, i) => { if (Math.abs(v - x) < Math.abs(xs[best] - x)) best = i; });
+    tip.hidden = false; tip.textContent = points[best].label + ' · ' + money(points[best].value);
+    tip.style.left = Math.min(Math.max(xs[best] * 100, 22), 78) + '%';
+  }
+  wrap.addEventListener('pointermove', e => show(e.clientX));
+  wrap.addEventListener('pointerdown', e => show(e.clientX));
+  wrap.addEventListener('pointerleave', () => { tip.hidden = true; });
+  const labels = document.createElement('div'); labels.className = 'chart-labels';
+  const a = document.createElement('span'); a.textContent = first.label; const b = document.createElement('span'); b.textContent = end.label;
+  labels.append(a, b);
+  box.append(gain, wrap, labels);
+  return box;
+}
 
 const GoldHoldings = (() => {
   const KEY = 'goldHoldings.v1';
@@ -604,6 +651,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let editingId = null;
   let previousUnit = f.weightUnit.value;
   let priceReady = false;
+  const openGraphs = new Set(); // 펼친 그래프는 다시 그려도 펼친 채로 둔다
   let remote = null; // 로그인 시 /gold/assets/my-gold-sync.js가 서버 저장소를 연결한다. 없으면 1차(브라우저 저장) 그대로.
   const where = () => remote ? '내 계정' : '이 브라우저';
   const setStatus = text => { statusEl.textContent = text || ''; };
@@ -704,6 +752,26 @@ document.addEventListener('DOMContentLoaded', () => {
       box.hidden = false;
     } else box.hidden = true;
     pastCard.querySelector('[data-gain-hint]').hidden = n > 0;
+    // 합계 그래프: 가장 이른 산 시기부터, 각 항목은 자기 산 해부터 더한다
+    const totalBox = pastCard.querySelector('[data-total-graph]');
+    totalBox.replaceChildren();
+    const byKey = new Map(); let earliest = null;
+    items.forEach(item => {
+      const row = GoldHoldings.valueOf(item);
+      if (!item.acquiredYear || row.total === null) return;
+      GoldHistory.series(row.total, item.acquiredYear).forEach(pt => {
+        const cur = byKey.get(pt.key) || {...pt, value: 0}; cur.value += pt.value; byKey.set(pt.key, cur);
+      });
+      earliest = earliest === null ? item.acquiredYear : Math.min(earliest, item.acquiredYear);
+    });
+    const tpts = [...byKey.values()].sort((x, y) => x.date < y.date ? -1 : 1);
+    if (tpts.length >= 2) {
+      const h = document.createElement('p'); h.className = 'result-label'; h.textContent = '저장한 금 합계 가격 변화 (' + earliest + '년 말~지금)';
+      const cap = document.createElement('p'); cap.className = 'micro';
+      cap.textContent = '산 시기를 넣은 ' + n + '개 항목 합계예요. 그래프는 가장 이른 산 해부터 시작하고, 각 항목은 자기 산 해 말부터 더해져요. 그래서 금이 더해진 해에는 계단처럼 오를 수 있어요. 상승률은 위 "산 시기 대비"를 보세요.';
+      totalBox.append(h, goldValueChart(tpts, 130, true), cap);
+      totalBox.hidden = false;
+    } else totalBox.hidden = true;
     // 2) 기간별 비교: 총 평가액을 그때 시세로 환산
     const periods = [[3, '3개월 전'], [6, '6개월 전'], [12, '1년 전']].map(([m, label]) => [label, GoldHistory.monthsAgo(m), false]);
     const ly = Number(last.date.slice(0, 4));
@@ -775,6 +843,17 @@ document.addEventListener('DOMContentLoaded', () => {
           : item.acquiredYear + '년에 산 금 · ' + (row.total === null ? '시세가 있어야 비교할 수 있어요' : '비교 시세를 불러오는 중');
         info.append(g);
       }
+      const graph = document.createElement('div'); graph.className = 'holdings-graph';
+      const pts = item.acquiredYear && row.total !== null ? GoldHistory.series(row.total, item.acquiredYear) : [];
+      if (pts.length >= 2) {
+        const det = document.createElement('details'); det.className = 'graph-details';
+        if (openGraphs.has(item.id)) det.open = true;
+        det.addEventListener('toggle', () => { if (det.open) openGraphs.add(item.id); else openGraphs.delete(item.id); });
+        const sum = document.createElement('summary'); sum.textContent = item.acquiredYear + '년부터 가격 변화 그래프';
+        det.append(sum, goldValueChart(pts, 100)); graph.append(det);
+      } else if (!item.acquiredYear) {
+        const hint = document.createElement('p'); hint.className = 'micro graph-hint'; hint.textContent = '산 시기를 넣으면 그래프가 나와요.'; graph.append(hint);
+      }
       const value = document.createElement('p');
       value.className = 'asset-value numeric' + (row.total === null ? ' is-missing' : '');
       value.textContent = row.total !== null ? GoldHoldings.money(row.total) : (row.source === 'error' ? '계산할 수 없음' : '시세 없음');
@@ -782,7 +861,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const edit = document.createElement('button'); edit.type = 'button'; edit.dataset.edit = item.id; edit.textContent = '수정';
       const del = document.createElement('button'); del.type = 'button'; del.dataset.delete = item.id; del.textContent = '삭제';
       actions.append(edit, del);
-      article.append(info, value, actions);
+      article.append(info, value, graph, actions);
       list.append(article);
     });
     renderTotal();
