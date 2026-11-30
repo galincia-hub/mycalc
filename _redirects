@@ -1,2 +1,11 @@
 /work/overtime-pay/ /work/overtime/ 301
 /tax/property/transfer.html /tax/capital-gains/ 301
+# 내부 경로는 배포 결과에 없더라도 한 번 더 막는다(강제 404)
+/admin.html /404 404!
+/admin /404 404!
+/docs/* /404 404!
+/archive/* /404 404!
+/supabase/* /404 404!
+/scripts/* /404 404!
+/student/susi-confirm/fixtures/* /404 404!
+/netlify.toml /404 404!

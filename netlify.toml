@@ -1,0 +1,9 @@
+# 공개 저장소 루트를 그대로 배포하므로, 내부용 파일은 배포 결과에서 뺀다.
+# 저장소에 다시 올라와도 사이트 주소로는 열리지 않게 하는 안전장치다.
+[build]
+  publish = "."
+  command = """
+    find . -path ./.git -prune -o -type f \\( -name '*.md' -o -name '*.sql' -o -name '*.spec.js' -o -name 'playwright.config.js' -o -name 'package.json' -o -name 'package-lock.json' -o -name '.gitignore' \\) -print -exec rm -f {} + && \
+    rm -rf docs archive supabase scripts .github .codex .vscode student/susi-confirm/fixtures admin.html && \
+    echo 'internal files stripped'
+  """
