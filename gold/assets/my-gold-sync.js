@@ -33,18 +33,19 @@
       product_type: KIND[item.name] || null, label: item.name || null,
       weight: item.weight, weight_unit: item.weightUnit,
       weight_g: Math.max(0.001, Math.round(Gold.toGrams(item.weight, item.weightUnit) * 1000) / 1000),
-      quantity: item.quantity, manual_price: item.manualPriceDon || null
+      quantity: item.quantity, manual_price: item.manualPriceDon || null,
+      purchase_date: item.acquiredYear ? item.acquiredYear + '-01-01' : null // 산 시기는 연도만 쓴다(1월 1일로 저장)
     };
   }
   function fromRow(r) {
-    return GoldHoldings.sanitize({id: r.client_id, name: r.label || '', purity: r.purity, weight: Number(r.weight), weightUnit: r.weight_unit, quantity: r.quantity, manualPriceDon: r.manual_price == null ? null : Number(r.manual_price)});
+    return GoldHoldings.sanitize({id: r.client_id, name: r.label || '', purity: r.purity, weight: Number(r.weight), weightUnit: r.weight_unit, quantity: r.quantity, manualPriceDon: r.manual_price == null ? null : Number(r.manual_price), acquiredYear: r.purchase_date ? Number(String(r.purchase_date).slice(0, 4)) : null});
   }
 
   function adapter(client, uid) {
     var chain = Promise.resolve(true);
     return {
       fetch: function () {
-        return client.from(TABLE).select('client_id,purity,label,weight,weight_unit,quantity,manual_price,created_at').order('created_at', {ascending: true})
+        return client.from(TABLE).select('client_id,purity,label,weight,weight_unit,quantity,manual_price,purchase_date,created_at').order('created_at', {ascending: true})
           .then(function (r) { if (r.error) throw r.error; return r.data.map(fromRow).filter(Boolean); });
       },
       save: function (items) {
