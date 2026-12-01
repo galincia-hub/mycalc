@@ -4,6 +4,6 @@
   publish = "."
   command = """
     find . -path ./.git -prune -o -type f \\( -name '*.md' -o -name '*.sql' -o -name '*.spec.js' -o -name 'playwright.config.js' -o -name 'package.json' -o -name 'package-lock.json' -o -name '.gitignore' \\) -print -exec rm -f {} + && \
-    rm -rf docs archive supabase scripts .github .codex .vscode student/susi-confirm/fixtures admin.html && \
+    rm -rf docs archive supabase scripts .github .codex .vscode student/susi-confirm/fixtures && \
     echo 'internal files stripped'
   """
