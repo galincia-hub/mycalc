@@ -251,8 +251,8 @@ html {scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom));}
   --radius-card: 20px; --radius-button: 16px; --radius-chip: 999px;
   --card-pad: 20px; --gap: 14px; --pad: 16px;
   --shadow-card: 0 10px 32px rgba(52,40,16,.08), 0 1px 3px rgba(52,40,16,.04);
-  --up-green: var(--status-green); --up-wash: #eaf6ee;
-  --down-red: #c53b32; --down-wash: #fdeeed;
+  --up-color: var(--positive); --up-wash: var(--positive-wash);
+  --down-color: #2f5fa8; --down-wash: var(--negative-wash);
   --canvas: #f8f6f1;
 }
 body {background:#f8f6f1;}
@@ -278,13 +278,13 @@ body {background:#f8f6f1;}
 .gold-app .market-card .quote:first-child b {color:#fff;}
 .gold-app .market-card .manual-price {border-top:1px dashed var(--gold-light);padding-top:16px;gap:12px;}
 
-/* 등락 알약 배지: ▲ 초록 / ▼ 빨강 (이 배지에만 적용, 기존 텍스트 색 변수는 그대로) */
+/* 등락 알약 배지: ▲ 빨강 / ▼ 파랑 (기존 시세 텍스트 .trend-gain.up/--positive, .trend-gain.down 과 같은 색) */
 .gold-app .trend-gain {font-size:15px;gap:8px 10px;color:var(--ink);}
 .gold-app .trend-gain.up,.gold-app .trend-gain.down {color:var(--ink);}
 .gold-app .trend-gain .gain-main {font-weight:800;font-size:15px;}
 .gold-app .change-pill {display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.3px;white-space:nowrap;}
-.gold-app .change-pill.is-up {background:var(--up-wash);color:var(--up-green);}
-.gold-app .change-pill.is-down {background:var(--down-wash);color:var(--down-red);}
+.gold-app .change-pill.is-up {background:var(--up-wash);color:var(--up-color);}
+.gold-app .change-pill.is-down {background:var(--down-wash);color:var(--down-color);}
 
 /* 추세 카드: 기간 pill 세그먼트 + 그라데이션 영역 */
 .gold-app .trend-card {padding:var(--card-pad);}
