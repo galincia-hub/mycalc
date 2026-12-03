@@ -536,6 +536,89 @@ const GoldHoldings = (() => {
   return {KEY, MAX, names, fmt, money, uid, sanitize, load, save, officialPrice, priceOf, valueOf, summarize};
 })();
 
+/* 보관함 순도별 도넛 + 범례(표시 전용; 저장 형식·계산은 GoldHoldings 그대로 사용) */
+const GoldDonut = (() => {
+  const COLORS = {'24k': '#806022', '18k': '#d8b875', '14k': '#5f7482'};
+  const SVG = 'http://www.w3.org/2000/svg';
+  function render(items) {
+    const card = document.querySelector('[data-holdings-donut]');
+    if (!card) return;
+    const sums = {'24k': 0, '18k': 0, '14k': 0};
+    if (GoldPrice.current()) items.forEach(item => {
+      const row = GoldHoldings.valueOf(item);
+      if (row.total !== null && row.total > 0) sums[item.purity] += row.total;
+    });
+    const kinds = Object.keys(sums).filter(k => sums[k] > 0);
+    const total = kinds.reduce((a, k) => a + sums[k], 0);
+    if (!kinds.length || !(total > 0)) { card.hidden = true; return; }
+    // 비율: 합계 100% 기준 반올림(합이 100이 되도록 나머지 큰 순서로 보정)
+    const raw = kinds.map(k => sums[k] / total * 100), pct = raw.map(Math.floor);
+    let left = 100 - pct.reduce((a, b) => a + b, 0);
+    raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { pct[i]++; left--; } });
+    const svg = card.querySelector('[data-donut-svg]'), legend = card.querySelector('[data-donut-legend]'), totalEl = card.querySelector('[data-donut-total]');
+    const R = 42, C = 2 * Math.PI * R;
+    svg.replaceChildren();
+    const track = document.createElementNS(SVG, 'circle');
+    ['cx', 'cy'].forEach(a => track.setAttribute(a, '50')); track.setAttribute('r', R);
+    track.setAttribute('fill', 'none'); track.setAttribute('stroke', '#f5f4f2'); track.setAttribute('stroke-width', '14');
+    svg.append(track);
+    let offset = 0;
+    kinds.forEach(k => {
+      const len = sums[k] / total * C;
+      const c = document.createElementNS(SVG, 'circle');
+      ['cx', 'cy'].forEach(a => c.setAttribute(a, '50')); c.setAttribute('r', R);
+      c.setAttribute('fill', 'none'); c.setAttribute('stroke', COLORS[k]); c.setAttribute('stroke-width', '14');
+      c.setAttribute('stroke-dasharray', len.toFixed(3) + ' ' + (C - len).toFixed(3));
+      c.setAttribute('stroke-dashoffset', (-offset).toFixed(3));
+      svg.append(c); offset += len;
+    });
+    svg.setAttribute('aria-label', '순도별 평가액 비중: ' + kinds.map((k, i) => GoldHoldings.names[k] + ' ' + pct[i] + '%').join(', '));
+    const money = GoldHoldings.money(total);
+    totalEl.textContent = money;
+    totalEl.style.fontSize = money.length > 12 ? '12px' : money.length > 10 ? '13px' : '';
+    legend.replaceChildren();
+    kinds.forEach((k, i) => {
+      const row = document.createElement('div'); row.className = 'legend-row'; row.style.setProperty('--c', COLORS[k]);
+      const name = document.createElement('span'); name.className = 'legend-name';
+      const sw = document.createElement('span'); sw.className = 'legend-swatch'; sw.setAttribute('aria-hidden', 'true');
+      name.append(sw, GoldHoldings.names[k]);
+      const val = document.createElement('span'); val.className = 'legend-value';
+      const pe = document.createElement('em'); pe.textContent = pct[i] + '%';
+      val.append(GoldHoldings.money(sums[k]), pe);
+      const bar = document.createElement('span'); bar.className = 'legend-bar'; bar.setAttribute('aria-hidden', 'true');
+      const fill = document.createElement('i'); fill.style.width = pct[i] + '%'; bar.append(fill);
+      row.append(name, val, bar); legend.append(row);
+    });
+    card.hidden = false;
+  }
+  return {render};
+})();
+
+/* 표시 전용: 추세 변동 문구(▲/▼ …)를 알약 배지로 감싸고, 면적 그라데이션 정의를 추가 */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.getElementById('goldAreaGrad')) {
+    const NS = 'http://www.w3.org/2000/svg', defs = document.createElementNS(NS, 'svg');
+    defs.setAttribute('class', 'gold-defs'); defs.setAttribute('aria-hidden', 'true'); defs.setAttribute('focusable', 'false');
+    defs.innerHTML = '<defs><linearGradient id="goldAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b875" stop-opacity=".55"/><stop offset="1" stop-color="#d8b875" stop-opacity="0"/></linearGradient></defs>';
+    (document.querySelector('.gold-app') || document.body).prepend(defs);
+  }
+  document.querySelectorAll('[data-trend-gain]').forEach(el => {
+    let busy = false;
+    const wrap = () => {
+      if (busy) return;
+      const text = el.textContent, m = text.match(/^(.*?)\s*·\s*([▲▼].*)$/);
+      if (!m || el.querySelector('.change-pill')) return;
+      busy = true;
+      const main = document.createElement('span'); main.className = 'gain-main'; main.textContent = m[1];
+      const pill = document.createElement('span'); pill.className = 'change-pill ' + (m[2].startsWith('▲') ? 'is-up' : 'is-down'); pill.textContent = m[2];
+      el.replaceChildren(main, pill);
+      busy = false;
+    };
+    new MutationObserver(wrap).observe(el, {childList: true, characterData: true, subtree: true});
+    wrap();
+  });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.querySelector('[data-holdings]');
   if (!root) return;
@@ -648,6 +731,7 @@ document.addEventListener('DOMContentLoaded', () => {
     countEl.textContent = items.length + '개';
     empty.hidden = items.length > 0;
     clearBtn.hidden = !items.length;
+    GoldDonut.render(items);
   }
   function renderList() {
     list.replaceChildren();
