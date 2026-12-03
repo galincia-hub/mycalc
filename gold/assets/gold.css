@@ -88,10 +88,16 @@
 .gold-app .primary-button {width:100%;min-height:45px;border:1px solid transparent;border-radius:var(--radius-button);background:var(--gold-dark);color:#fff;font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;}
 .gold-app .primary-button:disabled {background:#efeeeb;color:#78746d;cursor:not-allowed;}
 .gold-app .outline-button {width:100%;min-height:43px;border:1px solid var(--gold);border-radius:var(--radius-button);background:white;color:var(--gold-dark);font-weight:750;}
-.gold-app .bottom-nav {display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:8px 5px 10px;background:white;}
-.gold-app .nav-item {min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--secondary);}
+.gold-app .bottom-nav {display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--gold-mid);padding:8px 5px 10px;background:var(--neutral);}
+.gold-app .nav-item {min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 0;border:1px solid transparent;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;color:#3a3d3f;}
 .gold-app .nav-item svg {width:22px;height:22px;}
-.gold-app .nav-item.is-active {color:var(--gold-dark);font-weight:800;}
+.gold-app .nav-item.is-active {color:var(--gold-dark);font-weight:800;background:var(--gold-wash);border-color:var(--gold-mid);box-shadow:inset 0 3px 0 var(--gold-dark);}
+.gold-app .nav-item::before {content:"";display:block;width:21px;height:21px;background:currentColor;-webkit-mask:var(--nav-icon) center/contain no-repeat;mask:var(--nav-icon) center/contain no-repeat;}
+.gold-app .nav-item[href="/gold/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 12h3v8h5v-5h4v5h5v-8h3z'/%3E%3C/svg%3E");}
+.gold-app .nav-item[href="/gold/price/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 20h18v2H3zM4 12h3v7H4zm6-4h3v11h-3zm6-5h3v16h-3z'/%3E%3C/svg%3E");}
+.gold-app .nav-item[href="/gold/dol-ring/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 3v1.2c-1.300.2-2 1-2 2 0 2.500 4 1.700 4 3 0 .4-.4.7-1 .7s-1.100-.3-1.200-.8H8.700c.1 1.100.9 1.900 2.300 2.100V17h2v-1.200c1.400-.2 2.100-1 2.100-2.100 0-2.500-4-1.800-4-3 0-.4.4-.6.9-.6s.9.2 1 .7h1.400c-.1-1-.8-1.700-2.100-1.900V8z'/%3E%3C/svg%3E");}
+.gold-app .nav-item[href="/gold/sell-guide/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3h14a1 1 0 0 1 1 1v17l-3-2-2.500 2-2.500-2-2.500 2L7 19l-3 2V4a1 1 0 0 1 1-1zm2.500 4v2h9V7zm0 4v2h9v-2zm0 4v2h6v-2z'/%3E%3C/svg%3E");}
+.gold-app .nav-item[href="/gold/my-gold/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h18v5H3zm1 6h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm5 2v2h6v-2z'/%3E%3C/svg%3E");}
 .gold-app .market-head {display:flex;align-items:center;justify-content:space-between;gap:6px;}
 .gold-app .market-head .card-heading {font-size:14px;}
 .gold-app .status-tag {display:inline-flex;align-items:center;gap:4px;background:var(--status-wash);color:var(--status-green);border-radius:10px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap;}
@@ -139,15 +145,15 @@ body {margin:0;background:#fff;}
 .gold-app .field-row {display:grid;grid-template-columns:2fr 1fr;gap:10px;}
 .gold-app .error {color:#a32020;}
 .gold-app .result {overflow-wrap:anywhere;font-size:24px;font-weight:800;color:#806022;}
-.gold-app .footer {padding:20px 18px 95px;color:#606467;}
+.gold-app .footer {padding:20px 18px calc(88px + env(safe-area-inset-bottom));color:#606467;}
 .gold-app .footer a {display:inline-flex;min-height:44px;align-items:center;}
 .gold-app .footer a + a {margin-left:16px;}
-.gold-app .bottom-nav {position:fixed;bottom:0;left:0;right:0;z-index:5;padding-bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px #0000000a;}
+.gold-app .bottom-nav {position:fixed;bottom:0;left:0;right:0;z-index:5;padding-bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(25,28,30,.12);}
 .gold-app .nav-item {text-align:center;}
 @media (min-width:761px) {.gold-app.gold-desktop .bottom-nav {position:static;max-width:none;} .gold-app .footer {padding-bottom:20px;} }
 
 /* 하단 고정 내비가 키보드 포커스 대상을 가리지 않도록 */
-html {scroll-padding-bottom:90px;}
+html {scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom));}
 .gold-app [hidden] {display:none!important;}
 .gold-app .market-card .market-quotes {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;}
 .gold-app .market-card .quote {padding:10px;}
