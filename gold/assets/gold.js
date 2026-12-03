@@ -742,7 +742,8 @@ document.addEventListener('DOMContentLoaded', () => {
     items.forEach(item => {
       const row = GoldHoldings.valueOf(item);
       const article = document.createElement('article');
-      article.className = 'holdings-row';
+      article.className = 'holdings-row is-' + item.purity;
+      const chip = document.createElement('span'); chip.className = 'holdings-chip'; chip.setAttribute('aria-hidden', 'true');
       article.dataset.id = item.id;
       const info = document.createElement('div');
       const name = document.createElement('p'); name.className = 'asset-name'; name.textContent = item.name || GoldHoldings.names[item.purity];
@@ -757,7 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const edit = document.createElement('button'); edit.type = 'button'; edit.dataset.edit = item.id; edit.textContent = '수정';
       const del = document.createElement('button'); del.type = 'button'; del.dataset.delete = item.id; del.textContent = '삭제';
       actions.append(edit, del);
-      article.append(info, value, actions);
+      article.append(chip, info, value, actions);
       list.append(article);
     });
     renderTotal();
