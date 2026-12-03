@@ -538,7 +538,11 @@ const GoldHoldings = (() => {
 
 /* 보관함 순도별 도넛 + 범례(표시 전용; 저장 형식·계산은 GoldHoldings 그대로 사용) */
 const GoldDonut = (() => {
-  const COLORS = {'24k': '#806022', '18k': '#d8b875', '14k': '#5f7482'};
+  const FALLBACK = {'24k': '#187a45', '18k': '#1578d9', '14k': '#6c5ce7'};
+  const VARS = {'24k': '--accent-green', '18k': '--accent-blue', '14k': '--accent-purple'};
+  const COLORS = {};
+  Object.keys(FALLBACK).forEach(k => Object.defineProperty(COLORS, k, {enumerable: true, get: () =>
+    getComputedStyle(document.documentElement).getPropertyValue(VARS[k]).trim() || FALLBACK[k]}));
   const SVG = 'http://www.w3.org/2000/svg';
   function render(items) {
     const card = document.querySelector('[data-holdings-donut]');

@@ -347,3 +347,31 @@ body {background:#f8f6f1;}
   .gold-app.gold-desktop [data-holdings-donut] {grid-column:1/-1;}
 }
 .gold-app [data-holdings-form] {display:grid;gap:20px;}
+
+/* ===== 포인트 색 팔레트 (초록·파랑·보라). 등락 배지(.change-pill)에는 쓰지 않음 ===== */
+:root, .gold-app {
+  --accent-green: #187a45;
+  --accent-green-wash: #e6f9ef;
+  --accent-blue: #1578d9;
+  --accent-blue-wash: #e8f4ff;
+  --accent-purple: #6c5ce7;
+  --accent-purple-wash: #eeebfb;
+}
+/* 홈 상황별 타일 아이콘: 옅은 wash 원 + 진한 아이콘색 */
+.gold-app .tiles:not(.choice) .tile .asset-icon {border-radius:50%;font-weight:800;}
+.gold-app .tiles:not(.choice) .tile:nth-child(1) .asset-icon {background:var(--gold-wash);color:var(--gold-dark);}
+.gold-app .tiles:not(.choice) .tile:nth-child(2) .asset-icon,
+.gold-app .tiles:not(.choice) .tile:nth-child(5) .asset-icon {background:var(--accent-blue-wash);color:var(--accent-blue);}
+.gold-app .tiles:not(.choice) .tile:nth-child(3) .asset-icon,
+.gold-app .tiles:not(.choice) .tile:nth-child(6) .asset-icon {background:var(--accent-purple-wash);color:var(--accent-purple);}
+.gold-app .tiles:not(.choice) .tile:nth-child(4) .asset-icon {background:var(--accent-green-wash);color:var(--accent-green);}
+/* 보관함 목록 아이콘은 금색 유지(순도 정보 없음). 가이드 아이콘은 파랑 wash */
+.gold-app .guide .asset-icon {background:var(--accent-blue-wash);color:var(--accent-blue);border-radius:50%;}
+/* 시세 숫자 카드 라벨: 옅은 알약. 첫 타일(진한 금색)은 흰 알약으로 대비 확보 */
+.gold-app .market-card .quote span {display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;}
+.gold-app .market-card .quote:nth-child(4n+2) span {background:var(--accent-green-wash);color:var(--accent-green);}
+.gold-app .market-card .quote:nth-child(4n+3) span {background:var(--accent-blue-wash);color:var(--accent-blue);}
+.gold-app .market-card .quote:nth-child(4n+4) span {background:var(--accent-purple-wash);color:var(--accent-purple);}
+.gold-app .market-card .quote:nth-child(4n+5) span {background:#fff;color:var(--gold-dark);}
+.gold-app .market-card .quote:first-child span {background:rgba(255,255,255,.18);color:#fff;}
+.gold-app .donut-card .donut-label {display:inline-block;justify-self:center;padding:2px 9px;border-radius:999px;background:var(--gold-wash);color:var(--gold-dark);font-weight:700;}
