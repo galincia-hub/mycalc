@@ -99,4 +99,6 @@
   <url><loc>https://mycalc.co.kr/gold/buy-sell/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mycalc.co.kr/gold/my-gold/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mycalc.co.kr/gold/privacy/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mycalc.co.kr/blog/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mycalc.co.kr/blog/dol-ring/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
