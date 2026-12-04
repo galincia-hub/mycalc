@@ -54,6 +54,16 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:#f1f5f9;font-s
 .hero-stat-num{font-size:1.1rem;font-weight:800;color:#fff}
 .hero-stat-label{font-size:.72rem;color:rgba(255,255,255,.65);margin-top:2px}
 
+/* ── NEW 서비스 카드 ── */
+.new-service-band{padding-top:16px}
+.new-service-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid #e2e8f0;border-left:4px solid #987437;border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.new-service-body{min-width:0;flex:1}
+.new-service-badge{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:6px;background:#faf3e4;color:#806022;border:1px solid #d8b875;margin-bottom:6px}
+.new-service-card h2{font-size:1.05rem;font-weight:800;color:#0f172a;margin:0 0 4px;letter-spacing:-.3px}
+.new-service-desc{font-size:.85rem;color:#64748b;line-height:1.5;margin:0}
+.new-service-btn{flex-shrink:0;display:inline-block;background:#987437;color:#fff;text-decoration:none;font-size:.82rem;font-weight:700;padding:10px 16px;border-radius:10px;white-space:nowrap}
+.new-service-btn:hover{background:#806022;color:#fff}
+
 /* ── 섹션 ── */
 .section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #e2e8f0}
 .section-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
@@ -99,6 +109,8 @@ footer a:hover{color:#fff}
 @media(max-width:576px){
   .hero h1{font-size:1.5rem}
   .item-grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+  .new-service-card{flex-wrap:wrap;align-items:flex-start}
+  .new-service-btn{width:100%;text-align:center}
 }
 /* ── mc-nav: 2단 공통 네비게이션 ── */
 .mc-nav-wrap{position:sticky;top:0;z-index:1100;box-shadow:0 2px 8px rgba(0,0,0,.22)}
@@ -158,6 +170,20 @@ footer a:hover{color:#fff}
     </div>
   </div>
 </div>
+
+<!-- NEW 서비스 카드: 시작 -->
+<!-- 새 서비스로 바꿀 때: 이름(h2), 설명(.new-service-desc), 링크(a href) 세 곳만 바꾸면 됩니다. -->
+<div class="container new-service-band">
+  <div class="new-service-card">
+    <div class="new-service-body">
+      <span class="new-service-badge">NEW</span>
+      <h2>금값 도우미</h2>
+      <p class="new-service-desc">오늘 금 시세로 돌반지·14K·18K 금값을 바로 계산하고, 내 금 보관함으로 수익률까지 확인하세요.</p>
+    </div>
+    <a class="new-service-btn" href="/gold/">금값 도우미 바로가기</a>
+  </div>
+</div>
+<!-- NEW 서비스 카드: 끝 -->
 
 <div class="container py-4">
 
