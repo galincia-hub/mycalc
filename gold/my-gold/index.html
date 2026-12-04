@@ -18,6 +18,8 @@
 <link rel="canonical" href="https://mycalc.co.kr/gold/my-gold/">
 <link rel="stylesheet" href="/gold/assets/gold.css">
 <script defer src="/gold/assets/gold.js"></script>
+<script defer src="/shared/auth/auth.js"></script>
+<script defer src="/gold/assets/my-gold-sync.js"></script>
 </head>
 <body data-page="my-gold">
 <div class="gold-app gold-desktop">
@@ -31,6 +33,23 @@
 <p class="muted">보유한 금의 순도와 무게를 기록하고, 오늘의 금시세로 예상 평가액을 확인해요.</p>
 </div>
 
+<section class="card account-card" data-account aria-label="내 계정">
+<div data-account-out>
+<div class="account-row">
+<p class="muted">로그인하면 다른 기기에서도 내 보관함을 볼 수 있어요. 로그인하지 않아도 지금처럼 쓸 수 있어요.</p>
+<button class="outline-button" type="button" data-account-open aria-expanded="false" aria-controls="account-panel">로그인 / 가입</button>
+</div>
+<p class="account-copy" data-account-copy hidden></p>
+<div id="account-panel" data-account-panel hidden></div>
+</div>
+<div data-account-in hidden>
+<div class="account-row">
+<p><span class="account-email" data-account-email></span><br><span class="micro">내 계정에 저장 중</span></p>
+<button class="outline-button" type="button" data-account-logout>로그아웃</button>
+</div>
+</div>
+</section>
+
 <section class="card result-card" data-holdings-total>
 <p class="result-label">총 평가액 <span class="micro">(참고용)</span></p>
 <p class="result-amount numeric" data-holdings-amount aria-live="polite">0원</p>
@@ -38,6 +57,21 @@
 <p class="micro" data-holdings-meta></p>
 <p class="price-note">이 금액은 참고용 예상 평가액이며 실제 매입 견적이 아니에요. 공임·수수료·매장 조건에 따라 달라질 수 있어요.</p>
 <p class="holdings-notice">이 브라우저에만 저장돼요. 다른 기기나 브라우저에서는 보이지 않고, 브라우저 기록을 지우면 사라져요.</p>
+</section>
+
+<section class="card past-card" data-past hidden aria-label="과거 시세와 비교">
+<h2>과거 시세와 비교</h2>
+<div class="gain-box" data-gain-box hidden>
+<p class="result-label" data-gain-title>산 시기 대비</p>
+<p class="gain-amount numeric" data-gain-amount aria-live="polite"></p>
+<p class="result-cond" data-gain-detail></p>
+<p class="gain-cagr" data-gain-cagr></p>
+</div>
+<div class="total-graph" data-total-graph hidden></div>
+<p class="micro" data-gain-hint>항목을 수정해 산 시기(받은 시기)를 넣으면, 그 해 말 시세보다 얼마나 올랐는지와 연평균 상승률을 보여 드려요.</p>
+<p class="micro" data-past-now></p>
+<ul class="past-list" data-past-list></ul>
+<p class="micro past-source" data-past-source></p>
 </section>
 
 <section class="card donut-card" data-holdings-donut hidden>
@@ -118,6 +152,10 @@
 <input id="holdings-quantity" name="quantity" type="number" inputmode="numeric" min="1" max="999" step="1" value="1" required>
 <button type="button" data-step="1" aria-label="수량 1개 늘리기">+</button>
 </div>
+</div>
+<div class="field-group">
+<label>산 시기 / 받은 시기 (선택)<select name="acquiredYear"><option value="">모름 · 넣지 않음</option></select></label>
+<p class="micro">연도를 고르면 그 해 말 시세와 비교해 얼마나 올랐는지 보여 드려요.</p>
 </div>
 <div class="field-group" data-holdings-manual hidden>
 <label>이 순도의 한 돈 기준가 (원, 선택)<input name="manualPriceDon" type="number" inputmode="decimal" min="0" step="any" placeholder="시세가 없으면 직접 입력"></label>

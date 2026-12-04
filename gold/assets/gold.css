@@ -245,6 +245,63 @@ html {scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom));}
   .gold-app.gold-desktop [data-holdings-interest],
   .gold-app.gold-desktop [data-holdings-related] {grid-column:1/-1;}
 }
+/* 2차 회원 연동: 계정 카드, 공통 회원 패널(.auth-*), 첫 로그인 이전 안내(.sync-*) */
+.gold-app .account-card {display:grid;gap:10px;}
+.gold-app .account-row {display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.gold-app .account-row p {margin:0;}
+.gold-app .account-email {font-weight:700;color:var(--ink);word-break:break-all;}
+.gold-app .account-copy {margin:0;font-size:12px;color:var(--secondary);}
+.gold-app .account-row .outline-button {width:auto;padding:0 14px;flex:none;}
+.gold-app .auth-tabs {display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--neutral);padding:4px;border-radius:var(--radius-button);}
+.gold-app .auth-tabs button {min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--secondary);font-weight:700;font-size:14px;}
+.gold-app .auth-tabs button[aria-selected=true] {background:#fff;color:var(--gold-dark);box-shadow:0 1px 2px rgba(0,0,0,.06);}
+.gold-app .auth-form {display:grid;gap:6px;margin-top:10px;}
+.gold-app .auth-form input {min-height:46px;border:1px solid var(--line);border-radius:var(--radius-button);padding:0 12px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink);}
+.gold-app .auth-form input:focus {outline:2px solid var(--gold-mid);outline-offset:1px;border-color:var(--gold);}
+.gold-app .auth-form .primary-button {margin-top:6px;}
+.gold-app .auth-msg {margin:4px 0 0;font-size:13px;line-height:1.5;min-height:1em;color:var(--secondary);}
+.gold-app .auth-msg.is-error {color:var(--positive);}
+.gold-app .auth-msg.is-ok {color:var(--status-green);}
+.gold-app .auth-google {width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:var(--radius-button);background:#fff;color:var(--ink);font-weight:700;}
+.gold-app .auth-google:disabled {color:var(--muted);background:var(--neutral);cursor:not-allowed;}
+.gold-app .auth-link {min-height:44px;border:0;background:none;color:var(--gold-dark);font-weight:600;font-size:14px;text-decoration:underline;padding:0 4px;}
+.gold-app .sync-backdrop {position:fixed;inset:0;z-index:50;background:rgba(25,28,30,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px;}
+.gold-app .sync-dialog {width:100%;max-width:440px;margin:0;}
+.gold-app .sync-dialog h2 {font-size:18px;line-height:1.4;margin:0 0 8px;}
+.gold-app .sync-actions {display:grid;gap:8px;margin-top:14px;}
+@media (min-width:761px) {.gold-app .sync-backdrop {align-items:center;}}
+@media (min-width:761px) {.gold-desktop .account-card {grid-column:1/-1;}}
+
+/* 과거 시세와 비교 · 산 시기 대비 */
+.gold-app .past-card[hidden], .gold-app [data-gain-box][hidden] {display:none;}
+.gold-app .gain-box {border:1px solid var(--gold-mid);border-radius:var(--radius-card);background:var(--gold-wash);padding:14px 16px;display:grid;gap:4px;margin:0 0 10px;}
+.gold-app .gain-amount {font-size:28px;line-height:1.2;font-weight:850;letter-spacing:-1px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;margin:0;}
+.gold-app .gain-box.up .gain-amount, .gold-app .past-diff.up, .gold-app .asset-gain.up {color:var(--positive);}
+.gold-app .gain-box.down .gain-amount, .gold-app .past-diff.down, .gold-app .asset-gain.down {color:#2f5fa8;}
+.gold-app .gain-cagr {font-size:15px;font-weight:750;color:var(--ink);margin:2px 0 0;}
+.gold-app .past-list {list-style:none;margin:6px 0 0;padding:0;}
+.gold-app .past-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.gold-app .past-row:last-child {border:0;}
+.gold-app .past-when {font-weight:700;}
+.gold-app .past-then {color:var(--secondary);grid-column:1;font-size:13px;}
+.gold-app .past-diff {grid-column:2;grid-row:1/3;align-self:center;text-align:right;font-weight:800;}
+.gold-app .asset-gain {font-size:13px;font-weight:700;margin:3px 0 0;color:var(--secondary);}
+.gold-app .past-source {margin-top:8px;}
+@media (min-width:761px) { .gold-app.gold-desktop [data-past] {grid-column:1/-1;} }
+/* 보관함 가격 변화 그래프 */
+.gold-app .total-graph {margin:0 0 10px;}
+.gold-app .total-graph[hidden] {display:none;}
+.gold-app .holdings-graph {grid-column:1/-1;min-width:0;}
+.gold-app .graph-details summary {cursor:pointer;font-size:13px;font-weight:700;color:var(--gold-dark);min-height:44px;display:flex;align-items:center;}
+.gold-app .value-chart {padding:4px 0 2px;}
+.gold-app .value-chart .trend-gain {font-size:14px;}
+.gold-app .graph-hint {margin:0;}
+.gold-app .past-card {grid-template-columns:minmax(0,1fr);}
+.gold-app .past-row > span {min-width:0;overflow-wrap:anywhere;}
+.gold-app .gain-box {grid-template-columns:minmax(0,1fr);}
+.gold-app .gain-box > *, .gold-app .total-graph > * {min-width:0;overflow-wrap:anywhere;}
+.gold-app .gain-amount {font-size:26px;}
+.gold-app .gain-amount.numeric, .gold-app .past-diff.numeric, .gold-app .past-then.numeric {white-space:normal;}
 
 /* ===== 디자인 다듬기(2026-12): 카드·큰 숫자·세그먼트·배지·도넛. 금색 토큰은 유지 ===== */
 .gold-app {
