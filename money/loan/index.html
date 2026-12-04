@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RWFTEWMQ3W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RWFTEWMQ3W');
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>대출 상환 시뮬레이터 | mycalc</title>
@@ -109,6 +118,14 @@ calc();
   if(r){try{var h=new URL(r).hostname;if(/google\.(com|co\.kr)$/.test(h))t='google';else if(/search\.naver\.com/.test(h))t='naver';else if(/search\.daum\.net/.test(h))t='daum';else if(/bing\.com/.test(h))t='bing';else if(/(^|\.)t\.co$|twitter\.com|x\.com/.test(h))t='twitter';else if(/facebook\.com/.test(h))t='facebook';else if(/instagram\.com/.test(h))t='instagram';else if(/youtube\.com/.test(h))t='youtube';else if(/perplexity\.ai/.test(h))t='perplexity';else if(/chatgpt\.com|chat\.openai\.com/.test(h))t='chatgpt';else t='other'}catch(e){t='other'}}
   fetch(S+'/rest/v1/mycalc_page_views',{method:'POST',headers:{'Content-Type':'application/json','apikey':K,'Authorization':'Bearer '+K,'Prefer':'return=minimal'},body:JSON.stringify({page_path:p,page_title:document.title,subdomain:s,referrer:r,ref_type:t,user_agent:navigator.userAgent})}).catch(function(){});
 })();
+</script>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "8cd9564081e950";
+if(window.wcs) {
+wcs_do();
+}
 </script>
 </body>
 </html>

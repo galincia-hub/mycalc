@@ -97,4 +97,6 @@
   <url><loc>https://mycalc.co.kr/gold/14k/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mycalc.co.kr/gold/sell-guide/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mycalc.co.kr/gold/buy-sell/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mycalc.co.kr/gold/my-gold/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mycalc.co.kr/gold/privacy/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

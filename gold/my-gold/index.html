@@ -1,11 +1,20 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RWFTEWMQ3W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-RWFTEWMQ3W');
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내 금 보관함 | 금값 도우미</title>
 <meta name="description" content="로그인 없이 이 브라우저에 보유 금을 기록하고, 오늘의 금시세로 예상 평가액을 확인하세요.">
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mycalc.co.kr/gold/my-gold/">
 <link rel="stylesheet" href="/gold/assets/gold.css">
 <script defer src="/gold/assets/gold.js"></script>
@@ -63,6 +72,14 @@
 <p class="micro" data-past-now></p>
 <ul class="past-list" data-past-list></ul>
 <p class="micro past-source" data-past-source></p>
+</section>
+
+<section class="card donut-card" data-holdings-donut hidden>
+<h2>순도별 비중</h2>
+<div class="allocation">
+<div class="donut"><svg viewBox="0 0 100 100" role="img" aria-label="순도별 평가액 비중" data-donut-svg></svg><div class="donut-center"><span class="donut-label">합계</span><strong class="donut-total numeric" data-donut-total></strong></div></div>
+<div class="legend" data-donut-legend></div>
+</div>
 </section>
 
 <section class="card" data-holdings-list-card>
@@ -178,5 +195,13 @@
 <a class="nav-item is-active" href="/gold/my-gold/">내 금 관리</a>
 </nav>
 </div>
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "8cd9564081e950";
+if(window.wcs) {
+wcs_do();
+}
+</script>
 </body>
 </html>

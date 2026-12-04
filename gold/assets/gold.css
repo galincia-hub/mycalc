@@ -88,10 +88,16 @@
 .gold-app .primary-button {width:100%;min-height:45px;border:1px solid transparent;border-radius:var(--radius-button);background:var(--gold-dark);color:#fff;font-size:15px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 12px;}
 .gold-app .primary-button:disabled {background:#efeeeb;color:#78746d;cursor:not-allowed;}
 .gold-app .outline-button {width:100%;min-height:43px;border:1px solid var(--gold);border-radius:var(--radius-button);background:white;color:var(--gold-dark);font-weight:750;}
-.gold-app .bottom-nav {display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);padding:8px 5px 10px;background:white;}
-.gold-app .nav-item {min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--secondary);}
+.gold-app .bottom-nav {display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--gold-mid);padding:8px 5px 10px;background:var(--neutral);}
+.gold-app .nav-item {min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 0;border:1px solid transparent;border-radius:12px;font-size:12px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;color:#3a3d3f;}
 .gold-app .nav-item svg {width:22px;height:22px;}
-.gold-app .nav-item.is-active {color:var(--gold-dark);font-weight:800;}
+.gold-app .nav-item.is-active {color:var(--gold-dark);font-weight:800;background:var(--gold-wash);border-color:var(--gold-mid);box-shadow:inset 0 3px 0 var(--gold-dark);}
+.gold-app .nav-item::before {content:"";display:block;width:21px;height:21px;background:currentColor;-webkit-mask:var(--nav-icon) center/contain no-repeat;mask:var(--nav-icon) center/contain no-repeat;}
+.gold-app .nav-item[href="/gold/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 2 12h3v8h5v-5h4v5h5v-8h3z'/%3E%3C/svg%3E");}
+.gold-app .nav-item[href="/gold/price/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 20h18v2H3zM4 12h3v7H4zm6-4h3v11h-3zm6-5h3v16h-3z'/%3E%3C/svg%3E");}
+.gold-app .nav-item[href="/gold/dol-ring/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 3v1.2c-1.300.2-2 1-2 2 0 2.500 4 1.700 4 3 0 .4-.4.7-1 .7s-1.100-.3-1.200-.8H8.700c.1 1.100.9 1.900 2.300 2.100V17h2v-1.200c1.400-.2 2.100-1 2.100-2.100 0-2.500-4-1.800-4-3 0-.4.4-.6.9-.6s.9.2 1 .7h1.400c-.1-1-.8-1.700-2.100-1.900V8z'/%3E%3C/svg%3E");}
+.gold-app .nav-item[href="/gold/sell-guide/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3h14a1 1 0 0 1 1 1v17l-3-2-2.500 2-2.500-2-2.500 2L7 19l-3 2V4a1 1 0 0 1 1-1zm2.500 4v2h9V7zm0 4v2h9v-2zm0 4v2h6v-2z'/%3E%3C/svg%3E");}
+.gold-app .nav-item[href="/gold/my-gold/"] {--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h18v5H3zm1 6h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zm5 2v2h6v-2z'/%3E%3C/svg%3E");}
 .gold-app .market-head {display:flex;align-items:center;justify-content:space-between;gap:6px;}
 .gold-app .market-head .card-heading {font-size:14px;}
 .gold-app .status-tag {display:inline-flex;align-items:center;gap:4px;background:var(--status-wash);color:var(--status-green);border-radius:10px;padding:3px 8px;font-size:11px;font-weight:700;white-space:nowrap;}
@@ -139,15 +145,15 @@ body {margin:0;background:#fff;}
 .gold-app .field-row {display:grid;grid-template-columns:2fr 1fr;gap:10px;}
 .gold-app .error {color:#a32020;}
 .gold-app .result {overflow-wrap:anywhere;font-size:24px;font-weight:800;color:#806022;}
-.gold-app .footer {padding:20px 18px 95px;color:#606467;}
+.gold-app .footer {padding:20px 18px calc(88px + env(safe-area-inset-bottom));color:#606467;}
 .gold-app .footer a {display:inline-flex;min-height:44px;align-items:center;}
 .gold-app .footer a + a {margin-left:16px;}
-.gold-app .bottom-nav {position:fixed;bottom:0;left:0;right:0;z-index:5;padding-bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px #0000000a;}
+.gold-app .bottom-nav {position:fixed;bottom:0;left:0;right:0;z-index:5;padding-bottom:calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(25,28,30,.12);}
 .gold-app .nav-item {text-align:center;}
 @media (min-width:761px) {.gold-app.gold-desktop .bottom-nav {position:static;max-width:none;} .gold-app .footer {padding-bottom:20px;} }
 
 /* 하단 고정 내비가 키보드 포커스 대상을 가리지 않도록 */
-html {scroll-padding-bottom:90px;}
+html {scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom));}
 .gold-app [hidden] {display:none!important;}
 .gold-app .market-card .market-quotes {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;}
 .gold-app .market-card .quote {padding:10px;}
@@ -296,3 +302,208 @@ html {scroll-padding-bottom:90px;}
 .gold-app .gain-box > *, .gold-app .total-graph > * {min-width:0;overflow-wrap:anywhere;}
 .gold-app .gain-amount {font-size:26px;}
 .gold-app .gain-amount.numeric, .gold-app .past-diff.numeric, .gold-app .past-then.numeric {white-space:normal;}
+
+/* ===== 디자인 다듬기(2026-12): 카드·큰 숫자·세그먼트·배지·도넛. 금색 토큰은 유지 ===== */
+.gold-app {
+  --radius-card: 20px; --radius-button: 16px; --radius-chip: 999px;
+  --card-pad: 20px; --gap: 14px; --pad: 16px;
+  --shadow-card: 0 10px 32px rgba(52,40,16,.08), 0 1px 3px rgba(52,40,16,.04);
+  --up-color: var(--positive); --up-wash: var(--positive-wash);
+  --down-color: #2f5fa8; --down-wash: var(--negative-wash);
+  --canvas: #f8f6f1;
+}
+body {background:#f8f6f1;}
+.gold-app {background:var(--canvas);}
+.gold-app .app-header {background:var(--canvas);}
+.gold-app .card {border:1px solid rgba(52,40,16,.04);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:var(--card-pad);gap:14px;}
+.gold-app .page-intro {margin:6px 4px 6px;gap:6px;}
+.gold-app h1 {font-size:26px;line-height:1.28;letter-spacing:-.9px;}
+.gold-app h2 {font-size:18px;letter-spacing:-.5px;}
+.gold-app .card-heading {font-size:16px;}
+.gold-app .muted {color:var(--secondary);}
+.gold-app .hero-amount {font-size:34px;color:var(--gold-dark);}
+.gold-app .related-link {padding:12px 0;}
+.gold-app .related-link strong {font-size:15px;}
+
+/* 큰 숫자 통계 타일(시세 카드) */
+.gold-app .market-card .market-quotes {gap:10px;}
+.gold-app .market-card .quote {display:grid;gap:4px;align-content:center;justify-items:center;text-align:center;padding:16px 8px;border-radius:16px;background:var(--gold-wash);border:1px solid var(--gold-light);min-height:92px;}
+.gold-app .market-card .quote span {font-size:12px;font-weight:650;color:var(--secondary);line-height:1.35;}
+.gold-app .market-card .quote b {font-size:22px;font-weight:850;letter-spacing:-.9px;color:var(--ink);white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;}
+.gold-app .market-card .quote:first-child {background:var(--gold-dark);border-color:var(--gold-dark);}
+.gold-app .market-card .quote:first-child span {color:#f4ead5;}
+.gold-app .market-card .quote:first-child b {color:#fff;}
+.gold-app .market-card .manual-price {border-top:1px dashed var(--gold-light);padding-top:16px;gap:12px;}
+
+/* 등락 알약 배지: ▲ 빨강 / ▼ 파랑 (기존 시세 텍스트 .trend-gain.up/--positive, .trend-gain.down 과 같은 색) */
+.gold-app .trend-gain {font-size:15px;gap:8px 10px;color:var(--ink);}
+.gold-app .trend-gain.up,.gold-app .trend-gain.down {color:var(--ink);}
+.gold-app .trend-gain .gain-main {font-weight:800;font-size:15px;}
+.gold-app .change-pill {display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.3px;white-space:nowrap;}
+.gold-app .change-pill.is-up {background:var(--up-wash);color:var(--up-color);}
+.gold-app .change-pill.is-down {background:var(--down-wash);color:var(--down-color);}
+
+/* 추세 카드: 기간 pill 세그먼트 + 그라데이션 영역 */
+.gold-app .trend-card {padding:var(--card-pad);}
+.gold-app .periods {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;padding:4px;background:var(--neutral);border-radius:999px;}
+.gold-app .period {border:0;border-radius:999px;background:transparent;font-size:13px;font-weight:700;color:var(--secondary);min-height:44px;transition:background .15s;}
+.gold-app .period[aria-pressed=true] {background:#fff;color:var(--gold-dark);box-shadow:0 2px 8px rgba(52,40,16,.12);}
+.gold-app .chart-area {fill:var(--gold-wash);fill:url(#goldAreaGrad) var(--gold-wash);}
+.gold-app .chart-line {stroke:var(--gold-dark);stroke-width:2.5;}
+.gold-app .line-chart {height:170px;}
+.gold-app [data-trend=compact] .line-chart {height:110px;}
+.gold-app .chart-labels {font-size:12px;}
+.gold-app .gold-defs {position:absolute;width:0;height:0;overflow:hidden;}
+
+/* 폼: 둥근 세그먼트·칩, 큰 둥근 입력, 꽉 찬 금색 버튼 */
+.gold-app form[data-live],.gold-app [data-holdings-form] {gap:20px;}
+.gold-app .field-group {gap:8px;}
+.gold-app .field-label,.gold-app label {font-size:14px;font-weight:700;}
+.gold-app input,.gold-app select {min-height:52px;padding:10px 14px;border-radius:14px;font-size:16px;}
+.gold-app input:focus,.gold-app select:focus {border-color:var(--gold-dark);}
+.gold-app [data-holdings-form] input[type=number],.gold-app [data-holdings-form] input[type=text],.gold-app [data-holdings-form] select {min-height:52px;}
+.gold-app .field-row {gap:12px;}
+.gold-app .switch {border-radius:999px;padding:4px;gap:4px;border-color:var(--line);}
+.gold-app .switch button {min-height:44px;border-radius:999px;font-size:14px;color:var(--secondary);}
+.gold-app .switch button[aria-pressed=true],.gold-app .switch button[aria-checked=true] {background:#fff;color:var(--gold-dark);border-color:var(--gold-mid);box-shadow:0 2px 8px rgba(52,40,16,.12);}
+.gold-app .chip,.gold-app .weight-presets button {border-radius:999px;padding:8px 16px;}
+.gold-app .chip[aria-checked=true] {box-shadow:inset 0 0 0 1px var(--gold);}
+.gold-app .weight-presets button[aria-pressed=true] {color:var(--gold-dark);}
+.gold-app .stepper button {border-radius:50%;}
+.gold-app .stepper input {border-radius:14px;}
+.gold-app .tiles.choice .tile {border-radius:16px;}
+.gold-app .primary-button,.gold-app [data-holdings-submit] {min-height:52px;border-radius:16px;font-size:16px;background:linear-gradient(180deg,#8d6b2a,#7a5a1e);box-shadow:0 6px 16px rgba(128,96,34,.28);}
+.gold-app .primary-button:disabled {background:#efeeeb;box-shadow:none;}
+.gold-app .outline-button {min-height:52px;border-radius:16px;border:1.5px solid var(--gold);}
+.gold-app .holdings-actions button {border-radius:999px;}
+.gold-app .tile {border-radius:16px;border-color:var(--line);}
+.gold-app .result-card {border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:22px 20px;text-align:center;justify-items:center;background:linear-gradient(180deg,#fff8e8,var(--gold-wash));}
+.gold-app .result-card .result-cond,.gold-app .result-card .micro,.gold-app .result-card .price-note {text-align:center;}
+.gold-app .result-amount {font-size:38px;color:var(--gold-dark);}
+.gold-app .holdings-notice {border-radius:14px;}
+.gold-app .check-step input {min-height:0;}
+
+/* 내 금 보관함 도넛 + 범례 */
+.gold-app .donut-card[hidden] {display:none;}
+.gold-app .donut-card .allocation {margin-top:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px;}
+.gold-app .donut-card .donut {width:176px;height:176px;}
+.gold-app .donut-card .donut svg {transform:rotate(-90deg);}
+.gold-app .donut-card .donut-center {position:relative;display:grid;gap:2px;text-align:center;max-width:112px;}
+.gold-app .donut-card .donut-label {font-size:12px;color:var(--secondary);font-weight:650;}
+.gold-app .donut-card .donut-total {font-size:15px;font-weight:850;letter-spacing:-.6px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.25;}
+.gold-app .donut-card .legend {width:100%;gap:14px;}
+.gold-app .donut-card .legend-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;font-size:13px;align-items:center;}
+.gold-app .donut-card .legend-name {display:flex;align-items:center;gap:8px;font-weight:700;min-width:0;}
+.gold-app .donut-card .legend-swatch {flex:none;width:12px;height:12px;border-radius:4px;background:var(--c);}
+.gold-app .donut-card .legend-value {text-align:right;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.gold-app .donut-card .legend-value em {font-style:normal;color:var(--secondary);font-weight:700;margin-left:6px;}
+.gold-app .donut-card .legend-bar {grid-column:1/-1;height:8px;border-radius:999px;background:var(--neutral);overflow:hidden;}
+.gold-app .donut-card .legend-bar i {display:block;height:100%;border-radius:999px;background:var(--c);}
+@media (min-width:761px) {
+  .gold-app.gold-desktop .donut-card .allocation {grid-template-columns:176px minmax(0,1fr);justify-items:stretch;align-items:center;gap:28px;}
+  .gold-app.gold-desktop [data-holdings-donut] {grid-column:1/-1;}
+}
+.gold-app [data-holdings-form] {display:grid;gap:20px;}
+
+/* ===== 포인트 색 팔레트 (초록·파랑·보라). 등락 배지(.change-pill)에는 쓰지 않음 ===== */
+:root, .gold-app {
+  --accent-green: #187a45;
+  --accent-green-wash: #e6f9ef;
+  --accent-blue: #1578d9;
+  --accent-blue-wash: #e8f4ff;
+  --accent-purple: #6c5ce7;
+  --accent-purple-wash: #eeebfb;
+}
+/* 홈 상황별 타일 아이콘: 옅은 wash 원 + 진한 아이콘색 */
+.gold-app .tiles:not(.choice) .tile .asset-icon {border-radius:50%;font-weight:800;}
+.gold-app .tiles:not(.choice) .tile:nth-child(1) .asset-icon {background:var(--gold-wash);color:var(--gold-dark);}
+.gold-app .tiles:not(.choice) .tile:nth-child(2) .asset-icon,
+.gold-app .tiles:not(.choice) .tile:nth-child(5) .asset-icon {background:var(--accent-blue-wash);color:var(--accent-blue);}
+.gold-app .tiles:not(.choice) .tile:nth-child(3) .asset-icon,
+.gold-app .tiles:not(.choice) .tile:nth-child(6) .asset-icon {background:var(--accent-purple-wash);color:var(--accent-purple);}
+.gold-app .tiles:not(.choice) .tile:nth-child(4) .asset-icon {background:var(--accent-green-wash);color:var(--accent-green);}
+/* 보관함 목록 아이콘은 금색 유지(순도 정보 없음). 가이드 아이콘은 파랑 wash */
+.gold-app .guide .asset-icon {background:var(--accent-blue-wash);color:var(--accent-blue);border-radius:50%;}
+/* 시세 숫자 카드 라벨: 옅은 알약. 첫 타일(진한 금색)은 흰 알약으로 대비 확보 */
+.gold-app .market-card .quote span {display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;}
+.gold-app .market-card .quote:nth-child(4n+2) span {background:var(--accent-green-wash);color:var(--accent-green);}
+.gold-app .market-card .quote:nth-child(4n+3) span {background:var(--accent-blue-wash);color:var(--accent-blue);}
+.gold-app .market-card .quote:nth-child(4n+4) span {background:var(--accent-purple-wash);color:var(--accent-purple);}
+.gold-app .market-card .quote:nth-child(4n+5) span {background:#fff;color:var(--gold-dark);}
+.gold-app .market-card .quote:first-child span {background:rgba(255,255,255,.18);color:#fff;}
+.gold-app .donut-card .donut-label {display:inline-block;justify-self:center;padding:2px 9px;border-radius:999px;background:var(--gold-wash);color:var(--gold-dark);font-weight:700;}
+
+/* ===== 포인트 색 v4: 제목 아이콘·카드 색·하단 메뉴 활성 탭·보관함 ===== */
+.gold-app {
+  --accent-green-ink: #187a45; --accent-blue-ink: #0f5fb0; --accent-purple-ink: #5143c9;
+  --pg: var(--gold); --pg-wash: var(--gold-wash); --pg-ink: var(--gold-dark); --pg-line: var(--gold-mid);
+  --ic-home:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M12%203%202%2012h3v8h5v-5h4v5h5v-8h3z'/%3E%3C/svg%3E");
+  --ic-price:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%2020h18v2H3zM4%2012h3v7H4zm6-4h3v11h-3zm6-5h3v16h-3z'/%3E%3C/svg%3E");
+  --ic-ring:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M12%207a7.500%207.500%200%201%200%200%2015%207.500%207.500%200%200%200%200-15zm0%203a4.500%204.500%200%201%201%200%209%204.500%204.500%200%200%201%200-9zM12%201l3.200%203.500L12%207.500%208.800%204.500z'/%3E%3C/svg%3E");
+  --ic-k18:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M5%202h14a3%203%200%200%201%203%203v14a3%203%200%200%201-3%203H5a3%203%200%200%201-3-3V5a3%203%200%200%201%203-3zm0%203v14h14V5zM8%207h2v10H8zM10%2012l5-5h2.600L12.600%2012l5.400%205h-2.700z'/%3E%3C/svg%3E");
+  --ic-k14:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M5%202h14a3%203%200%200%201%203%203v14a3%203%200%200%201-3%203H5a3%203%200%200%201-3-3V5a3%203%200%200%201%203-3zM8%207v10h2V7zM10%2012l5-5h2.600L12.600%2012l5.400%205h-2.700z'/%3E%3C/svg%3E");
+  --ic-gem:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M6%203h12l4%206-10%2012L2%209zM12%208%209%2011l3%205%203-5z'/%3E%3C/svg%3E");
+  --ic-scale:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M11%203h2v2h6l3%207a3.500%203.500%200%200%201-6%200l2.500-6H13v13h4v2H7v-2h4V6H6.500L9%2012a3.500%203.500%200%200%201-6%200l3-7h5z'/%3E%3C/svg%3E");
+  --ic-swap:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M7%207h11l-3-3%201.400-1.400L22%208l-5.600%205.400L15%2012l3-3H7zM17%2017H6l3%203-1.400%201.400L2%2016l5.600-5.400L9%2012l-3%203h11z'/%3E%3C/svg%3E");
+  --ic-list:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M5%203h14a1%201%200%200%201%201%201v17l-3-2-2.500%202-2.500-2-2.500%202L7%2019l-3%202V4a1%201%200%200%201%201-1zm2.500%204v2h9V7zm0%204v2h9v-2zm0%204v2h6v-2z'/%3E%3C/svg%3E");
+  --ic-box:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M3%204h18v5H3zm1%206h16v10a1%201%200%200%201-1%201H5a1%201%200%200%201-1-1zm5%202v2h6v-2z'/%3E%3C/svg%3E");
+  --ic-info:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M12%202a10%2010%200%201%200%200%2020%2010%2010%200%200%200%200-20zm-1%205h2v2h-2zm0%204h2v6h-2z'/%3E%3C/svg%3E");
+  --ic-plus:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20d='M11%204h2v7h7v2h-7v7h-2v-7H4v-2h7z'/%3E%3C/svg%3E");
+}
+/* 페이지별 색·아이콘 (홈 타일·하단 메뉴와 같은 매핑) */
+body[data-page=home] .gold-app {--pg-icon:var(--ic-home);}
+body[data-page=dol-ring] .gold-app {--pg-icon:var(--ic-ring);}
+body[data-page=privacy] .gold-app {--pg-icon:var(--ic-info);}
+body[data-page=price] .gold-app,body[data-page="18k"] .gold-app,body[data-page=weight] .gold-app {--pg:var(--accent-blue);--pg-wash:var(--accent-blue-wash);--pg-ink:var(--accent-blue-ink);--pg-line:rgba(21,120,217,.35);}
+body[data-page="14k"] .gold-app,body[data-page=buy-sell] .gold-app,body[data-page=sell-guide] .gold-app {--pg:var(--accent-purple);--pg-wash:var(--accent-purple-wash);--pg-ink:var(--accent-purple-ink);--pg-line:rgba(108,92,231,.35);}
+body[data-page=jewelry] .gold-app,body[data-page=my-gold] .gold-app {--pg:var(--accent-green);--pg-wash:var(--accent-green-wash);--pg-ink:var(--accent-green-ink);--pg-line:rgba(24,122,69,.35);}
+body[data-page=price] .gold-app {--pg-icon:var(--ic-price);}
+body[data-page="18k"] .gold-app {--pg-icon:var(--ic-k18);}
+body[data-page="14k"] .gold-app {--pg-icon:var(--ic-k14);}
+body[data-page=jewelry] .gold-app {--pg-icon:var(--ic-gem);}
+body[data-page=weight] .gold-app {--pg-icon:var(--ic-scale);}
+body[data-page=buy-sell] .gold-app {--pg-icon:var(--ic-swap);}
+body[data-page=sell-guide] .gold-app {--pg-icon:var(--ic-list);}
+body[data-page=my-gold] .gold-app {--pg-icon:var(--ic-box);}
+
+/* 페이지 제목 옆 색 아이콘: 첫 줄에 붙고 긴 제목은 줄바꿈 */
+.gold-app .page-intro h1 {display:flex;align-items:flex-start;gap:10px;}
+.gold-app .page-intro h1::before {content:"";flex:none;width:28px;height:28px;margin-top:2px;background:var(--pg);-webkit-mask:var(--pg-icon) center/contain no-repeat;mask:var(--pg-icon) center/contain no-repeat;}
+/* 계산 페이지 첫 카드 제목: 홈 카드와 같은 색의 작은 아이콘 */
+body:is([data-page=dol-ring],[data-page="14k"],[data-page="18k"],[data-page=jewelry],[data-page=weight],[data-page=buy-sell],[data-page=sell-guide]) .gold-app .app-main > section.card:first-of-type h2 {display:flex;align-items:center;gap:8px;}
+body:is([data-page=dol-ring],[data-page="14k"],[data-page="18k"],[data-page=jewelry],[data-page=weight],[data-page=buy-sell],[data-page=sell-guide]) .gold-app .app-main > section.card:first-of-type h2::before {content:"";flex:none;width:22px;height:22px;background:var(--pg);-webkit-mask:var(--pg-icon) center/contain no-repeat;mask:var(--pg-icon) center/contain no-repeat;}
+
+/* 하단 메뉴 활성 탭: 페이지 성격에 맞는 포인트 색(비활성은 중립 유지) */
+body[data-page=price] .gold-app .nav-item.is-active,body[data-page=buy-sell] .gold-app .nav-item.is-active {--nav-ink:var(--accent-blue-ink);--nav-wash:var(--accent-blue-wash);--nav-line:rgba(21,120,217,.35);}
+body:is([data-page=dol-ring],[data-page="14k"],[data-page="18k"],[data-page=jewelry],[data-page=weight],[data-page=my-gold]) .gold-app .nav-item.is-active {--nav-ink:var(--accent-green-ink);--nav-wash:var(--accent-green-wash);--nav-line:rgba(24,122,69,.35);}
+body[data-page=sell-guide] .gold-app .nav-item.is-active {--nav-ink:var(--accent-purple-ink);--nav-wash:var(--accent-purple-wash);--nav-line:rgba(108,92,231,.35);}
+.gold-app .nav-item.is-active {color:var(--nav-ink,var(--gold-dark));background:var(--nav-wash,var(--gold-wash));border-color:var(--nav-line,var(--gold-mid));box-shadow:inset 0 3px 0 var(--nav-ink,var(--gold-dark));}
+
+/* ---- 내 금 보관함 ---- */
+/* 총 평가액: 금색 카드 + 초록 라벨 알약(상자 아이콘) */
+.gold-app [data-holdings-total] .result-label {display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 9px;border-radius:999px;background:var(--accent-green-wash);color:var(--accent-green-ink);}
+.gold-app [data-holdings-total] .result-label::before {content:"";width:16px;height:16px;background:currentColor;-webkit-mask:var(--ic-box) center/contain no-repeat;mask:var(--ic-box) center/contain no-repeat;}
+.gold-app [data-holdings-total] .result-label .micro {color:inherit;opacity:.85;}
+.gold-app [data-holdings-total].is-empty {background:linear-gradient(180deg,#fffdf7,var(--gold-wash));border-style:dashed;box-shadow:none;}
+.gold-app [data-holdings-total].is-empty .result-label {background:var(--neutral);color:var(--secondary);}
+/* 저장한 금 목록: 순도 색 칩(도넛과 같은 색) */
+.gold-app .holdings-row {grid-template-columns:auto minmax(0,1fr) auto;}
+.gold-app .holdings-chip {flex:none;width:14px;height:14px;margin:0 5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--cw);}
+.gold-app .holdings-row.is-24k {--c:var(--accent-green);--cw:var(--accent-green-wash);}
+.gold-app .holdings-row.is-18k {--c:var(--accent-blue);--cw:var(--accent-blue-wash);}
+.gold-app .holdings-row.is-14k {--c:var(--accent-purple);--cw:var(--accent-purple-wash);}
+/* 항목 추가: 제목 아이콘, 순도 버튼, 제품 종류 타일 */
+.gold-app [data-holdings-form-title] {display:flex;align-items:center;gap:8px;}
+.gold-app [data-holdings-form-title]::before {content:"";flex:none;width:24px;height:24px;background:var(--accent-green);-webkit-mask:var(--ic-plus) center/contain no-repeat;mask:var(--ic-plus) center/contain no-repeat;}
+.gold-app [data-holdings-form] .switch button::before {content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--c);vertical-align:1px;}
+.gold-app [data-holdings-form] .switch button[data-value="24k"] {--c:var(--accent-green);--cw:var(--accent-green-wash);--ink:var(--accent-green-ink);}
+.gold-app [data-holdings-form] .switch button[data-value="18k"] {--c:var(--accent-blue);--cw:var(--accent-blue-wash);--ink:var(--accent-blue-ink);}
+.gold-app [data-holdings-form] .switch button[data-value="14k"] {--c:var(--accent-purple);--cw:var(--accent-purple-wash);--ink:var(--accent-purple-ink);}
+.gold-app [data-holdings-form] .switch button[aria-checked=true] {background:var(--cw);color:var(--ink);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);}
+.gold-app .tiles.choice .tile .asset-icon {border-radius:50%;background:var(--gold-wash);color:var(--gold-dark);}
+.gold-app .tiles.choice .tile:nth-child(2) .asset-icon {background:var(--accent-blue-wash);color:var(--accent-blue);}
+.gold-app .tiles.choice .tile:nth-child(3) .asset-icon {background:var(--accent-purple-wash);color:var(--accent-purple);}
+.gold-app .tiles.choice .tile:nth-child(5) .asset-icon {background:var(--accent-green-wash);color:var(--accent-green);}
+/* 빈 상태 안내 */
+.gold-app [data-holdings-empty]:not([hidden]) {display:flex!important;align-items:center;gap:12px;padding:16px;border-radius:16px;background:var(--accent-green-wash);color:var(--ink);font-weight:600;}
+.gold-app [data-holdings-empty]:not([hidden])::before {content:"";flex:none;width:30px;height:30px;background:var(--accent-green);-webkit-mask:var(--ic-box) center/contain no-repeat;mask:var(--ic-box) center/contain no-repeat;}
