@@ -65,6 +65,8 @@ select{border:1px solid #d1d5db;border-radius:6px;padding:5px 10px;font-size:.8r
 .path-cell{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:monospace;font-size:.78rem}
 .domain-chip{display:inline-block;padding:1px 7px;border-radius:10px;font-size:.65rem;font-weight:700;background:#f1f5f9;color:#64748b}
 .last-updated{font-size:.72rem;color:rgba(255,255,255,.4);margin-left:8px}
+.period-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.segments{display:flex;border:1px solid #cbd5e1;border-radius:7px;overflow:hidden}.segment{border:0;border-right:1px solid #cbd5e1;background:#fff;color:#475569;padding:7px 11px;cursor:pointer;font-size:.8rem}.segment:last-child{border-right:0}.segment.active{background:#2563eb;color:#fff;font-weight:700}.stats-note,.range-summary{font-size:.75rem;color:#64748b;margin:-8px 0 16px}.error-message{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:7px;padding:10px 12px;margin-bottom:12px}.wide-table{overflow:hidden}.chart-card{overflow:hidden}.bar-wrap.period-bars{height:170px;gap:3px;padding-top:20px}.period-bars .bar-col{min-width:0;position:relative}.period-bars .bar{min-width:3px}.period-bars .bar-label{overflow:hidden;max-width:100%}.period-bars .bar-val{position:absolute;bottom:calc(var(--bar-h) + 3px);font-size:.62rem}.ref-name{min-width:100px}.table-title{font-weight:600;font-size:.82rem}.table-sub{font-size:.74rem;color:#64748b;margin-top:2px}
+@media(max-width:768px){header{padding:8px 12px;gap:7px;flex-wrap:wrap}header>div{margin-left:0!important;flex-wrap:wrap}.refresh-btn{white-space:nowrap}.header-sub,.last-updated{display:none}.refresh-btn{padding:5px 8px}.tabs-wrap{padding:0;overflow:hidden}.tab-btn{flex:1;padding:10px 5px;font-size:.76rem}.container{padding:14px 10px}.stat-grid{gap:8px}.stat-card{padding:12px}.stat-value{font-size:1.25rem}.period-controls{align-items:stretch}.segments{width:100%}.segment{flex:1;padding:7px 3px}.period-controls select{width:100%}.wide-table{overflow:hidden}th,td{padding:7px 5px}.path-cell{max-width:130px}.period-bars .bar-label{font-size:.58rem}.chart-card{padding:12px}.ref-name{min-width:0}}
 </style>
 </head>
 <body>
@@ -82,100 +84,42 @@ select{border:1px solid #d1d5db;border-radius:6px;padding:5px 10px;font-size:.8r
 </header>
 
 <div class="tabs-wrap">
-  <button class="tab-btn active" onclick="switchTab(0)"><i class="bi bi-bar-chart-fill me-1"></i>전체 현황</button>
-  <button class="tab-btn" onclick="switchTab(1)"><i class="bi bi-trophy me-1"></i>인기 페이지</button>
-  <button class="tab-btn" onclick="switchTab(2)"><i class="bi bi-signpost-split me-1"></i>유입 경로</button>
-  <button class="tab-btn" onclick="switchTab(3)"><i class="bi bi-activity me-1"></i>실시간</button>
-  <button class="tab-btn" onclick="switchTab(4);loadSitemap()"><i class="bi bi-diagram-3 me-1"></i>사이트맵</button>
+  <button class="tab-btn active" onclick="switchTab(0)"><i class="bi bi-bar-chart-fill me-1"></i>기간별 통계</button>
+  <button class="tab-btn" onclick="switchTab(1)"><i class="bi bi-activity me-1"></i>실시간</button>
+  <button class="tab-btn" onclick="switchTab(2);loadSitemap()"><i class="bi bi-diagram-3 me-1"></i>사이트맵</button>
 </div>
 
-<!-- Tab 0: 전체 현황 -->
+<!-- Tab 0: 기간별 통계 -->
 <div class="tab-pane active" id="tab0">
 <div class="container">
+  <div class="period-controls">
+    <div class="segments" aria-label="집계 기간"><button class="segment active" data-period="day">일별</button><button class="segment" data-period="week">주별</button><button class="segment" data-period="month">월별</button><button class="segment" data-period="year">연간</button></div>
+    <select id="domainFilter" aria-label="도메인 필터"><option value="">전체</option><option value="main">메인</option><option value="tax">세금</option><option value="work">급여·노동</option><option value="tools">도구</option><option value="realestate">부동산</option><option value="money">금융·투자</option><option value="student">학생</option><option value="parent">학부모·육아</option><option value="life">생활</option><option value="gold">금값 도우미</option><option value="blog">블로그</option></select>
+  </div>
+  <div id="statsError" class="error-message" hidden></div>
   <div class="stat-grid">
-    <div class="stat-card"><div class="stat-label"><i class="bi bi-eye me-1"></i>총 조회수</div><div class="stat-value" id="statTotal">-</div><div class="stat-sub">누적 전체</div></div>
-    <div class="stat-card"><div class="stat-label"><i class="bi bi-calendar-day me-1"></i>오늘</div><div class="stat-value" id="statToday">-</div><div class="stat-sub" id="statTodayDate"></div></div>
-    <div class="stat-card"><div class="stat-label"><i class="bi bi-calendar-minus me-1"></i>어제</div><div class="stat-value" id="statYesterday">-</div><div class="stat-sub">전일 조회수</div></div>
-    <div class="stat-card"><div class="stat-label"><i class="bi bi-calendar-week me-1"></i>이번 주</div><div class="stat-value" id="statWeek">-</div><div class="stat-sub">최근 7일</div></div>
+    <div class="stat-card"><div class="stat-label">오늘</div><div class="stat-value" id="statToday">-</div><div class="stat-sub">KST 기준</div></div>
+    <div class="stat-card"><div class="stat-label">어제</div><div class="stat-value" id="statYesterday">-</div><div class="stat-sub">전일 조회수</div></div>
+    <div class="stat-card"><div class="stat-label">이번 주</div><div class="stat-value" id="statWeek">-</div><div class="stat-sub">월요일부터</div></div>
+    <div class="stat-card"><div class="stat-label">이번 달</div><div class="stat-value" id="statMonth">-</div><div class="stat-sub">1일부터</div></div>
+    <div class="stat-card"><div class="stat-label">올해</div><div class="stat-value" id="statYear">-</div><div class="stat-sub">1월 1일부터</div></div>
+    <div class="stat-card"><div class="stat-label">누적</div><div class="stat-value" id="statTotal">-</div><div class="stat-sub">전체 기간</div></div>
   </div>
-
-  <div class="chart-wrap">
-    <div class="card" style="flex:1">
-      <div class="card-title"><i class="bi bi-bar-chart"></i> 최근 7일 일별 조회수</div>
-      <div class="bar-wrap" id="dayChart"><div class="loading">로딩 중...</div></div>
-    </div>
-    <div class="card" style="flex:1">
-      <div class="card-title"><i class="bi bi-grid-3x3-gap"></i> 도메인별 조회수</div>
-      <div id="domainLoading" class="loading">로딩 중...</div>
-      <table id="domainTable" style="display:none">
-        <thead><tr><th>도메인</th><th class="num">조회수</th><th class="num">비율</th></tr></thead>
-        <tbody id="domainBody"></tbody>
-      </table>
-    </div>
+  <div class="card">
+    <div class="card-title"><i class="bi bi-bar-chart"></i> 추이</div><div id="seriesChart" class="bar-wrap period-bars"><div class="loading">로딩 중...</div></div>
+  </div>
+  <div id="rangeSummary" class="range-summary"></div><div class="stats-note" id="statsNote"></div>
+  <div class="card wide-table"><div class="card-title"><i class="bi bi-trophy"></i> 상위 페이지 20</div><table><thead><tr><th>#</th><th>페이지</th><th class="num">조회수</th><th class="num">비율</th></tr></thead><tbody id="pageBody"></tbody></table></div>
+  <div class="card wide-table"><div class="card-title"><i class="bi bi-signpost-split"></i> 유입 경로</div><table><thead><tr><th>유입</th><th class="num">조회수</th><th class="num">비율</th><th>비율</th></tr></thead><tbody id="refBody"></tbody></table></div>
+  <div class="card wide-table"><div class="card-title"><i class="bi bi-grid-3x3-gap"></i> 도메인별 조회수</div><table><thead><tr><th>도메인</th><th class="num">조회수</th><th class="num">비율</th></tr></thead><tbody id="domainBody"></tbody></table></div>
+  <div class="card wide-table" id="eventsCard" hidden><div class="card-title"><i class="bi bi-lightning"></i> 금값 도우미 이벤트</div><table><thead><tr><th>이벤트</th><th class="num">횟수</th></tr></thead><tbody id="eventsBody"></tbody></table></div>
+  <div id="statsLoading" class="loading">로딩 중...</div>
   </div>
 </div>
 </div>
 
-<!-- Tab 1: 인기 페이지 -->
+<!-- Tab 1: 실시간 -->
 <div class="tab-pane" id="tab1">
-<div class="container">
-  <div class="filter-row">
-    <label>도메인 필터:</label>
-    <select id="pageFilter" onchange="renderTopPages()">
-      <option value="">전체</option>
-      <option value="main">메인</option>
-      <option value="tax">세금</option>
-      <option value="work">급여·노동</option>
-      <option value="tools">도구</option>
-      <option value="realestate">부동산</option>
-      <option value="money">금융·투자</option>
-      <option value="student">학생</option>
-      <option value="parent">학부모·육아</option>
-      <option value="life">생활</option>
-    </select>
-  </div>
-  <div class="card">
-    <div class="card-title"><i class="bi bi-trophy"></i> TOP 20 인기 페이지</div>
-    <div id="pageLoading" class="loading">로딩 중...</div>
-    <table id="pageTable" style="display:none">
-      <thead><tr><th>#</th><th>페이지</th><th>도메인</th><th class="num">조회수</th></tr></thead>
-      <tbody id="pageBody"></tbody>
-    </table>
-  </div>
-</div>
-</div>
-
-<!-- Tab 2: 유입 경로 -->
-<div class="tab-pane" id="tab2">
-<div class="container">
-  <div class="filter-row">
-    <label>도메인 필터:</label>
-    <select id="refFilter" onchange="renderRefTypes()">
-      <option value="">전체</option>
-      <option value="main">메인</option>
-      <option value="tax">세금</option>
-      <option value="work">급여·노동</option>
-      <option value="tools">도구</option>
-      <option value="realestate">부동산</option>
-      <option value="money">금융·투자</option>
-      <option value="student">학생</option>
-      <option value="parent">학부모·육아</option>
-      <option value="life">생활</option>
-    </select>
-  </div>
-  <div class="card">
-    <div class="card-title"><i class="bi bi-signpost-split"></i> 유입 경로별 조회수</div>
-    <div id="refLoading" class="loading">로딩 중...</div>
-    <table id="refTable" style="display:none">
-      <thead><tr><th>유입 경로</th><th class="num">조회수</th><th class="num">비율</th><th style="width:160px">바</th></tr></thead>
-      <tbody id="refBody"></tbody>
-    </table>
-  </div>
-</div>
-</div>
-
-<!-- Tab 3: 실시간 -->
-<div class="tab-pane" id="tab3">
 <div class="container">
   <div class="card">
     <div class="card-title"><i class="bi bi-activity"></i> 최근 50건 실시간 로그</div>
@@ -188,8 +132,8 @@ select{border:1px solid #d1d5db;border-radius:6px;padding:5px 10px;font-size:.8r
 </div>
 </div>
 
-<!-- Tab 4: 사이트맵 -->
-<div class="tab-pane" id="tab4">
+<!-- Tab 2: 사이트맵 -->
+<div class="tab-pane" id="tab2">
 <div class="container">
   <div id="smLoading" class="loading">로딩 중...</div>
   <div id="smContent" style="display:none">
@@ -211,10 +155,9 @@ const REF_LABELS = {
   google:'구글검색', naver:'네이버검색', daum:'다음검색', bing:'빙검색',
   direct:'직접접속', twitter:'트위터/X', facebook:'페이스북',
   instagram:'인스타그램', youtube:'유튜브', perplexity:'퍼플렉시티',
-  chatgpt:'ChatGPT', other:'기타'
+  chatgpt:'ChatGPT', internal:'사이트 내부', other:'기타'
 };
 
-let allData = [];
 let rtData = [];
 
 function sbFetch(path, params) {
@@ -222,148 +165,51 @@ function sbFetch(path, params) {
   return fetch(url, { headers: HEADERS }).then(r => r.json());
 }
 
-function fmt(n) { return n.toLocaleString('ko-KR'); }
-function dateStr(d) {
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
-function timeStr(iso) {
-  const d = new Date(iso);
-  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0') + ':' + String(d.getSeconds()).padStart(2,'0');
-}
+function fmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+function esc(v) { return String(v == null ? '' : v).replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function kst(iso) { return new Date(iso).toLocaleString('ko-KR', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'}); }
+function rows(items, render, colspan) { return items.length ? items.map(render).join('') : `<tr><td colspan="${colspan}" class="loading">데이터 없음</td></tr>`; }
 
+async function loadStats() {
+  const period = document.querySelector('.segment.active').dataset.period;
+  const domain = document.getElementById('domainFilter').value || null;
+  const error = document.getElementById('statsError');
+  error.hidden = true; document.getElementById('statsLoading').style.display = '';
+  try {
+    const response = await fetch(SB + '/rest/v1/rpc/mycalc_stats', {method:'POST', headers:{...HEADERS,'Content-Type':'application/json'}, body:JSON.stringify({p_period:period,p_domain:domain})});
+    if (!response.ok) throw new Error('통계 요청에 실패했습니다.');
+    renderStats(await response.json());
+  } catch (e) { error.textContent = '기간별 통계를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.'; error.hidden = false; }
+  finally { document.getElementById('statsLoading').style.display = 'none'; }
+}
+function renderStats(data) {
+  const s = data.summary || {}, total = Number(data.range && data.range.total || 0); let series = data.series || [];
+  if (data.period === 'year') { const first = series.findIndex(x => Number(x.views) > 0); if (first > 0) series = series.slice(first); }
+  [['statToday',s.today],['statYesterday',s.yesterday],['statWeek',s.week],['statMonth',s.month],['statYear',s.year],['statTotal',s.total]].forEach(([id,v]) => document.getElementById(id).textContent = fmt(v));
+  document.getElementById('statsNote').textContent = `KST 기준 · 봇·테스트 접속 제외(제외 ${fmt(s.excluded)}건) · 방문자(UV)는 수집하지 않아 페이지뷰만 집계`;
+  const rangeFrom = data.range && data.range.from, rangeTo = data.range && data.range.to; const startDay = s.first_day && s.first_day > rangeFrom ? s.first_day : rangeFrom; const dayCount = rangeFrom && rangeTo ? Math.max(1, Math.round((Date.parse(rangeTo) - Date.parse(startDay)) / 86400000) + 1) : 1; const average = total / dayCount;
+  document.getElementById('rangeSummary').textContent = `${startDay || '-'} ~ ${rangeTo || '-'} · 구간 합계 ${fmt(total)} · 구간 일평균 ${average.toFixed(1)}`;
+  const max = Math.max(1, ...series.map(x => Number(x.views)));
+  document.getElementById('seriesChart').innerHTML = series.map((x,i) => { const v=Number(x.views), h=Math.max(3,Math.round(v/max*130)), show=data.period !== 'day' || i % 5 === 0 || i === series.length-1; return `<div class="bar-col" title="${esc(x.bucket)}: ${fmt(v)}회" style="--bar-h:${h}px"><div class="bar-val">${v ? fmt(v) : ''}</div><div class="bar" style="height:${h}px"></div><div class="bar-label">${show ? esc(x.label) : ''}</div></div>`; }).join('');
+  document.getElementById('pageBody').innerHTML = rows(data.top_pages || [], (x,i) => `<tr><td class="rank">${i+1}</td><td><div class="path-cell">${esc(x.path)}</div><div class="table-sub">${esc(x.title)}</div></td><td class="num">${fmt(x.views)}</td><td class="num">${total ? (x.views/total*100).toFixed(1) : '0.0'}%</td></tr>`,4);
+  document.getElementById('refBody').innerHTML = rows(data.referrers || [], x => { const pct=total ? x.views/total*100 : 0; return `<tr><td class="ref-name">${esc(REF_LABELS[x.ref_type] || x.ref_type)}</td><td class="num">${fmt(x.views)}</td><td class="num">${pct.toFixed(1)}%</td><td><div class="ref-bar"><div class="ref-bar-inner" style="width:${pct}%"></div></div></td></tr>`; },4);
+  document.getElementById('domainBody').innerHTML = rows(data.domains || [], x => `<tr><td><span class="domain-chip">${esc(x.domain)}</span></td><td class="num">${fmt(x.views)}</td><td class="num">${total ? (x.views/total*100).toFixed(1) : '0.0'}%</td></tr>`,3);
+  const events = data.events || [];
+  document.getElementById('eventsCard').hidden = !events.length;
+  document.getElementById('eventsBody').innerHTML = rows(events, x => `<tr><td>${esc(x.event)}</td><td class="num">${fmt(x.views)}</td></tr>`,2);
+}
+async function loadRealtime() {
+  try { rtData = await sbFetch('mycalc_page_views', 'select=created_at,page_path,page_title,subdomain,ref_type&order=created_at.desc&limit=50'); renderRealtime(); }
+  catch(e) { document.getElementById('rtLoading').textContent = '실시간 로그를 불러오지 못했습니다.'; }
+}
 async function loadAll() {
   document.getElementById('lastUpdated').textContent = '로딩 중...';
-  try {
-    // Fetch main data (all records, large limit)
-    const [main, rt] = await Promise.all([
-      sbFetch('mycalc_page_views', 'select=page_path,page_title,subdomain,ref_type,created_at&order=created_at.desc&limit=50000'),
-      sbFetch('mycalc_page_views', 'select=created_at,page_path,page_title,subdomain,ref_type&order=created_at.desc&limit=50')
-    ]);
-    allData = Array.isArray(main) ? main : [];
-    rtData = Array.isArray(rt) ? rt : [];
-    renderOverview();
-    renderTopPages();
-    renderRefTypes();
-    renderRealtime();
-    const now = new Date();
-    document.getElementById('lastUpdated').textContent = '업데이트: ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
-  } catch(e) {
-    document.getElementById('lastUpdated').textContent = '오류 발생';
-    console.error(e);
-  }
+  await Promise.all([loadStats(), loadRealtime()]);
+  document.getElementById('lastUpdated').textContent = '업데이트: ' + new Date().toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'});
 }
-
-function renderOverview() {
-  const now = new Date();
-  const todayStr = dateStr(now);
-  const yd = new Date(now); yd.setDate(yd.getDate()-1);
-  const ydStr = dateStr(yd);
-  const week7 = new Date(now); week7.setDate(week7.getDate()-7);
-
-  let total=0, today=0, yesterday=0, week=0;
-  const domainCounts = {};
-  const dayCounts = {};
-
-  allData.forEach(r => {
-    total++;
-    const d = r.created_at ? r.created_at.slice(0,10) : '';
-    if (d === todayStr) today++;
-    if (d === ydStr) yesterday++;
-    const rd = r.created_at ? new Date(r.created_at) : null;
-    if (rd && rd >= week7) week++;
-    const sub = r.subdomain || 'other';
-    domainCounts[sub] = (domainCounts[sub]||0) + 1;
-    if (d) dayCounts[d] = (dayCounts[d]||0) + 1;
-  });
-
-  document.getElementById('statTotal').textContent = fmt(total);
-  document.getElementById('statToday').textContent = fmt(today);
-  document.getElementById('statTodayDate').textContent = todayStr;
-  document.getElementById('statYesterday').textContent = fmt(yesterday);
-  document.getElementById('statWeek').textContent = fmt(week);
-
-  // 7-day chart
-  const days = [];
-  for (let i=6; i>=0; i--) {
-    const d = new Date(now); d.setDate(d.getDate()-i);
-    days.push({date: dateStr(d), label: (d.getMonth()+1)+'/'+(d.getDate())});
-  }
-  const maxDay = Math.max(1, ...days.map(d => dayCounts[d.date]||0));
-  const chartHtml = days.map(d => {
-    const v = dayCounts[d.date]||0;
-    const h = Math.max(4, Math.round((v/maxDay)*72));
-    return `<div class="bar-col">
-      <div class="bar-val">${v||''}</div>
-      <div class="bar" style="height:${h}px"></div>
-      <div class="bar-label">${d.label}</div>
-    </div>`;
-  }).join('');
-  document.getElementById('dayChart').innerHTML = '<div class="bar-wrap" style="height:80px;display:flex;align-items:flex-end;gap:6px;padding:0">' + chartHtml + '</div>';
-
-  // Domain table
-  const domOrder = ['tax','work','tools','realestate','money','student','parent','life','main'];
-  const domLabels = {tax:'세금',work:'급여·노동',tools:'도구',realestate:'부동산',money:'금융·투자',student:'학생',parent:'학부모·육아',life:'생활',main:'메인'};
-  const rows = domOrder.map(d => {
-    const c = domainCounts[d]||0;
-    const pct = total > 0 ? ((c/total)*100).toFixed(1) : '0.0';
-    return `<tr><td><span class="domain-chip">${domLabels[d]||d}</span></td><td class="num">${fmt(c)}</td><td class="num">${pct}%</td></tr>`;
-  }).join('');
-  document.getElementById('domainBody').innerHTML = rows;
-  document.getElementById('domainLoading').style.display = 'none';
-  document.getElementById('domainTable').style.display = '';
-}
-
-function renderTopPages() {
-  const filter = document.getElementById('pageFilter').value;
-  const counts = {};
-  const titles = {};
-  allData.filter(r => !filter || r.subdomain === filter).forEach(r => {
-    const p = r.page_path||'/';
-    counts[p] = (counts[p]||0) + 1;
-    if (!titles[p] && r.page_title) titles[p] = r.page_title;
-  });
-  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,20);
-  const rows = sorted.map(([path, cnt], i) => {
-    const sub = (path.replace(/^\//,'').split('/')[0])||'main';
-    const title = (titles[path]||path).replace(/</g,'&lt;');
-    return `<tr><td class="rank">${i+1}</td><td><div style="font-size:.78rem;color:#64748b;font-family:monospace">${path}</div><div style="font-size:.82rem;font-weight:600">${title}</div></td><td><span class="domain-chip">${sub}</span></td><td class="num">${fmt(cnt)}</td></tr>`;
-  }).join('') || '<tr><td colspan="4" class="loading">데이터 없음</td></tr>';
-  document.getElementById('pageBody').innerHTML = rows;
-  document.getElementById('pageLoading').style.display = 'none';
-  document.getElementById('pageTable').style.display = '';
-}
-
-function renderRefTypes() {
-  const filter = document.getElementById('refFilter').value;
-  const counts = {};
-  let total = 0;
-  allData.filter(r => !filter || r.subdomain === filter).forEach(r => {
-    const rt = r.ref_type||'direct';
-    counts[rt] = (counts[rt]||0) + 1;
-    total++;
-  });
-  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-  const maxVal = Math.max(1, ...sorted.map(e=>e[1]));
-  const rows = sorted.map(([rt, cnt]) => {
-    const pct = total > 0 ? ((cnt/total)*100).toFixed(1) : '0.0';
-    const barW = Math.round((cnt/maxVal)*100);
-    const label = REF_LABELS[rt]||rt;
-    return `<tr><td><i class="bi bi-arrow-right-circle me-1" style="color:#3b82f6"></i>${label}</td><td class="num">${fmt(cnt)}</td><td class="num">${pct}%</td><td><div class="ref-bar"><div class="ref-bar-inner" style="width:${barW}%"></div></div></td></tr>`;
-  }).join('') || '<tr><td colspan="4" class="loading">데이터 없음</td></tr>';
-  document.getElementById('refBody').innerHTML = rows;
-  document.getElementById('refLoading').style.display = 'none';
-  document.getElementById('refTable').style.display = '';
-}
-
 function renderRealtime() {
   const rows = rtData.map(r => {
-    const t = r.created_at ? timeStr(r.created_at) : '-';
-    const date = r.created_at ? r.created_at.slice(0,10) : '';
-    const path = (r.page_path||'/').replace(/</g,'&lt;');
-    const title = (r.page_title||'').replace(/</g,'&lt;');
-    const sub = r.subdomain||'-';
-    const rt = REF_LABELS[r.ref_type||'direct']||r.ref_type||'-';
-    return `<tr><td class="realtime-time">${date}<br>${t}</td><td><div class="path-cell">${path}</div><div style="font-size:.78rem;color:#475569">${title}</div></td><td><span class="domain-chip">${sub}</span></td><td style="font-size:.78rem">${rt}</td></tr>`;
+    return `<tr><td class="realtime-time">${r.created_at ? kst(r.created_at) : '-'}</td><td><div class="path-cell">${esc(r.page_path||'/')}</div><div style="font-size:.78rem;color:#475569">${esc(r.page_title)}</div></td><td><span class="domain-chip">${esc(r.subdomain||'-')}</span></td><td style="font-size:.78rem">${esc(REF_LABELS[r.ref_type||'direct']||r.ref_type||'-')}</td></tr>`;
   }).join('') || '<tr><td colspan="4" class="loading">데이터 없음</td></tr>';
   document.getElementById('rtBody').innerHTML = rows;
   document.getElementById('rtLoading').style.display = 'none';
@@ -374,6 +220,8 @@ function switchTab(n) {
   document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===n));
   document.querySelectorAll('.tab-pane').forEach((p,i) => p.classList.toggle('active', i===n));
 }
+document.querySelectorAll('.segment').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.segment').forEach(x => x.classList.toggle('active', x === btn)); loadStats(); }));
+document.getElementById('domainFilter').addEventListener('change', loadStats);
 
 const SM_MAP = {
   '/':                                    ['마이캘크 홈','세금·급여·부동산·금융·생활 계산기 포털'],
