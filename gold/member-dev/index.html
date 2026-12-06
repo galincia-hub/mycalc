@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 회원 연동 개발 현황 | 금값 도우미 (내부용)</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<!-- 내부 개발 현황 페이지. 병합 전에 반드시 삭제해야 함 (member-dev page must be removed before merge). -->
+<script>
+  // 안전장치: 운영 도메인에서 열리면 내용을 숨기고 금값 도우미 홈으로 보낸다.
+  if (/(^|\.)mycalc\.co\.kr$/.test(location.hostname)) { location.replace('/gold/'); }
+</script>
+<link rel="stylesheet" href="/gold/assets/gold.css">
+<style>
+.dev-list{list-style:none;margin:0;padding:0}
+.dev-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dev-list li:last-child{border-bottom:0}
+.dev-list .t{font-weight:600}
+.dev-list .d{display:block;color:var(--secondary);font-size:13px;font-weight:400;margin-top:2px}
+.st{flex:none;font-size:13px;font-weight:700;padding:4px 10px;border-radius:var(--radius-chip)}
+.st-wait{background:var(--neutral);color:var(--muted)}
+.st-doing{background:var(--gold-wash);color:var(--gold-dark)}
+.st-done{background:var(--status-wash);color:var(--status-green)}
+.dev-links a{display:block;padding:12px 14px;margin-top:8px;border:1px solid var(--gold-light);border-radius:var(--radius-button);color:var(--gold-dark);font-weight:600;text-decoration:none}
+.dev-warn{background:var(--positive-wash);color:var(--positive);border-radius:var(--radius-button);padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body data-page="member-dev">
+<div class="gold-app">
+<header class="app-header">
+<a class="brand" href="/gold/">금값 도우미</a>
+<span class="micro">내부 미리보기</span>
+</header>
+<main class="app-main">
+<div class="page-intro">
+<h1>2차 회원 연동 개발 현황</h1>
+<p class="muted">마지막 갱신: <strong data-updated>2026-11-29 19:31 (한국 시간)</strong></p>
+<p class="dev-warn">미리보기 전용 페이지예요. 운영 사이트에는 배포하지 않고, 병합 전에 삭제해요.</p>
+</div>
+
+<section class="card">
+<div class="section-heading"><h2>진행 상태</h2><small class="count">9 / 10 완료</small></div>
+<ul class="dev-list">
+<li><span class="t">공통 회원 모듈<span class="d">가입·로그인·비밀번호 재설정 (/shared/auth/)</span></span><span class="st st-done">완료</span></li>
+<li><span class="t">DB 테이블·보안<span class="d">profiles, gold_holdings, 본인 데이터만 보이게(RLS)</span></span><span class="st st-done">완료</span></li>
+<li><span class="t">첫 로그인 이전 안내<span class="d">옮기기 / 나중에 / 옮기지 않기</span></span><span class="st st-done">완료</span></li>
+<li><span class="t">일괄 업로드·중복 방지<span class="d">한 번에 올리고, 항목 고유 번호로 중복 차단</span></span><span class="st st-done">완료</span></li>
+<li><span class="t">서버 우선 충돌 처리<span class="d">이미 있는 항목은 서버 쪽 유지, "N개 옮김, M개 이미 있음"</span></span><span class="st st-done">완료</span></li>
+<li><span class="t">브라우저 사본 30일<span class="d">이전 후 30일 보관 뒤 자동 삭제</span></span><span class="st st-done">완료</span></li>
+<li><span class="t">구글 로그인<span class="d">코드 완료 · 이사님 구글 클라우드 키 연결 대기 (지금은 "준비 중" 표시)</span></span><span class="st st-doing">진행</span></li>
+<li><span class="t">검수<span class="d">미리보기 자동 검수 27/27 통과, 금 페이지 13곳 오류 없음, 테스트 계정 삭제 완료</span></span><span class="st st-done">완료</span></li>
+<li><span class="t">과거 시세 비교·산 시기 대비 (11/30 추가)<span class="d">내 금 보관함: 3·6개월·1년 전(KRX 일별 종가)과 3·5·10년 전(연말 기준) 시세로 총 평가액 비교 · 항목별 산 시기(연도) 입력 → 그 해 말 대비 상승액·상승률·연평균 상승률 · 1990~2013년은 국제 금값×환율 추정치</span></span><span class="st st-done">완료</span></li>
+<li><span class="t">저장한 금 가격 변화 그래프 (11/30 추가)<span class="d">산 시기를 넣은 항목마다 산 해 말→지금 연말 기준 그래프(펼쳐 보기) · 합계 그래프는 가장 이른 산 해부터, 각 항목은 자기 산 해부터 더함 · 탭하면 연도·금액 표시</span></span><span class="st st-done">완료</span></li>
+</ul>
+</section>
+
+<section class="card dev-links">
+<h2>미리보기에서 써 보기</h2>
+<a href="/gold/my-gold/">내 금 보관함 (로그인 / 가입 버튼 추가, 비로그인은 1차 그대로)</a>
+<a href="/shared/auth/reset/">새 비밀번호 정하기 화면 (재설정 메일 링크로 열림)</a>
+<a href="/gold/">금값 도우미 홈</a>
+<p class="micro" style="margin-top:10px">회원 가입 메일 테스트는 수파베이스 기본 메일 제한(팀원 주소만, 시간당 약 2통) 때문에 팀원 주소로만 가능해요.</p>
+</section>
+
+<section class="card">
+<h2>남은 일</h2>
+<p class="micro">개발팀 = 우리가 할 수 있음 · 이사님 = 이사님 계정·승인 필요</p>
+<ul class="dev-list">
+<li><span class="t">돌아올 주소 허용 목록<span class="d">https://mycalc.co.kr/** · https://**--mycalckr.netlify.app/** 추가 (별도 작업 진행 중)</span></span><span class="st st-doing">개발팀</span></li>
+<li><span class="t">사이트 주소(Site URL) 확인<span class="d">허용 목록에 없는 주소로 오면 확인·재설정 링크가 Site URL로 감. 바꾸지 않고 값만 확인</span></span><span class="st st-wait">개발팀</span></li>
+<li><span class="t">메일 템플릿 링크 확인<span class="d">{{ .ConfirmationURL }}이면 그대로 OK. {{ .SiteURL }}로 고쳐져 있으면 미리보기 링크가 운영으로 감</span></span><span class="st st-wait">개발팀</span></li>
+<li><span class="t">메일 서버(SMTP)<span class="d">기본 메일은 팀원 주소만·시간당 2통. 발송 서비스 가입과 mycalc.co.kr DNS(SPF·DKIM) 추가</span></span><span class="st st-wait">이사님</span></li>
+<li><span class="t">발송 한도<span class="d">SMTP 연결 직후 시간당 30통. 필요하면 Rate Limits에서 조정</span></span><span class="st st-wait">개발팀</span></li>
+<li><span class="t">구글 로그인 키<span class="d">구글 클라우드 클라이언트 만들기 → Supabase에 입력. 버튼은 자동 전환(코드 변경 없음)</span></span><span class="st st-wait">이사님</span></li>
+<li><span class="t">개인정보 처리 안내<span class="d">초안은 개발팀, 공개 승인은 이사님</span></span><span class="st st-wait">이사님</span></li>
+<li><span class="t">member-dev 페이지 삭제<span class="d">병합 직전</span></span><span class="st st-wait">개발팀</span></li>
+</ul>
+</section>
+</main>
+</div>
+</body>
+</html>

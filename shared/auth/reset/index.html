@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새 비밀번호 정하기 | 마이캘크</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/gold/assets/gold.css">
+<script defer src="/shared/auth/auth.js"></script>
+</head>
+<body data-page="auth-reset">
+<div class="gold-app">
+<header class="app-header"><a class="brand" href="/gold/">금값 도우미</a></header>
+<main class="app-main">
+<div class="page-intro"><h1>새 비밀번호 정하기</h1><p class="muted">메일로 받은 링크로 들어오셨다면 새 비밀번호를 정해 주세요.</p></div>
+<section class="card auth-card">
+<form class="auth-form" data-reset-form novalidate hidden>
+<label class="field-label" for="new-pw">새 비밀번호 (8자 이상)</label>
+<input id="new-pw" name="password" type="password" autocomplete="new-password" minlength="8" required>
+<label class="field-label" for="new-pw2">한 번 더 입력</label>
+<input id="new-pw2" name="password2" type="password" autocomplete="new-password" minlength="8" required>
+<button class="primary-button" type="submit">비밀번호 바꾸기</button>
+</form>
+<p class="auth-msg" data-reset-msg role="status" aria-live="polite">링크를 확인하는 중이에요…</p>
+<a class="auth-link" data-reset-back href="/gold/my-gold/">돌아가기</a>
+</section>
+</main>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.querySelector('[data-reset-form]'), msg = document.querySelector('[data-reset-msg]');
+  var next = new URLSearchParams(location.search).get('next') || '/gold/my-gold/';
+  if (!/^\/[a-z0-9\/_-]*$/i.test(next)) next = '/gold/my-gold/';
+  document.querySelector('[data-reset-back]').href = next;
+  var hashErr = /error_description=([^&]+)/.exec(location.hash);
+  MyCalcAuth.init({serviceName: '마이캘크', redirectTo: location.origin + next}).then(function (api) {
+    var ready = false;
+    function open() { ready = true; form.hidden = false; msg.textContent = ''; }
+    api.onChange(function (event, session) { if (event === 'PASSWORD_RECOVERY' || (session && !ready)) open(); });
+    setTimeout(function () {
+      if (ready) return;
+      api.session().then(function (s) {
+        if (s) open();
+        else msg.textContent = hashErr ? '링크가 만료됐거나 이미 사용됐어요. 비밀번호 재설정을 다시 요청해 주세요.' : '재설정 링크로 들어와야 바꿀 수 있어요. 로그인 화면에서 "비밀번호를 잊으셨나요?"를 눌러 주세요.';
+      });
+    }, 800);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var a = form.elements.password.value, b = form.elements.password2.value;
+      if (a.length < 8) { msg.textContent = '비밀번호는 8자 이상이에요.'; return; }
+      if (a !== b) { msg.textContent = '두 비밀번호가 달라요.'; return; }
+      api.updatePassword(a).then(function () {
+        form.hidden = true; msg.textContent = '비밀번호를 바꿨어요. 잠시 뒤 돌아가요.';
+        setTimeout(function () { location.href = next; }, 1500);
+      }).catch(function (err) { msg.textContent = err.message; });
+    });
+  }).catch(function () { msg.textContent = '회원 기능을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.'; });
+});
+</script>
+</body>
+</html>
