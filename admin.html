@@ -67,6 +67,22 @@ select{border:1px solid #d1d5db;border-radius:6px;padding:5px 10px;font-size:.8r
 .last-updated{font-size:.72rem;color:rgba(255,255,255,.4);margin-left:8px}
 .period-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}.segments{display:flex;border:1px solid #cbd5e1;border-radius:7px;overflow:hidden}.segment{border:0;border-right:1px solid #cbd5e1;background:#fff;color:#475569;padding:7px 11px;cursor:pointer;font-size:.8rem}.segment:last-child{border-right:0}.segment.active{background:#2563eb;color:#fff;font-weight:700}.stats-note,.range-summary{font-size:.75rem;color:#64748b;margin:-8px 0 16px}.error-message{color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:7px;padding:10px 12px;margin-bottom:12px}.wide-table{overflow:hidden}.chart-card{overflow:hidden}.bar-wrap.period-bars{height:170px;gap:3px;padding-top:20px}.period-bars .bar-col{min-width:0;position:relative}.period-bars .bar{min-width:3px}.period-bars .bar-label{overflow:hidden;max-width:100%}.period-bars .bar-val{position:absolute;bottom:calc(var(--bar-h) + 3px);font-size:.62rem}.ref-name{min-width:100px}.table-title{font-weight:600;font-size:.82rem}.table-sub{font-size:.74rem;color:#64748b;margin-top:2px}
 @media(max-width:768px){header{padding:8px 12px;gap:7px;flex-wrap:wrap}header>div{margin-left:0!important;flex-wrap:wrap}.refresh-btn{white-space:nowrap}.header-sub,.last-updated{display:none}.refresh-btn{padding:5px 8px}.tabs-wrap{padding:0;overflow:hidden}.tab-btn{flex:1;padding:10px 5px;font-size:.76rem}.container{padding:14px 10px}.stat-grid{gap:8px}.stat-card{padding:12px}.stat-value{font-size:1.25rem}.period-controls{align-items:stretch}.segments{width:100%}.segment{flex:1;padding:7px 3px}.period-controls select{width:100%}.wide-table{overflow:hidden}th,td{padding:7px 5px}.path-cell{max-width:130px}.period-bars .bar-label{font-size:.58rem}.chart-card{padding:12px}.ref-name{min-width:0}}
+#tab3 .card-title{margin:0 0 12px;color:#475569}
+.visit-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.visit-pair>*{min-width:0}
+.visit-note{color:#64748b;font-size:.8rem;margin:8px 0}
+.visit-subtitle{font-size:.84rem;margin:16px 0 6px}
+.visit-stat{display:flex;align-items:baseline;justify-content:space-between;gap:5px;font-size:.78rem;color:#475569}
+.visit-stat strong{color:#1e293b;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.visit-table{table-layout:fixed}
+.visit-table th,.visit-table td{white-space:normal;overflow-wrap:anywhere}
+.visit-table th:first-child{width:23%}
+.visit-table th:first-child:nth-last-child(2){width:65%}
+#visitEvents .visit-table th:first-child:nth-last-child(5){width:31%}
+.visit-table th:not(:first-child){text-align:right}
+.visit-search-bars{height:72px;margin:4px 0 10px}
+.visit-search-bars .bar{min-height:0}
+@media(max-width:768px){.visit-pair{grid-template-columns:minmax(0,1fr);gap:0}.visit-table{font-size:.73rem}.visit-table th:first-child{width:20%}}
 </style>
 </head>
 <body>
@@ -87,6 +103,7 @@ select{border:1px solid #d1d5db;border-radius:6px;padding:5px 10px;font-size:.8r
   <button class="tab-btn active" onclick="switchTab(0)"><i class="bi bi-bar-chart-fill me-1"></i>기간별 통계</button>
   <button class="tab-btn" onclick="switchTab(1)"><i class="bi bi-activity me-1"></i>실시간</button>
   <button class="tab-btn" onclick="switchTab(2);loadSitemap()"><i class="bi bi-diagram-3 me-1"></i>사이트맵</button>
+  <button class="tab-btn" onclick="openVisitAnalysis()"><i class="bi bi-people me-1"></i>방문 분석</button>
 </div>
 
 <!-- Tab 0: 기간별 통계 -->
@@ -146,6 +163,40 @@ select{border:1px solid #d1d5db;border-radius:6px;padding:5px 10px;font-size:.8r
 </div>
 </div>
 
+<div class="tab-pane" id="tab3">
+<div class="container">
+  <div class="period-controls">
+    <div class="segments" id="visitPeriods" role="group" aria-label="방문 집계 기간">
+      <button class="segment active" data-period="day" aria-pressed="true">일별</button>
+      <button class="segment" data-period="week" aria-pressed="false">주별</button>
+      <button class="segment" data-period="month" aria-pressed="false">월별</button>
+      <button class="segment" data-period="year" aria-pressed="false">연간</button>
+    </div>
+    <select id="visitHost" aria-label="방문 호스트">
+      <option value="canonical">정식 주소</option>
+      <option value="preview">미리보기</option>
+      <option value="all" selected>전체 (과거 포함)</option>
+    </select>
+  </div>
+  <div id="visitStats" aria-live="polite"></div>
+  <div class="card">
+    <h2 class="card-title">월별 검색 유입</h2>
+    <p class="visit-note">최근 12개월 · 전체 호스트 · 검색 사이트에서 들어온 페이지 조회수</p>
+    <div id="visitSearch" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h2 class="card-title">계산기별 이용</h2>
+    <p class="visit-note">전체 호스트 · 계산 실행과 CTA는 탭 세션에서 페이지별 1회 집계</p>
+    <div id="visitEvents" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h2 class="card-title">검색어 · Search Console 및 Bing</h2>
+    <p>연동 준비 중</p>
+    <p class="visit-note">검색어별 노출수, 클릭수, 평균 검색 순위를 확인할 수 있도록 준비하고 있습니다.</p>
+  </div>
+</div>
+</div>
+
 <script>
 const SB = 'https://wblffwhxaqxtqjccmwig.supabase.co';
 const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndibGZmd2h4YXF4dHFqY2Ntd2lnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc4OTQzMDcsImV4cCI6MjA5MzQ3MDMwN30.9uGXG1zw3bF5ojMcfQnPr8zsirn3WejIjK60XOZfAcg';
@@ -171,7 +222,7 @@ function kst(iso) { return new Date(iso).toLocaleString('ko-KR', {timeZone:'Asia
 function rows(items, render, colspan) { return items.length ? items.map(render).join('') : `<tr><td colspan="${colspan}" class="loading">데이터 없음</td></tr>`; }
 
 async function loadStats() {
-  const period = document.querySelector('.segment.active').dataset.period;
+  const period = document.querySelector('#tab0 .segment.active').dataset.period;
   const domain = document.getElementById('domainFilter').value || null;
   const error = document.getElementById('statsError');
   error.hidden = true; document.getElementById('statsLoading').style.display = '';
@@ -220,7 +271,7 @@ function switchTab(n) {
   document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===n));
   document.querySelectorAll('.tab-pane').forEach((p,i) => p.classList.toggle('active', i===n));
 }
-document.querySelectorAll('.segment').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.segment').forEach(x => x.classList.toggle('active', x === btn)); loadStats(); }));
+document.querySelectorAll('#tab0 .segment').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('#tab0 .segment').forEach(x => x.classList.toggle('active', x === btn)); loadStats(); }));
 document.getElementById('domainFilter').addEventListener('change', loadStats);
 
 const SM_MAP = {
@@ -391,6 +442,132 @@ async function loadSitemap() {
     document.getElementById('smLoading').textContent = 'sitemap.xml 로드 실패: ' + e.message;
   }
 }
+
+const visitPeriods = document.getElementById('visitPeriods');
+const visitHost = document.getElementById('visitHost');
+let visitPeriod = 'day';
+let visitOpened = false;
+const visitRequests = {};
+
+function visitTable(headers, data, empty = '데이터 없음') {
+  if (!data.length) return `<p class="visit-note">${esc(empty)}</p>`;
+  return `<table class="visit-table"><thead><tr>${headers.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${data.map(row => `<tr>${row.map((value, i) => `<td class="${i ? 'num' : ''}">${esc(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+function visitNumber(value) { return value == null ? '—' : fmt(value); }
+function visitPercent(value) { return value == null ? '—' : `${(Number(value) * 100).toFixed(1)}%`; }
+
+function renderVisitStats(data) {
+  const labels = {today:'오늘', yesterday:'어제', last7:'최근 7일', last30:'최근 30일'};
+  const hostLabels = {canonical:'정식 주소', preview:'미리보기', unknown:'알 수 없음 (과거)'};
+  const kindLabels = {new:'신규', return:'재방문', unknown:'미기록'};
+  const host = data.host_split;
+  const tracked = data.tracking_since && /^(\d{4})-(\d{2})-(\d{2})$/.exec(data.tracking_since);
+  const since = tracked
+    ? `${tracked[1]}년 ${Number(tracked[2])}월 ${Number(tracked[3])}일부터 순방문·세션 집계`
+    : '순방문·세션 수집 기록이 아직 없습니다.';
+  const summary = Object.entries(labels).map(([key, label]) => {
+    const {views, visitors, sessions} = data.summary[key] || {};
+    return `<div class="stat-card"><div class="stat-label">${label}</div>
+      <div class="visit-stat"><span>순방문</span><strong>${visitNumber(visitors)}</strong></div>
+      <div class="visit-stat"><span>세션</span><strong>${visitNumber(sessions)}</strong></div>
+      <div class="visit-stat"><span>조회수</span><strong>${visitNumber(views)}</strong></div></div>`;
+  }).join('');
+  const totals = data.series.some(x => Number(x.views) > 0);
+  return `<div class="stat-grid">${summary}</div>
+    <p class="stats-note">${esc(since)} · KST 기준 · 여러 날의 순방문은 일별 순방문 합계</p>
+    <div class="card"><h2 class="card-title">방문 추이</h2>
+      ${visitTable(['기간', '조회수', data.period === 'day' ? '순방문' : '일별 순방문 합계', '세션'],
+        totals ? data.series.map(x => [x.label, fmt(x.views), visitNumber(x.visitors), visitNumber(x.sessions)]) : [], '선택한 기간과 호스트의 방문 기록이 없습니다.')}
+    </div>
+    <div class="visit-pair">
+      <div class="card"><h2 class="card-title">호스트 구분</h2>
+        ${visitTable(['구분', '조회수'], host.classes.map(x => [hostLabels[x.host_class] || x.host_class, fmt(x.views)]))}
+        <h3 class="visit-subtitle">호스트명 상위 10개</h3>
+        ${visitTable(['호스트명','조회수'], host.hosts.map(x => [x.hostname, fmt(x.views)]))}
+      </div>
+      <div class="card"><h2 class="card-title">신규·재방문</h2>
+        ${visitTable(['방문 구분','건수','비율'], data.visit_kind.map(x => [kindLabels[x.kind] || x.kind, fmt(x.views), visitPercent(x.ratio)]))}
+      </div>
+    </div>
+    <div class="card"><h2 class="card-title">UTM 유입</h2>
+      ${data.utm.total ? `<p class="visit-note">전체 ${fmt(data.utm.total)}건 · 상위 20개 조합</p>` : ''}
+      ${visitTable(['Source','Medium','Campaign','Content','건수'], data.utm.top.map(x => [x.source || '—', x.medium || '—', x.campaign || '—', x.content || '—', fmt(x.views)]), '아직 UTM 방문 없음')}
+    </div>`;
+}
+
+function renderVisitSearch(data) {
+  const cols = ['google','naver','daum','bing','search','views'];
+  return [['all','전체 사이트'], ['naesin','내신 계산기']].map(([key, label]) => {
+    const monthly = data[key];
+    const max = Math.max(1, ...monthly.map(row => Number(row.search)));
+    const bars = monthly.map(row => {
+      const height = Math.round(Number(row.search) / max * 64);
+      return `<div class="bar-col" title="${esc(row.month)} 검색 ${fmt(row.search)}건"><div class="bar" style="height:${height}px"></div></div>`;
+    }).join('');
+    const populated = monthly.some(row => Number(row.views) > 0);
+    return `<h3 class="visit-subtitle">${label}</h3>
+      ${populated ? `<div class="bar-wrap visit-search-bars" aria-hidden="true">${bars}</div>` : ''}
+      ${visitTable(['월','구글','네이버','다음','빙','검색 합계','전체 조회'], populated ? monthly.map(row => [
+        String(row.month).slice(0, 7), ...cols.map(col => fmt(row[col]))
+      ]) : [])}`;
+  }).join('');
+}
+
+function renderVisitEvents(data) {
+  return visitTable(['계산기','조회수','계산 실행','실행률','CTA 클릭'], data.calculators.map(x => [
+    x.calc_path, fmt(x.views), fmt(x.runs), visitPercent(x.run_rate), fmt(x.cta)
+  ]), '아직 계산기 이용 기록이 없습니다.') + `<h3 class="visit-subtitle">금값 도우미 이벤트</h3>` +
+    visitTable(['이벤트', '건수'], data.other_events.map(x => [x.event_name, fmt(x.views)]));
+}
+
+async function requestVisitData(id, name, params, expected, render) {
+  const ticket = Symbol();
+  visitRequests[id] = ticket;
+  const target = document.getElementById(id);
+  target.innerHTML = '<div class="loading">불러오는 중…</div>';
+  target.setAttribute('aria-busy', 'true');
+  try {
+    const data = await sbFetch('rpc/' + name, new URLSearchParams(params).toString());
+    if (!data || !data[expected]) throw new Error('통계 응답 오류');
+    if (visitRequests[id] === ticket) target.innerHTML = render(data);
+  } catch (_) {
+    if (visitRequests[id] !== ticket) return;
+    target.innerHTML = '<div class="error-message" role="alert">데이터를 불러오지 못했습니다. <button class="segment" type="button">다시 시도</button></div>';
+    target.querySelector('button').addEventListener('click', () => {
+      requestVisitData(id, name, params, expected, render);
+    });
+  } finally {
+    if (visitRequests[id] === ticket) target.removeAttribute('aria-busy');
+  }
+}
+
+function loadVisitStats() {
+  requestVisitData('visitStats', 'mycalc_visit_stats', {p_period:visitPeriod, p_host:visitHost.value}, 'series', renderVisitStats);
+}
+function loadVisitEvents() {
+  requestVisitData('visitEvents', 'mycalc_event_stats', {p_period:visitPeriod}, 'calculators', renderVisitEvents);
+}
+function openVisitAnalysis() {
+  switchTab(3);
+  if (visitOpened) return;
+  visitOpened = true;
+  loadVisitStats();
+  loadVisitEvents();
+  requestVisitData('visitSearch', 'mycalc_search_trend', {p_months:12}, 'all', renderVisitSearch);
+}
+visitPeriods.querySelectorAll('.segment').forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.period === visitPeriod) return;
+  visitPeriod = button.dataset.period;
+  visitPeriods.querySelectorAll('.segment').forEach(segment => {
+    segment.classList.toggle('active', segment === button);
+    segment.setAttribute('aria-pressed', String(segment === button));
+  });
+  loadVisitStats();
+  loadVisitEvents();
+}));
+visitHost.addEventListener('change', loadVisitStats);
 
 // 초기 로드
 loadAll();
