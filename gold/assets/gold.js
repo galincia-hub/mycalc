@@ -223,7 +223,8 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* 방문 통계(gold 전용 비식별): 기존 /counter.html 의 mycalc_page_views 수집 방식을 재사용한다.
-   - 전송 값: page_path(쿼리·해시 제외), 제목, 'gold', 허용 분류값(ref_type). referrer 전체·user agent·입력값·금액은 전송하지 않는다.
+   - 전송 값: hostname, page_path(쿼리·해시 제외), page_title, subdomain='gold', ref_type, visit_kind(저장소 접근 가능 시).
+     page_view에만 허용된 utm_source/utm_medium/utm_campaign/utm_content를 추가한다. referrer와 user_agent는 빈 값이며 입력값·금액은 전송하지 않는다.
    - 접속 정보(주소·키)는 새 파일에 복제하지 않고 기존 counter.html 에서 실행 시 읽는다.
    - 이벤트는 새 테이블·컬럼 없이 같은 행 형식으로 저장한다: page_path=/gold/_event/<이벤트명>, page_title=<이벤트명>.
      저장 대상: interest 의 portfolio_cta_view/click, result_view, related_click (세션당 이벤트별 1회, component 값은 보내지 않음). navigation 링크는 저장하지 않는다.
@@ -235,11 +236,14 @@ const GoldStats = (() => {
   if (GOLD_CONFIG.emailEnabled) return none;
   const BOT = /bot|crawler|spider|crawling|googlebot|bingbot|yandexbot|baiduspider|slurp|duckduckbot|facebookexternalhit|ia_archiver|msnbot|scrapy|applebot|semrushbot|ahrefsbot|petalbot|bytespider/i;
   if (BOT.test(navigator.userAgent) || navigator.webdriver) return none;
-  const path = location.pathname.replace(/index\.html$/, '');
+  const pathname = location.pathname;
+  const path = pathname.replace(/index\.html$/, '');
   if (!/^\/gold\/(?:[a-z0-9-]+\/)?$/.test(path)) return none;
+  const query = new URLSearchParams(location.search);
   let testMode = false;
-  try { testMode = new URLSearchParams(location.search).get('goldtest') === '1' || !!localStorage.getItem('goldtest'); } catch (_) {}
+  try { testMode = query.get('goldtest') === '1' || !!localStorage.getItem('goldtest'); } catch (_) {}
   const keyPrefix = testMode ? 'gold:stat:test:' : 'gold:stat:';
+  const utmKey = testMode ? 'mc_test_utm_page' : 'mc_utm_page';
   const stored = new Set(['result_view', 'related_click', 'portfolio_cta_view', 'portfolio_cta_click']);
   function refType() {
     let host = '';
@@ -252,24 +256,31 @@ const GoldStats = (() => {
     if (/(^|\.)bing\.com$/.test(host)) return 'bing';
     return 'other';
   }
-  const type = refType();
+  const context = {hostname: location.hostname, subdomain: 'gold', ref_type: refType(), referrer: '', user_agent: ''};
+  try {
+    context.visit_kind = localStorage.getItem('mc_seen') === '1' ? 'return' : 'new';
+    localStorage.setItem('mc_seen', '1');
+  } catch (_) {
+    delete context.visit_kind;
+  }
   let config;
   function getConfig() {
-    return config || (config = fetch('/counter.html', {credentials: 'omit'}).then(r => r.ok ? r.text() : '').then(text => ({
+    return config || (config = fetch('/counter.html', {credentials: 'omit', referrerPolicy: 'no-referrer'}).then(r => r.ok ? r.text() : '').then(text => ({
       url: (text.match(/var S='(https:\/\/[a-z0-9.-]+\.supabase\.co)'/) || [])[1],
       token: (text.match(/var K='([\w.-]+)'/) || [])[1]
     })));
   }
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-  async function post(statPath, title) {
+  async function post(row) {
     const c = await getConfig();
     if (!c.url || !c.token) return false;
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
         const r = await fetch(c.url + '/rest/v1/mycalc_page_views', {
           method: 'POST',
+          referrerPolicy: 'no-referrer',
           headers: {'Content-Type': 'application/json', apikey: c.token, Authorization: 'Bearer ' + c.token, Prefer: 'return=minimal'},
-          body: JSON.stringify({page_path: statPath, page_title: title, subdomain: 'gold', referrer: '', ref_type: type, user_agent: ''})
+          body: JSON.stringify(row)
         });
         if (r.ok) return true;
         if (r.status !== 429 && r.status < 500) return false;
@@ -280,11 +291,34 @@ const GoldStats = (() => {
   }
   const inflight = new Map();
   // 반환: Promise<boolean> — 서버가 저장을 확인했거나 이 세션에서 이미 저장 확인된 경우에만 true.
-  function record(statPath, title, dedupKey) {
+  function record(statPath, title, dedupKey, pageView = false) {
     try { if (sessionStorage.getItem(dedupKey)) return Promise.resolve(true); } catch (_) { return Promise.resolve(false); }
     if (inflight.has(dedupKey)) return inflight.get(dedupKey);
-    const job = post(statPath, title).then(ok => {
-      if (ok) { try { sessionStorage.setItem(dedupKey, '1'); } catch (_) {} }
+    const row = {...context, page_path: statPath, page_title: title};
+    let hasUtm = false;
+    if (pageView) {
+      let attributed = false;
+      try {
+        attributed = performance.getEntriesByType('navigation')[0]?.type === 'reload'
+          && sessionStorage.getItem(utmKey) === pathname;
+      } catch (_) {}
+      if (!attributed) {
+        for (const field of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+          const value = query.get(field)?.trim().slice(0, 100);
+          if (value && /^[A-Za-z0-9가-힣._~:+%/ -]+$/u.test(value)) {
+            row[field] = value;
+            hasUtm = true;
+          }
+        }
+      }
+    }
+    const job = post(row).then(ok => {
+      if (ok) {
+        try { sessionStorage.setItem(dedupKey, '1'); } catch (_) {}
+        if (hasUtm) {
+          try { sessionStorage.setItem(utmKey, pathname); } catch (_) {}
+        }
+      }
       inflight.delete(dedupKey);
       return ok;
     }, () => { inflight.delete(dedupKey); return false; });
@@ -292,7 +326,7 @@ const GoldStats = (() => {
     return job;
   }
   function track(event) {
-    if (event === 'page_view') return record(testMode ? '/gold/_test/page_view' : path, testMode ? 'page_view' : document.title, keyPrefix + (testMode ? 'page_view' : path));
+    if (event === 'page_view') return record(testMode ? '/gold/_test/page_view' : path, testMode ? 'page_view' : document.title, keyPrefix + (testMode ? 'page_view' : path), true);
     if (!stored.has(event)) return Promise.resolve(false);
     return record((testMode ? '/gold/_test/' : '/gold/_event/') + event, event, keyPrefix + 'event:' + event);
   }
