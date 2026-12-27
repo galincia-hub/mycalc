@@ -435,6 +435,15 @@ body[data-page=sell-guide] .gold-app .nav-item.is-active {--nav-ink:var(--accent
 .gold-app .holdings-row.is-24k {--c:var(--accent-green);--cw:var(--accent-green-wash);}
 .gold-app .holdings-row.is-18k {--c:var(--accent-blue);--cw:var(--accent-blue-wash);}
 .gold-app .holdings-row.is-14k {--c:var(--accent-purple);--cw:var(--accent-purple-wash);}
+.gold-app .holdings-row .asset-name {overflow-wrap:anywhere;}
+.gold-app .holdings-return-summary {width:100%;padding-top:12px;border-top:1px solid var(--line);}
+.gold-app .holdings-return-summary .holdings-return {margin-top:8px;text-align:center;}
+.gold-app .holdings-return {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;margin:0;padding:8px 10px;border-radius:12px;background:var(--neutral);}
+.gold-app .holdings-return > div {flex:1 1 auto;min-width:0;}
+.gold-app .holdings-return dt {font-size:11px;color:var(--secondary);}
+.gold-app .holdings-return dd {margin:0;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.gold-app .holdings-return .is-up {color:var(--positive);}
+.gold-app .holdings-return .is-down {color:var(--negative);}
 /* 항목 추가: 제목 아이콘, 순도 버튼, 제품 종류 타일 */
 .gold-app [data-holdings-form-title] {display:flex;align-items:center;gap:8px;}
 .gold-app [data-holdings-form-title]::before {content:"";flex:none;width:24px;height:24px;background:var(--accent-green);-webkit-mask:var(--ic-plus) center/contain no-repeat;mask:var(--ic-plus) center/contain no-repeat;}
