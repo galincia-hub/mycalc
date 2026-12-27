@@ -558,12 +558,18 @@ function goldValueChart(points, height, stacked) {
 const GoldHoldings = (() => {
   const KEY = 'goldHoldings.v1';
   const MAX = 50;
+  const MAX_PURCHASE_PRICE = 1_000_000_000_000;
   const purities = new Set(['24k', '18k', '14k']);
   const units = new Set(['don', 'g']);
   const names = {'24k': '순금 24K', '18k': '18K', '14k': '14K'};
   const fmt = n => Number(n.toPrecision(12)).toLocaleString('ko-KR', {maximumFractionDigits: 12});
   const money = n => Math.round(n).toLocaleString('ko-KR') + '원';
   function uid() { try { return crypto.randomUUID(); } catch (_) { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); } }
+  function purchasePriceOf(value) {
+    if (typeof value !== 'number' && !(typeof value === 'string' && /^\d+$/.test(value))) return null;
+    const amount = Number(value);
+    return Number.isSafeInteger(amount) && amount > 0 && amount <= MAX_PURCHASE_PRICE ? amount : null;
+  }
   function sanitize(item) {
     if (!item || typeof item !== 'object') return null;
     const purity = purities.has(item.purity) ? item.purity : null;
@@ -579,7 +585,8 @@ const GoldHoldings = (() => {
       name: typeof item.name === 'string' ? item.name.trim().slice(0, 40) : '',
       purity, weight, weightUnit, quantity,
       manualPriceDon: Number.isFinite(manual) && manual > 0 ? manual : null,
-      acquiredYear: Number.isInteger(year) && year >= GoldHistory.MIN_YEAR && year <= GoldHistory.MAX_YEAR ? year : null
+      acquiredYear: Number.isInteger(year) && year >= GoldHistory.MIN_YEAR && year <= GoldHistory.MAX_YEAR ? year : null,
+      purchasePrice: purchasePriceOf(item.purchasePrice)
     };
   }
   function load() {
@@ -616,14 +623,20 @@ const GoldHoldings = (() => {
   }
   function summarize(items) {
     let grams = 0, total = 0, priced = 0, missing = 0;
+    const returns = {purchasePrice: 0, currentValue: 0, count: 0, excluded: 0};
     items.forEach(item => {
       const row = valueOf(item);
       grams += row.grams * item.quantity;
       if (row.total !== null) { total += row.total; priced++; } else missing++;
+      if (item.purchasePrice === null) return;
+      if (row.total === null) { returns.excluded++; return; }
+      returns.purchasePrice += item.purchasePrice;
+      returns.currentValue += row.total;
+      returns.count++;
     });
-    return {grams, total, priced, missing, count: items.length};
+    return {grams, total, priced, missing, count: items.length, returns};
   }
-  return {KEY, MAX, names, fmt, money, uid, sanitize, load, save, officialPrice, priceOf, valueOf, summarize};
+  return {KEY, MAX, MAX_PURCHASE_PRICE, names, fmt, money, uid, sanitize, load, save, officialPrice, priceOf, valueOf, summarize};
 })();
 
 /* 보관함 순도별 도넛 + 범례(표시 전용; 저장 형식·계산은 GoldHoldings 그대로 사용) */
@@ -727,6 +740,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const summaryEl = document.querySelector('[data-holdings-summary]');
   const metaEl = document.querySelector('[data-holdings-meta]');
   const totalCard = document.querySelector('[data-holdings-total]');
+  const returnSummary = totalCard.querySelector('[data-holdings-return-summary]');
+  const returnBasis = totalCard.querySelector('[data-holdings-return-basis]');
+  const returnTotals = totalCard.querySelector('[data-holdings-return-totals]');
   const titleEl = root.querySelector('[data-holdings-form-title]');
   const submitBtn = form.querySelector('[data-holdings-submit]');
   const cancelBtn = form.querySelector('[data-holdings-cancel]');
@@ -746,6 +762,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const where = () => remote ? '내 계정' : '이 브라우저';
   const setStatus = text => { statusEl.textContent = text || ''; };
   const setError = text => { errorEl.hidden = !text; errorEl.textContent = text || ''; };
+  const percent = new Intl.NumberFormat('ko-KR', {style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1});
   function purity() { return form.querySelector('[data-group=purity] [aria-checked=true]')?.dataset.value || '24k'; }
   function persist() {
     if (remote) {
@@ -778,6 +795,7 @@ document.addEventListener('DOMContentLoaded', () => {
     f.quantity.value = '1';
     f.manualPriceDon.value = '';
     if (f.acquiredYear) f.acquiredYear.value = '';
+    f.purchasePrice.value = '';
     kind.group.set(null);
     purityGroup.set('24k');
     chips.group.set('1');
@@ -797,6 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
     f.quantity.value = String(item.quantity);
     f.manualPriceDon.value = item.manualPriceDon ? String(item.manualPriceDon) : '';
     if (f.acquiredYear) f.acquiredYear.value = item.acquiredYear ? String(item.acquiredYear) : '';
+    f.purchasePrice.value = item.purchasePrice ?? '';
     const match = [...kindGroup.querySelectorAll('[role=radio]')].find(btn => btn.dataset.label === item.name);
     kind.group.set(match ? match.dataset.value : null);
     purityGroup.set(item.purity);
@@ -881,6 +900,26 @@ document.addEventListener('DOMContentLoaded', () => {
     pastCard.querySelector('[data-past-now]').textContent = '지금 총 평가액 ' + GoldHoldings.money(sum.total) + ' 기준';
     pastCard.querySelector('[data-past-source]').textContent = '비교 시세: 1년 이내는 KRX 금시장 일별 종가(네이버 증권), 그 이전은 연말 기준 — 2014~2025년 KRX 12월 마지막 거래일 종가, 1990~2013년은 KRX 개설 전이라 세계은행 국제 금값(12월 평균, 달러)×원/달러 환율(미국 연준 FRED, 12월 평균)로 환산한 추정치예요. 지금 평가액(KB 팔 때 기준)에 그때와 지금(' + dot(last.date) + ' KRX 종가 ' + Math.round(last.price).toLocaleString('ko-KR') + '원/g)의 시세 변화율만 적용했어요. 은행 고시가·실제 거래가와 다를 수 있는 참고용이에요.';
   }
+  function renderReturn(metrics, purchasePrice, currentValue, prefix = '') {
+    const values = [['매입가', GoldHoldings.money(purchasePrice)]];
+    if (currentValue !== null) {
+      const profit = currentValue - purchasePrice;
+      const sign = profit > 0 ? '+' : profit < 0 ? '−' : '';
+      const direction = profit > 0 ? 'is-up' : profit < 0 ? 'is-down' : '';
+      const rate = Math.abs(profit) / purchasePrice;
+      const rateSign = Math.round(rate * 1000) === 0 ? '' : sign;
+      values.push(['평가손익', sign + GoldHoldings.money(Math.abs(profit)), direction],
+        ['수익률', rateSign + percent.format(rate), direction]);
+    }
+    metrics.replaceChildren(...values.map(([label, text, direction]) => {
+      const pair = document.createElement('div');
+      const term = document.createElement('dt'); term.textContent = prefix + label;
+      const value = document.createElement('dd'); value.textContent = text;
+      if (direction) value.classList.add(direction);
+      pair.append(term, value);
+      return pair;
+    }));
+  }
   function renderTotal() {
     const sum = GoldHoldings.summarize(items);
     const ready = !!GoldPrice.current();
@@ -908,6 +947,13 @@ document.addEventListener('DOMContentLoaded', () => {
       metaEl.replaceChildren('출처: ' + data.source + ' · ', date, ' · 팔 때 기준 · 참고용.');
     } else metaEl.textContent = priceReady ? '오늘의 금시세를 불러오지 못했어요. 기준가를 직접 입력하면 평가액을 볼 수 있어요.' : '시세 기준일과 출처는 오늘의 금시세를 불러온 뒤에 표시해요.';
     renderPast(sum);
+    const {purchasePrice, currentValue, count, excluded} = sum.returns;
+    const exclusion = excluded && (ready || priceReady) ? (count ? '' : '매입가 입력 항목 중 ') + '평가액 없음 ' + excluded + '건 제외' : '';
+    returnSummary.hidden = !ready || (!count && !exclusion);
+    returnBasis.textContent = [count ? '매입가 입력 ' + count + '건 기준' : '', exclusion].filter(Boolean).join(' · ');
+    returnTotals.hidden = count === 0;
+    if (count) renderReturn(returnTotals, purchasePrice, currentValue, '총 ');
+    else returnTotals.replaceChildren();
     countEl.textContent = items.length + '개';
     empty.hidden = items.length > 0;
     clearBtn.hidden = !items.length;
@@ -953,7 +999,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const edit = document.createElement('button'); edit.type = 'button'; edit.dataset.edit = item.id; edit.textContent = '수정';
       const del = document.createElement('button'); del.type = 'button'; del.dataset.delete = item.id; del.textContent = '삭제';
       actions.append(edit, del);
-      article.append(chip, info, value, graph, actions);
+      article.append(chip, info, value, graph);
+      if (item.purchasePrice !== null) {
+        const metrics = document.createElement('dl');
+        metrics.className = 'holdings-return';
+        renderReturn(metrics, item.purchasePrice, row.total);
+        article.append(metrics);
+      }
+      article.append(actions);
       list.append(article);
     });
     renderTotal();
@@ -961,6 +1014,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function readItem() {
     const weight = Number(f.weight.value), quantity = Number(f.quantity.value);
     const manual = Number(f.manualPriceDon.value);
+    const typedPrice = f.purchasePrice.value.trim();
+    const purchasePrice = /^\d{1,3}(,\d{3})+$/.test(typedPrice) ? typedPrice.replace(/,/g, '') : typedPrice;
     const draft = GoldHoldings.sanitize({
       id: editingId || GoldHoldings.uid(),
       name: f.name.value,
@@ -968,9 +1023,13 @@ document.addEventListener('DOMContentLoaded', () => {
       weight, weightUnit: f.weightUnit.value,
       quantity,
       manualPriceDon: f.manualPriceDon.value !== '' && Number.isFinite(manual) && manual > 0 ? manual : null,
-      acquiredYear: f.acquiredYear && f.acquiredYear.value ? Number(f.acquiredYear.value) : null
+      acquiredYear: f.acquiredYear && f.acquiredYear.value ? Number(f.acquiredYear.value) : null,
+      purchasePrice
     });
     if (!draft) throw new Error('순도와 무게(0.001~37,500g), 수량(1~999개)을 확인해 주세요.');
+    if (purchasePrice && draft.purchasePrice === null) {
+      throw new Error('매입가는 1원부터 ' + GoldHoldings.money(GoldHoldings.MAX_PURCHASE_PRICE) + '까지 숫자만 입력해 주세요.');
+    }
     if (GoldHoldings.officialPrice(draft.purity) !== null) draft.manualPriceDon = null;
     return draft;
   }
