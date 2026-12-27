@@ -1,9 +1,9 @@
 {
   "source": "KB국민은행 금시세",
   "source_url": "https://obank.kbstar.com/quics?page=C023489",
-  "date": "2026-12-03",
+  "date": "2026-12-24",
   "unit": "g",
   "prices": {
-    "24k": { "buy": 161291.31, "sell": 158097.43 }
+    "24k": { "buy": 157626.55, "sell": 154505.25 }
   }
 }
