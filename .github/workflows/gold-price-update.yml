@@ -1,0 +1,64 @@
+name: Update gold prices
+
+on:
+  schedule:
+    - cron: '0 7 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Verify source access and parsing only
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gold-price-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify sources without writing
+        if: inputs.dry_run == true
+        run: python3 scripts/gold_price_update.py --dry-run
+      - name: Update gold data
+        if: inputs.dry_run != true
+        run: python3 scripts/gold_price_update.py
+      - name: Commit and push changed gold data
+        if: inputs.dry_run != true
+        shell: bash
+        run: |
+          git add -- gold/data/price.json gold/data/history.json
+          staged=$(git -c core.quotePath=true diff --cached --name-only --no-renames)
+          while IFS= read -r path; do
+            case "$path" in
+              ""|gold/data/price.json|gold/data/history.json) ;;
+              *) echo "::error::Unexpected staged path: $path"; exit 1 ;;
+            esac
+          done <<< "$staged"
+
+          if [[ -z "$staged" ]]; then
+            echo "Gold data is already up to date."
+            exit 0
+          fi
+
+          if [[ "$GITHUB_REF" != refs/heads/* ]]; then
+            echo "::error::Gold data updates require a branch."
+            exit 1
+          fi
+
+          base=$(git rev-parse HEAD)
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m '[auto] gold price'
+
+          remote=$(git ls-remote --exit-code origin "$GITHUB_REF")
+          if [[ "${remote%%$'\t'*}" != "$base" ]]; then
+            echo "::error::The remote branch changed during the update."
+            exit 1
+          fi
+          git push origin "HEAD:$GITHUB_REF"
