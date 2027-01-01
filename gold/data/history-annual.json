@@ -1,0 +1,262 @@
+{
+ "title": "연말 기준 금 1g 가격(원)",
+ "unit": "원/g",
+ "note": "2014~2025년: KRX 금시장 국내 금 12월 마지막 거래일 종가(네이버 증권 조회). 1990~2013년: KRX 금시장 개설(2014-03) 이전이라 국제 금값으로 환산한 추정치 = 세계은행 Pink Sheet 금 12월 평균(USD/트로이온스) × 미국 연준(FRED EXKOUS) 원/달러 12월 평균 ÷ 31.1034768. 2014·2015년 비교 시 추정치와 KRX 종가 차이는 ±1% 이내.",
+ "sources": [
+  {
+   "name": "KRX 금시장 국내 금 종가(네이버 증권)",
+   "url": "https://m.stock.naver.com/marketindex/metals/M04020000"
+  },
+  {
+   "name": "World Bank Commodity Price Data (Pink Sheet), Gold $/troy oz, monthly",
+   "url": "https://www.worldbank.org/en/research/commodity-markets"
+  },
+  {
+   "name": "FRED EXKOUS, South Korean Won to U.S. Dollar Spot Exchange Rate (monthly)",
+   "url": "https://fred.stlouisfed.org/series/EXKOUS"
+  }
+ ],
+ "retrieved": "2026-11-30",
+ "rows": [
+  {
+   "year": 1990,
+   "krw_g": 8710,
+   "basis": "est",
+   "usd_oz": 377,
+   "usdkrw": 718.58
+  },
+  {
+   "year": 1991,
+   "krw_g": 8865,
+   "basis": "est",
+   "usd_oz": 362,
+   "usdkrw": 761.68
+  },
+  {
+   "year": 1992,
+   "krw_g": 8527,
+   "basis": "est",
+   "usd_oz": 335,
+   "usdkrw": 791.75
+  },
+  {
+   "year": 1993,
+   "krw_g": 10006,
+   "basis": "est",
+   "usd_oz": 383,
+   "usdkrw": 812.57
+  },
+  {
+   "year": 1994,
+   "krw_g": 9685,
+   "basis": "est",
+   "usd_oz": 379,
+   "usdkrw": 794.81
+  },
+  {
+   "year": 1995,
+   "krw_g": 9597,
+   "basis": "est",
+   "usd_oz": 387,
+   "usdkrw": 771.3
+  },
+  {
+   "year": 1996,
+   "krw_g": 9988,
+   "basis": "est",
+   "usd_oz": 369,
+   "usdkrw": 841.92
+  },
+  {
+   "year": 1997,
+   "krw_g": 13909,
+   "basis": "est",
+   "usd_oz": 289,
+   "usdkrw": 1496.9
+  },
+  {
+   "year": 1998,
+   "krw_g": 11390,
+   "basis": "est",
+   "usd_oz": 292,
+   "usdkrw": 1213.22
+  },
+  {
+   "year": 1999,
+   "krw_g": 10343,
+   "basis": "est",
+   "usd_oz": 283,
+   "usdkrw": 1136.8
+  },
+  {
+   "year": 2000,
+   "krw_g": 10603,
+   "basis": "est",
+   "usd_oz": 271,
+   "usdkrw": 1216.93
+  },
+  {
+   "year": 2001,
+   "krw_g": 11467,
+   "basis": "est",
+   "usd_oz": 276,
+   "usdkrw": 1292.29
+  },
+  {
+   "year": 2002,
+   "krw_g": 12879,
+   "basis": "est",
+   "usd_oz": 332,
+   "usdkrw": 1206.61
+  },
+  {
+   "year": 2003,
+   "krw_g": 15602,
+   "basis": "est",
+   "usd_oz": 407,
+   "usdkrw": 1192.34
+  },
+  {
+   "year": 2004,
+   "krw_g": 14926,
+   "basis": "est",
+   "usd_oz": 442,
+   "usdkrw": 1050.37
+  },
+  {
+   "year": 2005,
+   "krw_g": 16764,
+   "basis": "est",
+   "usd_oz": 510,
+   "usdkrw": 1022.38
+  },
+  {
+   "year": 2006,
+   "krw_g": 18735,
+   "basis": "est",
+   "usd_oz": 630,
+   "usdkrw": 924.98
+  },
+  {
+   "year": 2007,
+   "krw_g": 24038,
+   "basis": "est",
+   "usd_oz": 803,
+   "usdkrw": 931.1
+  },
+  {
+   "year": 2008,
+   "krw_g": 35721,
+   "basis": "est",
+   "usd_oz": 816,
+   "usdkrw": 1361.57
+  },
+  {
+   "year": 2009,
+   "krw_g": 42450,
+   "basis": "est",
+   "usd_oz": 1135,
+   "usdkrw": 1163.31
+  },
+  {
+   "year": 2010,
+   "krw_g": 51228,
+   "basis": "est",
+   "usd_oz": 1391,
+   "usdkrw": 1145.48
+  },
+  {
+   "year": 2011,
+   "krw_g": 60538,
+   "basis": "est",
+   "usd_oz": 1640,
+   "usdkrw": 1148.13
+  },
+  {
+   "year": 2012,
+   "krw_g": 58249,
+   "basis": "est",
+   "usd_oz": 1685,
+   "usdkrw": 1075.22
+  },
+  {
+   "year": 2013,
+   "krw_g": 41474,
+   "basis": "est",
+   "usd_oz": 1222,
+   "usdkrw": 1055.63
+  },
+  {
+   "year": 2014,
+   "krw_g": 42330,
+   "basis": "krx",
+   "date": "2014-12-30"
+  },
+  {
+   "year": 2015,
+   "krw_g": 40670,
+   "basis": "krx",
+   "date": "2015-12-30"
+  },
+  {
+   "year": 2016,
+   "krw_g": 45200,
+   "basis": "krx",
+   "date": "2016-12-29"
+  },
+  {
+   "year": 2017,
+   "krw_g": 44840,
+   "basis": "krx",
+   "date": "2017-12-28"
+  },
+  {
+   "year": 2018,
+   "krw_g": 45970,
+   "basis": "krx",
+   "date": "2018-12-28"
+  },
+  {
+   "year": 2019,
+   "krw_g": 56540,
+   "basis": "krx",
+   "date": "2019-12-30"
+  },
+  {
+   "year": 2020,
+   "krw_g": 66370,
+   "basis": "krx",
+   "date": "2020-12-30"
+  },
+  {
+   "year": 2021,
+   "krw_g": 68950,
+   "basis": "krx",
+   "date": "2021-12-30"
+  },
+  {
+   "year": 2022,
+   "krw_g": 74360,
+   "basis": "krx",
+   "date": "2022-12-29"
+  },
+  {
+   "year": 2023,
+   "krw_g": 86340,
+   "basis": "krx",
+   "date": "2023-12-28"
+  },
+  {
+   "year": 2024,
+   "krw_g": 127850,
+   "basis": "krx",
+   "date": "2024-12-30"
+  },
+  {
+   "year": 2025,
+   "krw_g": 206190,
+   "basis": "krx",
+   "date": "2025-12-30"
+  }
+ ]
+}
